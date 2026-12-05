@@ -352,6 +352,14 @@ internal val TranslationsAr: Map<String, String> = mapOf(
         "تغيير خلفية المعاينة",
     "Background is already removed" to
         "تمت إزالة الخلفية بالفعل",
+    "Allow photo upload?" to
+        "السماح برفع الصورة؟",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "يرسل Ai Magic هذه الصورة بأمان إلى خادمنا لإزالة الخلفية. تُستخدم لهذا الغرض فقط وتُحذف خلال ساعة واحدة.",
+    "Not now" to
+        "ليس الآن",
+    "Allow" to
+        "سماح",
     "AI background remover is not set up" to
         "مزيل الخلفية بالذكاء الاصطناعي غير مُعدّ",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsAr: Map<String, String> = mapOf(
         "أسبوعي",
     "Monthly" to
         "شهري",
+    "Yearly" to
+        "سنوي",
     "High-Quality Exports" to
         "تصدير بجودة عالية",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsAr: Map<String, String> = mapOf(
         "أنشئ صور كولاج مذهلة وإطارات جميلة مع أدوات تصميم مميزة غير محدودة",
     "Then {0}/{1} will be charged." to
         "ثم سيتم خصم {0}/{1}.",
+    "{0} then {1}" to
+        "{0} ثم {1}",
+    "Pay {0} for {1} then {2}" to
+        "ادفع {0} لمدة {1} ثم {2}",
     "2000+ Layouts" to
         "أكثر من 2000 تخطيط",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsAr: Map<String, String> = mapOf(
         "أكثر من 100 تراكب",
     "2000+ Fonts" to
         "أكثر من 2000 خط",
+    "Custom Colors" to
+        "ألوان مخصصة",
     "Reminders" to
         "التذكيرات",
     "Your photos miss you 📸" to

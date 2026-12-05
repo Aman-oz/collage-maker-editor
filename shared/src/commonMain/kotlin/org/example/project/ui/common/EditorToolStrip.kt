@@ -65,6 +65,14 @@ import org.jetbrains.compose.resources.painterResource
 internal class EditorToolStripItem(val label: String, val icon: DrawableResource, val iconSize: Dp = 42.dp)
 
 /**
+ * How much to enlarge one of the photo editor's `ic_*_editor` icons when it is drawn in a small
+ * Material-sized slot (Freestyle's and PIP's tool bars): its glyph only fills 33 of its 46 units, so
+ * at the slot's size it would look small and thin next to the editor's own. Apply it as a
+ * `graphicsLayer` scale, so the slot (and the label under it) keeps its size.
+ */
+internal const val EditorIconSlotScale = 1.3f
+
+/**
  * The photo editor's toolbar: a row of [items] scrolling sideways, with a "more this way" arrow at
  * whichever edge has tools hidden past it. [background] is the bar's own colour, which the tools
  * fade into under the arrow. Also the layout editor's, so the two editors' tools look alike.

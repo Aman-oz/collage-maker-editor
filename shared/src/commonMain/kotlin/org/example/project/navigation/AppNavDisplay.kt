@@ -47,6 +47,7 @@ import org.example.project.ui.pip.PipScreen
 import org.example.project.ui.premium.PremiumScreen
 import org.example.project.ui.premium.LaunchOfferScreen
 import org.example.project.ui.premium.LocalOpenProOffer
+import org.example.project.ui.premium.ProOfferFeature
 import org.example.project.ui.premium.ProOfferScreen
 import org.example.project.ui.projects.PreviewScreen
 import org.example.project.ui.proeditor.ProEditorScreen
@@ -117,7 +118,9 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
     // The tools' search buttons open the Shop through this, rather than every editor passing a
     // lambda down to every tool.
     val openShop: (ShopTab) -> Unit = remember(backStack) { { tab -> backStack.add(Destination.Shop(tab)) } }
-    val openProOffer: (PremiumPack?) -> Unit = remember(backStack) { { pack -> backStack.add(Destination.ProOffer(pack)) } }
+    val openProOffer: (PremiumPack?, ProOfferFeature) -> Unit = remember(backStack) {
+        { pack, feature -> backStack.add(Destination.ProOffer(pack, feature)) }
+    }
     // Every back press (a screen's back / close button, or the system back) leaves through here:
     // the internal_app_interstitial when its pacing allows, then the pop. The pop is skipped if the
     // stack moved on meanwhile.
@@ -283,7 +286,7 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
 
                     entry<Destination.ProOffer>(metadata = slideUpMetadata()) { key ->
                         key.pack?.let { pack -> koinViewModel<PremiumPackOfferOnLeave>(key = pack.name) { parametersOf(pack) } }
-                        ProOfferScreen(onClose = goBack)
+                        ProOfferScreen(onClose = goBack, feature = key.feature)
                     }
 
                     entry<Destination.LaunchOffer>(metadata = slideUpMetadata()) { key ->
@@ -358,6 +361,7 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
                                 // Home's frames are photo templates too: the Templates pack (and its sheet) covers
                                 // them. PremiumPack.Frames is the decorative borders (the Shop's Border tab, Frame tool).
                                 premiumPack = PremiumPack.Templates,
+                                proOfferFeature = ProOfferFeature.PhotoFrames,
                                 onBack = goBack,
                                 // Same as Templates: the baked frame is in the session and the frame editor
                                 // stays underneath, so Back from the editor returns to it.

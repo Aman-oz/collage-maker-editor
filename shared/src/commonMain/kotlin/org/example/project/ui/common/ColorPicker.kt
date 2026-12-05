@@ -73,8 +73,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.foundation.Image
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.example.project.data.AppSettings
 import org.example.project.i18n.tr
+import org.example.project.ui.premium.LocalOpenProOffer
+import org.example.project.ui.premium.ProOfferFeature
+import org.jetbrains.compose.resources.painterResource
+import photocollagemaker.shared.generated.resources.Res
+import photocollagemaker.shared.generated.resources.ic_premium_icon
 import org.koin.compose.koinInject
 import kotlin.math.roundToInt
 
@@ -107,8 +115,20 @@ private enum class PickerTab(val englishLabel: String) {
  */
 @Composable
 internal fun ColorPickerFill(modifier: Modifier = Modifier) {
+    val premium by koinInject<AppSettings>().isPremium.collectAsStateWithLifecycle()
     Box(modifier = modifier.background(Brush.sweepGradient(HueStops)), contentAlignment = Alignment.Center) {
-        Icon(Icons.Filled.Colorize, contentDescription = tr("Custom color"), tint = Color.White, modifier = Modifier.size(20.dp))
+        // A custom colour is premium: a non-subscriber sees the crown where the eyedropper would be
+        // (inside the tile, since callers clip it to a small circle that would cut off a corner badge).
+        if (premium) {
+            Icon(Icons.Filled.Colorize, contentDescription = tr("Custom color"), tint = Color.White, modifier = Modifier.size(20.dp))
+        } else {
+            Box(
+                modifier = Modifier.size(20.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(painterResource(Res.drawable.ic_premium_icon), contentDescription = tr("Premium"), modifier = Modifier.size(14.dp))
+            }
+        }
     }
 }
 
@@ -130,6 +150,19 @@ internal fun ColorPickerDialog(
     showOpacity: Boolean = true,
 ) {
     val settings: AppSettings = koinInject()
+    // A custom colour is premium in every tool. Gating here rather than at each swatch covers every
+    // caller (the launcher and the freestyle panels that show the dialog themselves): a
+    // non-subscriber gets the pro offer instead, and the host's "picking" flag is reset.
+    val premium by settings.isPremium.collectAsStateWithLifecycle()
+    if (!premium) {
+        val openProOffer = LocalOpenProOffer.current
+        val dismiss by rememberUpdatedState(onDismiss)
+        LaunchedEffect(Unit) {
+            openProOffer(null, ProOfferFeature.CustomColor)
+            dismiss()
+        }
+        return
+    }
     val scheme = MaterialTheme.colorScheme
     val opening = if (showOpacity) initial else initial.copy(alpha = 1f)
     var hsv by remember { mutableStateOf(opening.toHsv()) }

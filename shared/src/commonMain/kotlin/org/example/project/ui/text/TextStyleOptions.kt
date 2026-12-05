@@ -39,7 +39,7 @@ internal val TextColorOptions: List<Color> = listOf(
 )
 
 internal val TextSizeRange = 12f..120f
-internal const val TextSizeDefault = 48f
+internal const val TextSizeDefault = 32f
 
 /** The font, colour and size band that make a text edit a premium one (see [isPremiumTextEdit]). */
 internal const val PremiumTextFontLabel = "Stylish"

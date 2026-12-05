@@ -119,4 +119,46 @@ class LaunchOfferMathTest {
         assertNull(state.productFor(SubscriptionPlan.WeeklyPro))
         assertEquals(SubscriptionPlan.Monthly, SubscriptionPlan.MonthlyOffer.basePlan)
     }
+
+    private val weekly = SubscriptionProduct(SubscriptionPlan.Weekly, "Rs 300", 300_000_000, "PKR", BillingPeriod(1, PeriodUnit.Week))
+
+    @Test
+    fun trialOrIntroLine_onlyWhenTheStoreOffersOne() {
+        assertNull(trialOrIntroLine(null))
+        assertNull(trialOrIntroLine(weekly))
+        assertEquals(
+            "3-Day Free Trial. Then Rs 300/week will be charged.",
+            trialOrIntroLine(weekly.copy(freeTrial = BillingPeriod(3, PeriodUnit.Day))),
+        )
+        assertEquals(
+            "Only Rs 50 for 1 week. Then Rs 300/week will be charged.",
+            trialOrIntroLine(weekly.copy(introPrice = IntroPrice("Rs 50", 50_000_000, BillingPeriod(1, PeriodUnit.Week)))),
+        )
+        assertEquals(
+            "3-Day Free Trial. Then Rs 50 for 1 week, then Rs 300/week.",
+            trialOrIntroLine(
+                weekly.copy(
+                    freeTrial = BillingPeriod(3, PeriodUnit.Day),
+                    introPrice = IntroPrice("Rs 50", 50_000_000, BillingPeriod(1, PeriodUnit.Week)),
+                ),
+            ),
+        )
+    }
+
+    @Test
+    fun proOfferPriceLine_saysTheTrialOrIntroOrJustThePrice() {
+        assertEquals("Rs 300/week", proOfferPriceLine(weekly))
+        assertEquals(
+            "3-Day Free Trial then Rs 300/week",
+            proOfferPriceLine(weekly.copy(freeTrial = BillingPeriod(3, PeriodUnit.Day))),
+        )
+        assertEquals(
+            "Pay Rs 50 for 3 days then Rs 300/week",
+            proOfferPriceLine(weekly.copy(introPrice = IntroPrice("Rs 50", 50_000_000, BillingPeriod(3, PeriodUnit.Day)))),
+        )
+        assertEquals(
+            "Pay Rs 50/week for 4 weeks then Rs 300/week",
+            proOfferPriceLine(weekly.copy(introPrice = IntroPrice("Rs 50", 50_000_000, BillingPeriod(1, PeriodUnit.Week), cycles = 4))),
+        )
+    }
 }

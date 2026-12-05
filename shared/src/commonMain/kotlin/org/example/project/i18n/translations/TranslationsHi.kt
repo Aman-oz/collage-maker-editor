@@ -352,6 +352,14 @@ internal val TranslationsHi: Map<String, String> = mapOf(
         "पूर्वावलोकन का बैकग्राउंड बदलें",
     "Background is already removed" to
         "बैकग्राउंड पहले ही हटाया जा चुका है",
+    "Allow photo upload?" to
+        "फ़ोटो अपलोड की अनुमति दें?",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "बैकग्राउंड हटाने के लिए Ai Magic यह फ़ोटो सुरक्षित रूप से हमारे सर्वर पर भेजता है। इसका उपयोग केवल इसी के लिए होता है और इसे 1 घंटे के भीतर हटा दिया जाता है।",
+    "Not now" to
+        "अभी नहीं",
+    "Allow" to
+        "अनुमति दें",
     "AI background remover is not set up" to
         "AI बैकग्राउंड रिमूवर सेट अप नहीं है",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsHi: Map<String, String> = mapOf(
         "साप्ताहिक",
     "Monthly" to
         "मासिक",
+    "Yearly" to
+        "वार्षिक",
     "High-Quality Exports" to
         "हाई-क्वालिटी एक्सपोर्ट",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsHi: Map<String, String> = mapOf(
         "असीमित प्रीमियम डिज़ाइन टूल्स के साथ शानदार कोलाज और सुंदर फ़्रेम बनाएं",
     "Then {0}/{1} will be charged." to
         "इसके बाद {0}/{1} का शुल्क लिया जाएगा।",
+    "{0} then {1}" to
+        "{0}, फिर {1}",
+    "Pay {0} for {1} then {2}" to
+        "{1} के लिए {0} चुकाएँ, फिर {2}",
     "2000+ Layouts" to
         "2000+ लेआउट",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsHi: Map<String, String> = mapOf(
         "100+ ओवरले",
     "2000+ Fonts" to
         "2000+ फ़ॉन्ट",
+    "Custom Colors" to
+        "कस्टम रंग",
     "Reminders" to
         "रिमाइंडर",
     "Your photos miss you 📸" to

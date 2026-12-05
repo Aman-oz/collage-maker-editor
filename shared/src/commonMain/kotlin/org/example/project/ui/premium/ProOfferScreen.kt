@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.example.project.data.billing.BillingStatus
-import org.example.project.data.billing.IntroPrice
 import org.example.project.data.billing.PremiumPack
 import org.example.project.data.billing.SubscriptionPlan
 import org.example.project.data.billing.SubscriptionProduct
@@ -75,17 +74,24 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 import photocollagemaker.shared.generated.resources.Res
+import photocollagemaker.shared.generated.resources.img_backgrounds_premium
+import photocollagemaker.shared.generated.resources.img_color_picker_premium
+import photocollagemaker.shared.generated.resources.img_filters_premium
+import photocollagemaker.shared.generated.resources.img_fonts_premium
+import photocollagemaker.shared.generated.resources.img_frames_premium
+import photocollagemaker.shared.generated.resources.img_layouts_premium
+import photocollagemaker.shared.generated.resources.img_overlays_premium
 import photocollagemaker.shared.generated.resources.img_premium_collage
 import photocollagemaker.shared.generated.resources.img_premium_frame
-import photocollagemaker.shared.generated.resources.img_premium_freestyle
 import photocollagemaker.shared.generated.resources.img_premium_template_christmas
+import photocollagemaker.shared.generated.resources.img_stickers_premium
 
 /**
  * Opens [ProOfferScreen] from wherever a [org.example.project.ui.common.ProFeatureBar] sits, with
- * the pack to offer on leaving it (if any). Provided by `AppNavDisplay`, so no editor or tool has to
+ * the pack to offer on leaving it (if any) and the feature whose picture the hero starts on. Provided by `AppNavDisplay`, so no editor or tool has to
  * pass a lambda down for the banner.
  */
-internal val LocalOpenProOffer = staticCompositionLocalOf<(PremiumPack?) -> Unit> { {} }
+internal val LocalOpenProOffer = staticCompositionLocalOf<(PremiumPack?, ProOfferFeature) -> Unit> { { _, _ -> } }
 
 /**
  * The one plan this paywall sells: its own weekly product, apart from the main paywall's Weekly so
@@ -96,13 +102,29 @@ internal val LocalOpenProOffer = staticCompositionLocalOf<(PremiumPack?) -> Unit
  */
 internal val ProOfferPlan = SubscriptionPlan.WeeklyPro
 
-/** The hero pictures, swiped through in this order. */
-private val ProOfferImages: List<DrawableResource> = listOf(
-    Res.drawable.img_premium_template_christmas,
-    Res.drawable.img_premium_freestyle,
-    Res.drawable.img_premium_collage,
-    Res.drawable.img_premium_frame,
-)
+/**
+ * What the user was trying when they opened [ProOfferScreen]: its hero starts on that feature's
+ * picture. The entries are also the hero's pictures, swiped through in this order. Rides in
+ * [org.example.project.navigation.Destination.ProOffer], so it must stay serializable.
+ */
+enum class ProOfferFeature(internal val image: DrawableResource) {
+    Stickers(Res.drawable.img_stickers_premium),
+    Layouts(Res.drawable.img_layouts_premium),
+    Frames(Res.drawable.img_frames_premium),
+    Filters(Res.drawable.img_filters_premium),
+    Fonts(Res.drawable.img_fonts_premium),
+    Overlays(Res.drawable.img_overlays_premium),
+    Backgrounds(Res.drawable.img_backgrounds_premium),
+    CustomColor(Res.drawable.img_color_picker_premium),
+    /** Home's Templates. */
+    Templates(Res.drawable.img_premium_template_christmas),
+    /** A collage editor layout. */
+    Collage(Res.drawable.img_premium_collage),
+    /** Home's Frames (photo templates); [Frames] is the decorative borders of the Frame tool and layout editor. */
+    PhotoFrames(Res.drawable.img_premium_frame),
+}
+
+private val ProOfferImages: List<DrawableResource> = ProOfferFeature.entries.map { it.image }
 
 /** How far a page shrinks as the next one slides over it. */
 private const val RecedeScale = 0.12f
@@ -119,6 +141,7 @@ private const val DriftZoom = 1.08f
 fun ProOfferScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    feature: ProOfferFeature? = null,
     viewModel: PremiumViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -145,6 +168,7 @@ fun ProOfferScreen(
     ProOfferContent(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
+        feature = feature,
         onClose = onClose,
         onStart = { viewModel.purchase(uiState.billing.productFor(ProOfferPlan)?.plan ?: ProOfferPlan) },
         onRestore = viewModel::restore,
@@ -160,13 +184,14 @@ fun ProOfferScreen(
 private fun ProOfferContent(
     uiState: PremiumUiState,
     snackbarHostState: SnackbarHostState,
+    feature: ProOfferFeature?,
     onClose: () -> Unit,
     onStart: () -> Unit,
     onRestore: () -> Unit,
     onTermsAndPrivacy: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val pagerState = rememberHeroPagerState(ProOfferImages.size)
+    val pagerState = rememberHeroPagerState(ProOfferImages.size, startIndex = feature?.ordinal ?: 0)
     val onRestoreClick = { if (!uiState.busy) onRestore() }
     BoxWithConstraints(
         modifier = modifier
@@ -312,29 +337,19 @@ private fun OfferPanel(
         )
         Spacer(Modifier.height(24.dp))
         // Crossfades as the store's answer arrives, rather than popping from "Loading price…".
+        // One line: the auto-renewal notice is already in the terms under the button.
         AnimatedContent(
-            targetState = copy.headline to copy.chargeLine,
+            targetState = copy.headline,
             transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(220)) },
-        ) { (headline, chargeLine) ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = headline,
-                    color = if (copy.highlight) PremiumRed else subtext,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                )
-                if (chargeLine != null) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = chargeLine,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
+        ) { headline ->
+            Text(
+                text = headline,
+                color = if (copy.highlight) PremiumRed else subtext,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
         }
         Spacer(Modifier.height(12.dp))
         ContinueButton(
@@ -372,46 +387,28 @@ private fun OfferIndicator(pagerState: PagerState) {
 /**
  * What the offer says about [ProOfferPlan], in the app's language.
  *
+ * @param headline the price line ([proOfferPriceLine]), or a loading / unavailable status.
  * @param highlight whether [headline] is the red offer line rather than a muted status.
  */
-private data class OfferCopy(val headline: String, val chargeLine: String?, val button: String, val highlight: Boolean)
+private data class OfferCopy(val headline: String, val button: String, val highlight: Boolean)
 
 private fun offerCopy(product: SubscriptionProduct?, loading: Boolean, subscribed: Boolean): OfferCopy {
     if (product == null) {
         val status = if (loading) tr("Loading price…") else tr("Price unavailable")
-        return OfferCopy(status, null, tr("Continue"), highlight = false)
+        return OfferCopy(status, tr("Continue"), highlight = false)
     }
-    val unit = product.billingPeriod.localizedUnitLabel()
     val price = product.formattedPrice
-    val trial = product.freeTrial
-    val intro = product.introPrice
     return when {
-        subscribed -> OfferCopy("$price/$unit", null, tr("Current Plan"), highlight = true)
-        trial != null -> OfferCopy(
-            headline = trial.localizedTrialLabel(),
-            // A trial followed by an intro price (Play allows both) says both steps.
-            chargeLine = if (intro != null) {
-                tr("Then {0} for {1}, then {2}/{3}.", introCharge(intro), intro.totalPeriod.localizedDurationLabel(), price, unit)
-            } else {
-                tr("Then {0}/{1} will be charged.", price, unit)
-            },
-            // "Try for Rs 0": nothing is charged today, in the store's own currency format.
+        subscribed -> OfferCopy("$price/${product.billingPeriod.localizedUnitLabel()}", tr("Current Plan"), highlight = true)
+        // "Try for Rs 0": nothing is charged today, in the store's own currency format.
+        product.freeTrial != null -> OfferCopy(
+            headline = proOfferPriceLine(product),
             button = formatPriceLike(price, 0)?.let { tr("Try for {0}", it) } ?: tr("Start Free Trial"),
             highlight = true,
         )
-        intro != null -> OfferCopy(
-            headline = offerPriceLine(product),
-            chargeLine = tr("Then {0}/{1} will be charged.", price, unit),
-            button = tr("Continue"),
-            highlight = true,
-        )
-        else -> OfferCopy("$price/$unit", tr("Auto Renewable. Cancel Anytime"), tr("Continue"), highlight = true)
+        else -> OfferCopy(proOfferPriceLine(product), tr("Continue"), highlight = true)
     }
 }
-
-/** An intro price as charged: "Rs 190" once, or "Rs 50/week" when it repeats. */
-private fun introCharge(intro: IntroPrice): String =
-    if (intro.cycles <= 1) intro.formattedPrice else "${intro.formattedPrice}/${intro.period.localizedUnitLabel()}"
 
 @Preview
 @Composable
@@ -420,6 +417,7 @@ private fun ProOfferScreenPreview() {
         ProOfferContent(
             uiState = PremiumUiState(),
             snackbarHostState = remember { SnackbarHostState() },
+            feature = ProOfferFeature.Fonts,
             onClose = {},
             onStart = {},
             onRestore = {},

@@ -352,6 +352,14 @@ internal val TranslationsRu: Map<String, String> = mapOf(
         "Изменить фон предпросмотра",
     "Background is already removed" to
         "Фон уже удалён",
+    "Allow photo upload?" to
+        "Разрешить загрузку фото?",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "Ai Magic безопасно отправляет это фото на наш сервер, чтобы удалить фон. Оно используется только для этого и удаляется в течение 1 часа.",
+    "Not now" to
+        "Не сейчас",
+    "Allow" to
+        "Разрешить",
     "AI background remover is not set up" to
         "Удаление фона с ИИ не настроено",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsRu: Map<String, String> = mapOf(
         "Еженедельно",
     "Monthly" to
         "Ежемесячно",
+    "Yearly" to
+        "Ежегодно",
     "High-Quality Exports" to
         "Экспорт в высоком качестве",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsRu: Map<String, String> = mapOf(
         "Создавайте потрясающие коллажи и красивые рамки с безлимитными премиум-инструментами дизайна",
     "Then {0}/{1} will be charged." to
         "Затем будет списываться {0}/{1}.",
+    "{0} then {1}" to
+        "{0}, затем {1}",
+    "Pay {0} for {1} then {2}" to
+        "Оплатите {0} за {1}, затем {2}",
     "2000+ Layouts" to
         "Более 2000 макетов",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsRu: Map<String, String> = mapOf(
         "Более 100 наложений",
     "2000+ Fonts" to
         "Более 2000 шрифтов",
+    "Custom Colors" to
+        "Свои цвета",
     "Reminders" to
         "Напоминания",
     "Your photos miss you 📸" to

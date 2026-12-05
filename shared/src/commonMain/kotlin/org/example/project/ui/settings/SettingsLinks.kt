@@ -13,16 +13,10 @@ internal object SettingsLinks {
      * its store links are built from the package name.
      */
     const val AppStoreId = "6831080271"
-    const val PrivacyPolicyUrl = "https://gamemaxstudio.com/privacy-policy/"
+    const val PrivacyPolicyUrl = "https://gamemaxstudio.com/privacy-policy-terms/"
 
-    /**
-     * Terms of Use. iOS: Apple's standard EULA, which App Review accepts as the terms for
-     * subscriptions (guideline 3.1.2). Android: the privacy policy, which covers both there.
-     */
-    val TermsOfUseUrl: String get() = platformTermsOfUseUrl(PrivacyPolicyUrl)
-
-    /** There is no separate about page either: About Us opens the privacy policy too. */
-    const val AboutUsUrl = PrivacyPolicyUrl
+    /** Terms of Use: Part 2 of the same page, opened at its `#terms` section on both platforms. */
+    const val TermsOfUseUrl = PrivacyPolicyUrl + "#terms"
 
     /** The developer's App Store page, opened by More Apps on both platforms. */
     const val MoreAppsUrl = "https://apps.apple.com/us/developer/ozi-gamemax-entertainment/id1781183024"
@@ -37,6 +31,3 @@ internal fun shareAppMessage(storeUrl: String): String =
         "I've been making gorgeous photo collages with Collage Maker: Pic Editor 📸✨ Tons of layouts, templates, filters and stickers — and it's free. Try it out:\n{0}",
         storeUrl,
     )
-
-/** The Terms of Use link for this platform; [fallback] is the privacy policy. */
-internal expect fun platformTermsOfUseUrl(fallback: String): String

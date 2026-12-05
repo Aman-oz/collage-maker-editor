@@ -352,6 +352,14 @@ internal val TranslationsJa: Map<String, String> = mapOf(
         "プレビューの背景を変更",
     "Background is already removed" to
         "背景はすでに削除されています",
+    "Allow photo upload?" to
+        "写真のアップロードを許可しますか？",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "Ai Magicは背景を削除するため、この写真を安全に当社サーバーへ送信します。この目的にのみ使用され、1時間以内に削除されます。",
+    "Not now" to
+        "今はしない",
+    "Allow" to
+        "許可",
     "AI background remover is not set up" to
         "AI背景削除が設定されていません",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsJa: Map<String, String> = mapOf(
         "週額",
     "Monthly" to
         "月間",
+    "Yearly" to
+        "年間",
     "High-Quality Exports" to
         "高画質で書き出し",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsJa: Map<String, String> = mapOf(
         "無制限のプレミアムデザインツールで、素敵なコラージュや美しいフレームを作成",
     "Then {0}/{1} will be charged." to
         "その後、{0}/{1}が請求されます。",
+    "{0} then {1}" to
+        "{0}、その後 {1}",
+    "Pay {0} for {1} then {2}" to
+        "{1}は{0}、その後 {2}",
     "2000+ Layouts" to
         "2000以上のレイアウト",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsJa: Map<String, String> = mapOf(
         "100以上のオーバーレイ",
     "2000+ Fonts" to
         "2000以上のフォント",
+    "Custom Colors" to
+        "カスタムカラー",
     "Reminders" to
         "リマインダー",
     "Your photos miss you 📸" to

@@ -31,11 +31,20 @@ private const val Tag = "BgRemoverVM"
 class BackgroundRemoverEditorViewModel internal constructor(
     private val session: ImageEditSession,
     private val api: BackgroundRemoverApi,
-    settings: AppSettings,
+    private val settings: AppSettings,
 ) : ViewModel() {
 
     /** AI Magic is a premium feature. */
     val isPremium: StateFlow<Boolean> = settings.isPremium
+
+    /** Whether Ai Magic must ask before its first upload (see [AppSettings.aiUploadAllowed]). */
+    val needsAiUploadConsent: Boolean get() = !settings.aiUploadAllowed
+
+    /** The user tapped Allow on the upload notice; it isn't shown again. */
+    fun allowAiUpload() {
+        settings.aiUploadAllowed = true
+        AppLog.i(Tag, "Ai Magic photo upload allowed")
+    }
 
     /**
      * True while an AI removal is uploading/downloading. It runs here rather than in the screen so

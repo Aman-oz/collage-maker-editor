@@ -1,5 +1,6 @@
 package org.example.project.ui.collage
 
+import org.example.project.ui.premium.ProOfferFeature
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.CompositionLocalProvider
@@ -428,9 +429,13 @@ private fun CollageEditorContent(
                 // A premium layout can be tried by anyone; for a non-subscriber this bar under the photo
                 // says so and leads to the paywall, as Done does.
                 val readyCollage = (uiState as? CollageEditorUiState.Ready)?.collage
-                val onLockedPremium = (readyCollage?.template?.isPremium == true && !isSubscribed) ||
+                val lockedLayout = readyCollage?.template?.isPremium == true && !isSubscribed
+                val onLockedPremium = lockedLayout ||
                     (readyCollage?.backgroundArt?.isPremium == true && !backgroundsUnlocked)
-                ProFeatureBar(visible = onLockedPremium)
+                ProFeatureBar(
+                    visible = onLockedPremium,
+                    feature = if (lockedLayout) ProOfferFeature.Collage else ProOfferFeature.Backgrounds,
+                )
                 PreventScreenCapture(enabled = onLockedPremium)
             }
         },

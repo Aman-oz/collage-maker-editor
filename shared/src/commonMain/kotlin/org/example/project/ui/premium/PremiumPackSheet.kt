@@ -268,6 +268,7 @@ private fun PremiumPackContent(
             busy = busy,
             onStart = onStart,
             onTermsAndPrivacy = onTermsAndPrivacy,
+            offerLine = trialOrIntroLine(product),
         )
     }
 }

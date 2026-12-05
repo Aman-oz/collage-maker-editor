@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
@@ -60,9 +61,10 @@ import org.example.project.data.billing.BillingStatus
 import org.example.project.data.billing.SubscriptionPlan
 import org.example.project.i18n.tr
 import org.example.project.ui.common.ReadableContentMaxWidth
-import org.example.project.ui.common.isSideBySideEditor
+import org.example.project.ui.premium.isSideBySidePaywall
 import org.example.project.ui.common.readableWidth
 import org.example.project.ui.premium.CardBackdrop
+import org.example.project.ui.premium.trialOrIntroLine
 import org.example.project.ui.premium.FeatureCard
 import org.example.project.ui.premium.FeatureCardItem
 import org.example.project.ui.premium.FeatureCardShadowRoom
@@ -82,6 +84,8 @@ import org.example.project.ui.preview.ThemePreviews
 import org.example.project.ui.settings.SettingsLinks
 import org.koin.compose.viewmodel.koinViewModel
 import photocollagemaker.shared.generated.resources.Res
+import photocollagemaker.shared.generated.resources.color_card_premium
+import photocollagemaker.shared.generated.resources.frames_card_premium
 import photocollagemaker.shared.generated.resources.img_premium_scrolliing_card_filter
 import photocollagemaker.shared.generated.resources.img_premium_scrolliing_card_layout
 import photocollagemaker.shared.generated.resources.img_premium_scrolliing_card_sticker
@@ -101,6 +105,8 @@ private val ShopPremiumCards = listOf(
     FeatureCard(Res.drawable.img_premium_scrolling_card_text, Icons.Outlined.TextFields, "2000+ Fonts"),
     FeatureCard(Res.drawable.img_premium_scrolling_card_overlay, Icons.Outlined.Layers, "100+ Overlays"),
     FeatureCard(Res.drawable.img_premium_scrolling_card_background, Icons.Outlined.Wallpaper, "200+ Backgrounds"),
+    FeatureCard(Res.drawable.frames_card_premium, null, "5000+ Frames"),
+    FeatureCard(Res.drawable.color_card_premium, null, "Custom Colors"),
     FeatureCard(Res.drawable.img_premium_scrolliing_card_watermark, Icons.Outlined.BrandingWatermark, "No Watermark"),
 )
 
@@ -160,29 +166,32 @@ private fun ShopPremiumContent(
     onTermsAndPrivacy: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // Saved by name: an enum is not saveable on every platform, a String is.
-    var selectedName by rememberSaveable { mutableStateOf(PremiumPlan.Weekly.name) }
-    val selected = PremiumPlan.valueOf(selectedName)
     val subscribed = uiState.billing.activePlan != null
     val activePlan = uiState.billing.activePlan?.let(PremiumPlan::of)
+    val visiblePlans = remember(activePlan) { PremiumPlan.visibleFromRemoteConfig(activePlan) }
+    // Saved by name: an enum is not saveable on every platform, a String is.
+    var selectedName by rememberSaveable { mutableStateOf(visiblePlans.first().name) }
+    val selected = PremiumPlan.valueOf(selectedName).takeIf { it in visiblePlans } ?: visiblePlans.first()
     // A subscriber opens on the plan they already have.
     LaunchedEffect(activePlan) {
         if (activePlan != null) selectedName = activePlan.name
     }
     val products = uiState.billing.products
-    val savings = savingsOverWeeklyPercent(products[SubscriptionPlan.Weekly], products[SubscriptionPlan.Monthly])
+    val weekly = products[SubscriptionPlan.Weekly]
     val onRestoreClick = { if (!uiState.busy) onRestore() }
 
     val plans: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            PremiumPlan.entries.forEach { plan ->
+            visiblePlans.forEach { plan ->
+                // Monthly and Yearly show how much they save over paying weekly.
+                val savings = if (plan == PremiumPlan.Weekly) null else savingsOverWeeklyPercent(weekly, products[plan.plan])
                 PlanPill(
                     plan = plan,
                     product = products[plan.plan],
                     loading = uiState.billing.status == BillingStatus.Connecting,
                     badge = when {
                         plan == activePlan -> tr("CURRENT")
-                        plan == PremiumPlan.Monthly && savings != null -> tr("SAVE {0}%", savings)
+                        savings != null -> tr("SAVE {0}%", savings)
                         else -> null
                     },
                     selected = plan == selected,
@@ -203,6 +212,7 @@ private fun ShopPremiumContent(
             busy = uiState.busy,
             onStart = { onStart(selected) },
             onTermsAndPrivacy = onTermsAndPrivacy,
+            offerLine = if (selected == activePlan) null else trialOrIntroLine(products[selected.plan]),
         )
     }
 
@@ -211,7 +221,7 @@ private fun ShopPremiumContent(
     BoxWithConstraints(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // A phone on its side: the header takes the left side at full height, the plans and the
         // button the right, as the paywall does.
-        if (isSideBySideEditor(maxWidth, maxHeight)) {
+        if (isSideBySidePaywall(maxWidth, maxHeight)) {
             Row(modifier = Modifier.fillMaxSize()) {
                 CardsHeader(
                     pagerState = pagerState,
@@ -233,8 +243,10 @@ private fun ShopPremiumContent(
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 20.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        plans()
+                        // Capped, so on a tablet the plans don't stretch across half the screen.
+                        Box(modifier = Modifier.widthIn(max = 460.dp)) { plans() }
                     }
                     footer()
                 }

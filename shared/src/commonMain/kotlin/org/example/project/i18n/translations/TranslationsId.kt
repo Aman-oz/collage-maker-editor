@@ -352,6 +352,14 @@ internal val TranslationsId: Map<String, String> = mapOf(
         "Ubah latar pratinjau",
     "Background is already removed" to
         "Latar belakang sudah dihapus",
+    "Allow photo upload?" to
+        "Izinkan unggah foto?",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "Ai Magic mengirim foto ini dengan aman ke server kami untuk menghapus latar belakang. Foto hanya digunakan untuk ini dan dihapus dalam 1 jam.",
+    "Not now" to
+        "Nanti saja",
+    "Allow" to
+        "Izinkan",
     "AI background remover is not set up" to
         "Penghapus latar AI belum disiapkan",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsId: Map<String, String> = mapOf(
         "Mingguan",
     "Monthly" to
         "Bulanan",
+    "Yearly" to
+        "Tahunan",
     "High-Quality Exports" to
         "Ekspor kualitas tinggi",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsId: Map<String, String> = mapOf(
         "Buat kolase menakjubkan dan bingkai indah dengan alat desain premium tanpa batas",
     "Then {0}/{1} will be charged." to
         "Lalu akan dikenakan {0}/{1}.",
+    "{0} then {1}" to
+        "{0}, lalu {1}",
+    "Pay {0} for {1} then {2}" to
+        "Bayar {0} untuk {1}, lalu {2}",
     "2000+ Layouts" to
         "2000+ Tata Letak",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsId: Map<String, String> = mapOf(
         "100+ Overlay",
     "2000+ Fonts" to
         "2000+ Font",
+    "Custom Colors" to
+        "Warna kustom",
     "Reminders" to
         "Pengingat",
     "Your photos miss you 📸" to

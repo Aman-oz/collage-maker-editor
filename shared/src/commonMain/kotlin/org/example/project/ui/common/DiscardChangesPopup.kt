@@ -32,7 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.Role
@@ -43,13 +44,6 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import io.github.fletchmckee.liquid.LiquidState
-import kotlin.math.roundToInt
-import io.github.fletchmckee.liquid.rememberLiquidState
-import io.github.fletchmckee.liquid.liquid
-import io.github.fletchmckee.liquid.liquefiable
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.graphics.graphicsLayer
 import org.example.project.i18n.tr
 
 /** "Discard Changes" text colour, as in the design. */
@@ -151,7 +145,6 @@ internal fun DiscardChangesPopup(state: DiscardChangesState, liquidState: Liquid
 private fun DiscardChangesContent(onDiscard: () -> Unit) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     val isLight = MaterialTheme.colorScheme.surface.luminance() > 0.5f
-    val rim = Color.White.copy(alpha = if (isLight) 0.9f else 0.35f)
     Column(modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 24.dp, bottom = 20.dp)) {
         Text(
             text = tr("Are you sure you want to discard your changes?"),
@@ -161,85 +154,44 @@ private fun DiscardChangesContent(onDiscard: () -> Unit) {
             fontWeight = FontWeight.Medium,
         )
         Spacer(Modifier.height(24.dp))
-        DiscardGlassButton(onClick = onDiscard, isLight = isLight, rim = rim)
+        DiscardButton(onClick = onDiscard, isLight = isLight)
     }
 }
 
 /**
- * The glass "Discard Changes" pill, built like [GlassTopBarButton]: it carries its own small
- * backdrop (a red-tinted gradient in a `liquefiable` sibling) for its `liquid` layer to refract, and
- * it bounces with the bubble spring. Glass can't take a `graphicsLayer` squish (Liquid samples from
- * layout bounds), so the pill is resized in layout instead; the underdamped spring overshoots past
- * full size on release, which is the bounce. The slot keeps its size, so nothing around it shifts.
+ * The "Discard Changes" pill: an opaque red-tinted fill with a red outline, so it stands out on
+ * the glass popup over any photo in both themes. It was glass before, and the photo showing through
+ * made it hard to see. Being solid, it takes the bubble squish as a plain `graphicsLayer` scale.
  */
 @Composable
-private fun DiscardGlassButton(onClick: () -> Unit, isLight: Boolean, rim: Color) {
-    val liquidState = rememberLiquidState()
+private fun DiscardButton(onClick: () -> Unit, isLight: Boolean) {
     val bubble = rememberBubbleClick()
-    val backdrop = Brush.linearGradient(
-        listOf(
-            DiscardRed.copy(alpha = if (isLight) 0.08f else 0.14f),
-            Color.White.copy(alpha = if (isLight) 0.55f else 0.08f),
-            DiscardRed.copy(alpha = if (isLight) 0.2f else 0.26f),
-        ),
-    )
-    val squish = Modifier.layout { measurable, constraints ->
-        val width = (constraints.maxWidth * bubble.pressScale).roundToInt().coerceAtLeast(0)
-        val height = (constraints.maxHeight * bubble.pressScale).roundToInt().coerceAtLeast(0)
-        val placeable = measurable.measure(Constraints.fixed(width, height))
-        layout(constraints.maxWidth, constraints.maxHeight) {
-            placeable.place((constraints.maxWidth - width) / 2, (constraints.maxHeight - height) / 2)
-        }
-    }
+    val surface = MaterialTheme.colorScheme.surface
+    // Opaque: the red wash is laid over the theme's surface, so nothing behind shows through.
+    val fill = DiscardRed.copy(alpha = if (isLight) 0.12f else 0.24f).compositeOver(surface)
+    val outline = DiscardRed.copy(alpha = if (isLight) 0.45f else 0.6f)
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(54.dp)
-            .bubbleBurstRing(bubble, DiscardRed),
+            .bubbleClick(bubble, DiscardRed)
+            .shadow(elevation = 6.dp, shape = DiscardButtonShape, spotColor = DiscardRed.copy(alpha = 0.4f))
+            .clip(DiscardButtonShape)
+            .background(fill)
+            .border(1.dp, outline, DiscardButtonShape)
+            .clickable(
+                interactionSource = bubble.interactionSource,
+                indication = null,
+                role = Role.Button,
+                onClick = { bubble.tap(onClick) },
+            ),
         contentAlignment = Alignment.Center,
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(squish)
-                .clip(DiscardButtonShape)
-                .liquefiable(liquidState)
-                .background(backdrop),
+        Text(
+            text = tr("Discard Changes"),
+            color = DiscardRed,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
         )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(squish)
-                .clip(DiscardButtonShape)
-                .liquid(liquidState) {
-                    shape = DiscardButtonShape
-                    frost = 3.dp
-                    curve = 0.4f
-                    refraction = 0.35f
-                    edge = 0.6f
-                    dispersion = 0.15f
-                    saturation = 1.2f
-                    tint = Color.White.copy(alpha = if (isLight) 0.18f else 0.06f)
-                }
-                .border(1.dp, Brush.verticalGradient(listOf(rim, rim.copy(alpha = 0.15f))), DiscardButtonShape)
-                .clickable(
-                    interactionSource = bubble.interactionSource,
-                    indication = null,
-                    role = Role.Button,
-                    onClick = { bubble.tap(onClick) },
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = tr("Discard Changes"),
-                modifier = Modifier.graphicsLayer {
-                    scaleX = bubble.pressScale
-                    scaleY = bubble.pressScale
-                },
-                color = DiscardRed,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-            )
-        }
     }
 }

@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
-import androidx.compose.material.icons.outlined.BorderClear
 import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.OpenWith
 import androidx.compose.material.icons.outlined.Pinch
@@ -53,6 +52,7 @@ import org.example.project.ui.common.GlassTopBarButton
 import org.example.project.ui.preview.ThemePreviews
 import org.example.project.ui.theme.Brand
 import org.jetbrains.compose.resources.vectorResource
+import photocollagemaker.shared.generated.resources.ic_border
 import photocollagemaker.shared.generated.resources.Res
 import photocollagemaker.shared.generated.resources.ic_background
 import photocollagemaker.shared.generated.resources.ic_undo
@@ -82,7 +82,7 @@ private val GuidePoints = listOf(
     },
     GuidePoint("Emoji", "Tap an emoji to place it on the canvas.") { Icons.Outlined.EmojiEmotions },
     GuidePoint("Border", "Set the border width and corner radius. Tap a photo first to change only that one.") {
-        Icons.Outlined.BorderClear
+        vectorResource(Res.drawable.ic_border)
     },
     GuidePoint("Text", "Add text and style it with fonts, colors, shadow and more. Tap a text to edit it again.") {
         Icons.Outlined.TextFields

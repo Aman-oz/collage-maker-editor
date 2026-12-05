@@ -1,5 +1,6 @@
 package org.example.project.ui.stickers
 
+import org.example.project.ui.premium.ProOfferFeature
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -620,7 +621,7 @@ private fun StickersContent(
                 }
                 // Under the photo while a non-subscriber has a premium sticker or effect on it;
                 // applying leads to the paywall the same way.
-                ProFeatureBar(visible = showPro)
+                ProFeatureBar(visible = showPro, feature = ProOfferFeature.Stickers)
                 PreventScreenCapture(enabled = showPro)
             }
 

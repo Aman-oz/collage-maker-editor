@@ -1,5 +1,6 @@
 package org.example.project.ui.overlay
 
+import org.example.project.ui.premium.ProOfferFeature
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -228,7 +229,7 @@ private fun OverlayContent(
             // apply, so not faded out); it is part of the stage so it fades in and out with it, and
             // leads to the paywall like Done does.
             val tryingPremium = selectedPreset?.isPremium == true && intensity > 0f && !isSubscribed
-            ProFeatureBar(visible = tryingPremium)
+            ProFeatureBar(visible = tryingPremium, feature = ProOfferFeature.Overlays)
             PreventScreenCapture(enabled = tryingPremium)
         }
 

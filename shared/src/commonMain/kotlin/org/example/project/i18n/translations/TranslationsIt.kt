@@ -352,6 +352,14 @@ internal val TranslationsIt: Map<String, String> = mapOf(
         "Cambia lo sfondo dell'anteprima",
     "Background is already removed" to
         "Lo sfondo è già stato rimosso",
+    "Allow photo upload?" to
+        "Consentire il caricamento della foto?",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "Ai Magic invia questa foto in modo sicuro al nostro server per rimuovere lo sfondo. Viene usata solo per questo ed eliminata entro 1 ora.",
+    "Not now" to
+        "Non ora",
+    "Allow" to
+        "Consenti",
     "AI background remover is not set up" to
         "La rimozione dello sfondo con IA non è configurata",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsIt: Map<String, String> = mapOf(
         "Settimanale",
     "Monthly" to
         "Mensile",
+    "Yearly" to
+        "Annuale",
     "High-Quality Exports" to
         "Esportazioni di alta qualità",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsIt: Map<String, String> = mapOf(
         "Crea collage straordinari e cornici bellissime con strumenti di design premium illimitati",
     "Then {0}/{1} will be charged." to
         "Poi verranno addebitati {0}/{1}.",
+    "{0} then {1}" to
+        "{0}, poi {1}",
+    "Pay {0} for {1} then {2}" to
+        "Paga {0} per {1}, poi {2}",
     "2000+ Layouts" to
         "Oltre 2000 layout",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsIt: Map<String, String> = mapOf(
         "Oltre 100 sovrapposizioni",
     "2000+ Fonts" to
         "Oltre 2000 font",
+    "Custom Colors" to
+        "Colori personalizzati",
     "Reminders" to
         "Promemoria",
     "Your photos miss you 📸" to

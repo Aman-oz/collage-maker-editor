@@ -57,6 +57,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.CornerRadius
@@ -109,6 +110,7 @@ import org.example.project.ui.common.isSideBySideEditor
 import org.example.project.ui.common.navSharedElement
 import org.example.project.ui.common.wholeNumberLabel
 import org.example.project.ui.common.GlassDialogHost
+import org.example.project.ui.settings.SettingsLinks
 import org.example.project.ui.common.LoadingOverlay
 import org.example.project.ui.common.MaskBrushSizeDefault
 import org.example.project.ui.common.MaskBrushSizeRange
@@ -211,6 +213,8 @@ fun BackgroundRemoverEditorScreen(
         aiApplied = viewModel.hasAiCutOut,
         messages = viewModel.messages,
         onAiMagic = viewModel::removeBackgroundWithAi,
+        needsAiUploadConsent = { viewModel.needsAiUploadConsent },
+        onAllowAiUpload = viewModel::allowAiUpload,
         onOpenPremium = onOpenPremium,
         onPush = viewModel::push,
         onUndo = viewModel::undo,
@@ -234,6 +238,8 @@ private fun BackgroundRemoverEditorContent(
     aiApplied: Boolean,
     messages: Flow<String>,
     onAiMagic: () -> Unit,
+    needsAiUploadConsent: () -> Boolean = { false },
+    onAllowAiUpload: () -> Unit = {},
     onOpenPremium: () -> Unit,
     onPush: (EraseOp) -> Unit,
     onUndo: () -> Unit,
@@ -277,6 +283,14 @@ private fun BackgroundRemoverEditorContent(
     var isAdjustingBrush by remember { mutableStateOf(false) }
     var cursorPositionPx by remember { mutableStateOf(Offset.Zero) }
     var showAiPremiumDialog by remember { mutableStateOf(false) }
+    // The one-time "your photo will be uploaded" notice, shown before Ai Magic's first upload.
+    var showAiConsentDialog by remember { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
+
+    /** Ai Magic past the upload notice: premium users run it, free users get the unlock offer. */
+    fun startAiMagic() {
+        if (isPremium) onAiMagic() else showAiPremiumDialog = true
+    }
     // Ignores "Unlock free" taps while its rewarded ad is loading or showing.
     var rewardedInFlight by remember { mutableStateOf(false) }
 
@@ -337,6 +351,11 @@ private fun BackgroundRemoverEditorContent(
         state = rememberNavigationEventState(NavigationEventInfo.None),
         isBackEnabled = showAiPremiumDialog,
         onBackCompleted = { showAiPremiumDialog = false },
+    )
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = showAiConsentDialog,
+        onBackCompleted = { showAiConsentDialog = false },
     )
 
     // The unlock dialog is Liquid Glass over the eraser, so the eraser is its liquefiable backdrop.
@@ -632,7 +651,8 @@ private fun BackgroundRemoverEditorContent(
                         enabled = original != null && !aiRunning,
                         onClick = {
                             AppLog.d(ScreenTag, "Ai Magic tapped (premium: $isPremium, applied: $aiApplied)")
-                            if (isPremium) onAiMagic() else showAiPremiumDialog = true
+                            // Asked before the unlock offer, so nobody watches an ad and then declines the upload.
+                            if (needsAiUploadConsent()) showAiConsentDialog = true else startAiMagic()
                         },
                     )
                 }
@@ -657,6 +677,22 @@ private fun BackgroundRemoverEditorContent(
         }
 
         DiscardChangesPopup(discard, liquidState)
+
+        GlassDialogHost(
+            visible = showAiConsentDialog,
+            liquidState = liquidState,
+            onDismiss = { showAiConsentDialog = false },
+        ) {
+            AiUploadConsentDialog(
+                onAllow = {
+                    onAllowAiUpload()
+                    showAiConsentDialog = false
+                    startAiMagic()
+                },
+                onNotNow = { showAiConsentDialog = false },
+                onPrivacyPolicy = { runCatching { uriHandler.openUri(SettingsLinks.PrivacyPolicyUrl) } },
+            )
+        }
 
         GlassDialogHost(
             visible = showAiPremiumDialog,

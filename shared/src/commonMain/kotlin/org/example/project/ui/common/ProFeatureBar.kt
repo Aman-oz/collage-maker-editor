@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import org.example.project.data.billing.PremiumPack
 import org.example.project.i18n.tr
 import org.example.project.ui.premium.LocalOpenProOffer
+import org.example.project.ui.premium.ProOfferFeature
 import org.example.project.ui.premium.SelectedPlanGradient
 import org.example.project.ui.preview.ThemePreviews
 import org.jetbrains.compose.resources.painterResource
@@ -42,11 +43,16 @@ import photocollagemaker.shared.generated.resources.ic_premium_icon
  * filter, an overlay, a template or a frame): the crown and "Try this Pro feature for free" on the paywall's
  * selected-plan gradient, "Get PRO" at the end. The whole bar opens the single-plan paywall
  * ([org.example.project.ui.premium.ProOfferScreen], through [LocalOpenProOffer]), offering [pack]
- * on its own if it is left without subscribing. It slides open when [visible] turns on, so a screen
+ * on its own if it is left without subscribing, with its hero opening on [feature]'s picture. It slides open when [visible] turns on, so a screen
  * can leave it in place and only flip the flag.
  */
 @Composable
-internal fun ProFeatureBar(visible: Boolean, modifier: Modifier = Modifier, pack: PremiumPack? = null) {
+internal fun ProFeatureBar(
+    visible: Boolean,
+    feature: ProOfferFeature,
+    modifier: Modifier = Modifier,
+    pack: PremiumPack? = null,
+) {
     val openProOffer = LocalOpenProOffer.current
     AnimatedVisibility(
         visible = visible,
@@ -63,7 +69,7 @@ internal fun ProFeatureBar(visible: Boolean, modifier: Modifier = Modifier, pack
                 .clickable(
                     interactionSource = bounce.interactionSource,
                     indication = LocalIndication.current,
-                    onClick = { openProOffer(pack) },
+                    onClick = { openProOffer(pack, feature) },
                 )
                 .padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -104,6 +110,6 @@ internal fun ProFeatureBar(visible: Boolean, modifier: Modifier = Modifier, pack
 @Composable
 private fun ProFeatureBarPreview() {
     ThemePreviews {
-        ProFeatureBar(visible = true)
+        ProFeatureBar(visible = true, feature = ProOfferFeature.Filters)
     }
 }

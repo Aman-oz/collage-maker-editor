@@ -1,5 +1,6 @@
 package org.example.project.ui.layouteditor
 
+import org.example.project.ui.premium.ProOfferFeature
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -131,6 +132,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import photocollagemaker.shared.generated.resources.ic_border
 import photocollagemaker.shared.generated.resources.Res
 import photocollagemaker.shared.generated.resources.icon_rotate
 import photocollagemaker.shared.generated.resources.icon_mirror
@@ -157,7 +159,6 @@ import photocollagemaker.shared.generated.resources.ic_sticker_editor
 import photocollagemaker.shared.generated.resources.ic_text_editor
 import photocollagemaker.shared.generated.resources.ic_trash
 import photocollagemaker.shared.generated.resources.ic_undo
-import photocollagemaker.shared.generated.resources.icon_border
 import photocollagemaker.shared.generated.resources.icon_canvas
 import photocollagemaker.shared.generated.resources.icon_frame
 import photocollagemaker.shared.generated.resources.icon_layout
@@ -191,7 +192,7 @@ internal enum class LayoutOption(private val englishLabel: String, val icon: Dra
     Canvas("Canvas", Res.drawable.icon_canvas, 34.dp),
     Layout("Layout", Res.drawable.icon_layout, 34.dp),
     Margin("Margin", Res.drawable.icon_margin, 34.dp),
-    Border("Border", Res.drawable.icon_border, 34.dp),
+    Border("Border", Res.drawable.ic_border, 36.dp),
     Transform("Transform", Res.drawable.icon_transfom, 34.dp),
     Mirror("Mirror", Res.drawable.icon_mirror, 36.dp),
     Rotate("Rotate", Res.drawable.icon_rotate, 34.dp),
@@ -602,10 +603,14 @@ private fun LayoutEditorContent(
 
                             // A premium layout can be tried by anyone; for a non-subscriber this bar under the
                             // canvas says so and leads to the paywall, as Done does.
-                            val onLockedPremium = (edit?.template?.title in premiumLayouts && !isSubscribed) ||
-                                (edit?.frameArt?.isPremium == true && !framesUnlocked) ||
-                                (edit?.backgroundArt?.isPremium == true && !backgroundsUnlocked)
-                            ProFeatureBar(visible = onLockedPremium)
+                            val lockedFeature = when {
+                                edit?.template?.title in premiumLayouts && !isSubscribed -> ProOfferFeature.Layouts
+                                edit?.frameArt?.isPremium == true && !framesUnlocked -> ProOfferFeature.Frames
+                                edit?.backgroundArt?.isPremium == true && !backgroundsUnlocked -> ProOfferFeature.Backgrounds
+                                else -> null
+                            }
+                            val onLockedPremium = lockedFeature != null
+                            ProFeatureBar(visible = onLockedPremium, feature = lockedFeature ?: ProOfferFeature.Layouts)
                             PreventScreenCapture(enabled = onLockedPremium)
                         }
                     },

@@ -352,6 +352,14 @@ internal val TranslationsFr: Map<String, String> = mapOf(
         "Changer l'arrière-plan de l'aperçu",
     "Background is already removed" to
         "L'arrière-plan est déjà supprimé",
+    "Allow photo upload?" to
+        "Autoriser l'envoi de la photo ?",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "Ai Magic envoie cette photo de manière sécurisée à notre serveur pour supprimer l'arrière-plan. Elle sert uniquement à cela et est supprimée sous 1 heure.",
+    "Not now" to
+        "Pas maintenant",
+    "Allow" to
+        "Autoriser",
     "AI background remover is not set up" to
         "La suppression d'arrière-plan par IA n'est pas configurée",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsFr: Map<String, String> = mapOf(
         "Hebdomadaire",
     "Monthly" to
         "Mensuel",
+    "Yearly" to
+        "Annuel",
     "High-Quality Exports" to
         "Exports haute qualité",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsFr: Map<String, String> = mapOf(
         "Créez des collages époustouflants et de beaux cadres avec des outils de design premium illimités",
     "Then {0}/{1} will be charged." to
         "Ensuite, {0}/{1} seront facturés.",
+    "{0} then {1}" to
+        "{0}, puis {1}",
+    "Pay {0} for {1} then {2}" to
+        "Payez {0} pendant {1}, puis {2}",
     "2000+ Layouts" to
         "Plus de 2000 mises en page",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsFr: Map<String, String> = mapOf(
         "Plus de 100 superpositions",
     "2000+ Fonts" to
         "Plus de 2000 polices",
+    "Custom Colors" to
+        "Couleurs personnalisées",
     "Reminders" to
         "Rappels",
     "Your photos miss you 📸" to

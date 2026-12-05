@@ -1,5 +1,6 @@
 package org.example.project.ui.text
 
+import org.example.project.ui.premium.ProOfferFeature
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -700,7 +701,7 @@ private fun TextContent(
             }
             // Under the photo while a non-subscriber has a premium font on a text; finishing leads to
             // the paywall the same way.
-            ProFeatureBar(visible = premiumFontInUse)
+            ProFeatureBar(visible = premiumFontInUse, feature = ProOfferFeature.Fonts)
             PreventScreenCapture(enabled = premiumFontInUse)
 
             ToolPanel {

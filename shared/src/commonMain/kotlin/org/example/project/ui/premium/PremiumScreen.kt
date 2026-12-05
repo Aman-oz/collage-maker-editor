@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.text.TextAutoSize
+import com.ozi.nextgen.compose.ads_kmp.OziAds
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -36,6 +37,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -46,7 +48,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.BrandingWatermark
@@ -79,6 +80,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
@@ -115,7 +117,6 @@ import org.example.project.i18n.AppLocale
 import org.example.project.i18n.tr
 import org.example.project.ui.common.ReadableContentMaxWidth
 import org.example.project.ui.common.bubbleClick
-import org.example.project.ui.common.isSideBySideEditor
 import org.example.project.ui.common.readableWidth
 import org.example.project.ui.common.rememberBubbleClick
 import org.example.project.ui.preview.ThemePreviews
@@ -124,6 +125,8 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 import photocollagemaker.shared.generated.resources.Res
+import photocollagemaker.shared.generated.resources.color_card_premium
+import photocollagemaker.shared.generated.resources.frames_card_premium
 import photocollagemaker.shared.generated.resources.img_collage_premium
 import photocollagemaker.shared.generated.resources.img_freestyle_premium
 import photocollagemaker.shared.generated.resources.img_premium_scrolliing_card_filter
@@ -143,6 +146,16 @@ internal val SelectedPlanGradient = Brush.horizontalGradient(listOf(Color(0xFFDD
 
 /** The dark chip carrying a plan's badge ("SAVE 80%"). */
 internal val PlanBadgeColor = Color(0xFF26262B)
+
+/**
+ * The plan badge's fill and text for the current theme: the dark chip with white text on light
+ * backgrounds; white with brand-red text on dark ones, where the dark chip would vanish against the
+ * dark plan cards (and a red chip against the selected red card).
+ */
+@Composable
+private fun planBadgeColors(): Pair<Color, Color> =
+    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color.White to PremiumRed
+    else PlanBadgeColor to Color.White
 
 // Chrome follows the app theme (AppTheme light/dark); only the brand accents are fixed.
 private val PremiumText: Color @Composable get() = MaterialTheme.colorScheme.onBackground
@@ -173,8 +186,30 @@ internal const val HeroSlideMillis = 750
 /** How far the parallax image lags behind its page, as a fraction of the page width. */
 private const val HeroParallax = 0.45f
 
+/**
+ * Whether a paywall puts its hero (or cards) on the left and the plans on the right: any screen
+ * wider than tall. Stacked, the hero alone takes most of a landscape iPad's height and pushes the
+ * plans under the Continue button, so unlike the editors this isn't limited to a phone's height.
+ */
+internal fun isSideBySidePaywall(width: Dp, height: Dp): Boolean = width > height
+
+/** Side-by-side hero heights from here up (a landscape tablet) get the full-size title and cards. */
+private val RoomySideHeroHeight = 600.dp
+
+/** How wide the plans get beside the hero, so on a tablet they don't stretch across half the screen. */
+private val SidePlansMaxWidth = 460.dp
+
 /** How far the features card rides up over the bottom of the hero. */
 private val CardOverlap = 36.dp
+
+/** Where the close button and Restore sit down the hero, as a fraction of its height (the design's 21.6%). */
+private const val TopRowFraction = 0.216f
+
+/** Below the close / Restore row's centre, where the in-app paywall's title starts. */
+private val TopRowClearance = 26.dp
+
+/** Space between the in-app paywall's description and its feature cards. */
+private val HeadingToCardsGap = 20.dp
 
 /** How long after the paywall opens before its close button appears. */
 private const val CloseButtonDelayMillis = 3_000L
@@ -191,6 +226,7 @@ internal enum class PremiumPlan(
 ) {
     Weekly(SubscriptionPlan.Weekly, "Weekly", "week"),
     Monthly(SubscriptionPlan.Monthly, "Monthly", "month"),
+    Yearly(SubscriptionPlan.Yearly, "Yearly", "year"),
     ;
 
     // In the app's current language; read them where they are shown, never keep them.
@@ -203,6 +239,29 @@ internal enum class PremiumPlan(
          * a store plan not on sale here (an old Yearly subscriber).
          */
         fun of(plan: SubscriptionPlan): PremiumPlan? = entries.firstOrNull { it.plan == plan.basePlan }
+
+        /** Remote Config key choosing the plans: `premium_plans_android` / `premium_plans_ios`. */
+        val RemoteKey: String get() = "premium_plans_${OziAds.platformName}"
+
+        /** Shown when [RemoteKey] is missing, empty or names no known plan. */
+        val DefaultVisible: List<PremiumPlan> = listOf(Monthly, Yearly)
+
+        /** The plans this platform's Remote Config asks for, in its order. */
+        fun visibleFromRemoteConfig(active: PremiumPlan?): List<PremiumPlan> =
+            visible(runCatching { OziAds.remoteValue(RemoteKey) }.getOrNull(), active)
+
+        /**
+         * Parses [raw], a comma-separated list such as `weekly,yearly` (any case; the order given is
+         * the order shown). Unknown names are ignored; nothing usable gives [DefaultVisible]. The
+         * plan the user is subscribed to, [active], is always listed so it can show "CURRENT".
+         */
+        fun visible(raw: String?, active: PremiumPlan?): List<PremiumPlan> {
+            val asked = raw.orEmpty().split(',')
+                .mapNotNull { name -> entries.firstOrNull { it.name.equals(name.trim(), ignoreCase = true) } }
+                .distinct()
+                .ifEmpty { DefaultVisible }
+            return if (active == null || active in asked) asked else asked + active
+        }
     }
 }
 
@@ -214,8 +273,11 @@ private val PremiumFeatures = listOf(
     "Exclusive Fonts & Filters",
 )
 
-/** One card of the in-app paywall's carousel: a picture, with its icon and label drawn over it. */
-internal class FeatureCard(val image: DrawableResource, val icon: ImageVector, val englishLabel: String)
+/**
+ * One card of the in-app paywall's carousel: a picture, with its label (and [icon], unless the
+ * picture has its own) drawn over it.
+ */
+internal class FeatureCard(val image: DrawableResource, val icon: ImageVector?, val englishLabel: String)
 
 /** Shown in place of [PremiumFeatures] when the paywall is opened from inside the app. */
 internal val FeatureCards = listOf(
@@ -225,6 +287,8 @@ internal val FeatureCards = listOf(
     FeatureCard(Res.drawable.img_premium_scrolling_card_text, Icons.Outlined.TextFields, "2000+ Fonts"),
     FeatureCard(Res.drawable.img_premium_scrolling_card_overlay, Icons.Outlined.Layers, "100+ Overlays"),
     FeatureCard(Res.drawable.img_premium_scrolling_card_background, Icons.Outlined.Wallpaper, "200+ Backgrounds"),
+    FeatureCard(Res.drawable.frames_card_premium, null, "5000+ Frames"),
+    FeatureCard(Res.drawable.color_card_premium, null, "Custom Colors"),
     FeatureCard(Res.drawable.img_premium_scrolliing_card_watermark, Icons.Outlined.BrandingWatermark, "No Watermark"),
 )
 
@@ -308,17 +372,18 @@ private fun PremiumContent(
     modifier: Modifier = Modifier,
     featureCards: Boolean = false,
 ) {
-    // Saved by name: an enum is not saveable on every platform, a String is.
-    var selectedName by rememberSaveable { mutableStateOf(PremiumPlan.Weekly.name) }
-    val selected = PremiumPlan.valueOf(selectedName)
     val subscribed = uiState.billing.activePlan != null
     val activePlan = uiState.billing.activePlan?.let(PremiumPlan::of)
+    val visiblePlans = remember(activePlan) { PremiumPlan.visibleFromRemoteConfig(activePlan) }
+    // Saved by name: an enum is not saveable on every platform, a String is.
+    var selectedName by rememberSaveable { mutableStateOf(visiblePlans.first().name) }
+    val selected = PremiumPlan.valueOf(selectedName).takeIf { it in visiblePlans } ?: visiblePlans.first()
     // A subscriber opens on the plan they already have.
     LaunchedEffect(activePlan) {
         if (activePlan != null) selectedName = activePlan.name
     }
     val products = uiState.billing.products
-    val savings = savingsOverWeeklyPercent(products[SubscriptionPlan.Weekly], products[SubscriptionPlan.Monthly])
+    val weekly = products[SubscriptionPlan.Weekly]
 
     BoxWithConstraints(
         modifier = modifier
@@ -328,17 +393,19 @@ private fun PremiumContent(
         // A phone on its side: stacked, the hero alone is taller than the screen, so it takes the
         // left side with the features card over its faded bottom, and the plans and button sit
         // beside it, all on the first screen.
-        val landscape = isSideBySideEditor(maxWidth, maxHeight)
+        val landscape = isSideBySidePaywall(maxWidth, maxHeight)
         val plans: @Composable () -> Unit = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                PremiumPlan.entries.forEach { plan ->
+                visiblePlans.forEach { plan ->
+                    // Monthly and Yearly show how much they save over paying weekly.
+                    val savings = if (plan == PremiumPlan.Weekly) null else savingsOverWeeklyPercent(weekly, products[plan.plan])
                     PlanPill(
                         plan = plan,
                         product = products[plan.plan],
                         loading = uiState.billing.status == BillingStatus.Connecting,
                         badge = when {
                             plan == activePlan -> tr("CURRENT")
-                            plan == PremiumPlan.Monthly && savings != null -> tr("SAVE {0}%", savings)
+                            savings != null -> tr("SAVE {0}%", savings)
                             else -> null
                         },
                         selected = plan == selected,
@@ -359,6 +426,7 @@ private fun PremiumContent(
                 busy = uiState.busy,
                 onStart = { onStart(selected) },
                 onTermsAndPrivacy = onTermsAndPrivacy,
+                offerLine = if (selected == activePlan) null else trialOrIntroLine(products[selected.plan]),
             )
         }
         val onRestoreClick = { if (!uiState.busy) onRestore() }
@@ -388,8 +456,9 @@ private fun PremiumContent(
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 20.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        plans()
+                        Box(modifier = Modifier.widthIn(max = SidePlansMaxWidth)) { plans() }
                     }
                     footer()
                 }
@@ -425,12 +494,12 @@ private fun PremiumContent(
 
 /**
  * The looping hero pager over [imageCount] images, advancing on its own every [HeroAutoAdvanceMillis].
- * Its page modulo [imageCount] is the image on show.
+ * Its page modulo [imageCount] is the image on show; it opens on image [startIndex].
  */
 @Composable
-internal fun rememberHeroPagerState(imageCount: Int = HeroImages.size): PagerState {
+internal fun rememberHeroPagerState(imageCount: Int = HeroImages.size, startIndex: Int = 0): PagerState {
     val pagerState = rememberPagerState(
-        initialPage = HeroLoopPageCount / 2 - (HeroLoopPageCount / 2) % imageCount,
+        initialPage = HeroLoopPageCount / 2 - (HeroLoopPageCount / 2) % imageCount + startIndex % imageCount,
         pageCount = { HeroLoopPageCount },
     )
     // Keyed on the settled page, so a user swipe restarts the countdown instead of being followed
@@ -459,19 +528,27 @@ private fun PremiumTop(onClose: (() -> Unit)?, onRestore: () -> Unit, featureCar
         // Full width, but no taller than the hero is at the content's capped width: on a tablet the
         // width-derived height would push the plans and the button below the fold.
         val heroHeight = minOf(maxWidth, ReadableContentMaxWidth) * HeroAspect
+        val cardWidth = minOf(maxWidth, ReadableContentMaxWidth) * FeatureCardWidthFraction
         val cardsPagerState = if (featureCards) rememberHeroPagerState(FeatureCards.size) else null
         if (cardsPagerState != null) {
-            CardBackdrop(
-                backdrops = rememberBlurredBackdrops(FeatureCards),
-                current = cardsPagerState.currentPage % FeatureCards.size,
-                modifier = Modifier.fillMaxWidth().height(heroHeight).clipToBounds(),
-            )
-            // Centred in the part of the header the cards leave clear.
-            Box(
-                modifier = Modifier.fillMaxWidth().height(heroHeight - CardOverlap),
-                contentAlignment = Alignment.Center,
-            ) {
-                GetPremiumHeading(compact = false)
+            // Title and description right under the close / Restore row, then the cards a little
+            // below them, so the plans come up the screen too. The backdrop runs behind all of it
+            // and fades into the page under the cards.
+            Box(modifier = Modifier.fillMaxWidth()) {
+                CardBackdrop(
+                    backdrops = rememberBlurredBackdrops(FeatureCards),
+                    current = cardsPagerState.currentPage % FeatureCards.size,
+                    modifier = Modifier.matchParentSize().clipToBounds(),
+                )
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Spacer(Modifier.height(heroHeight * TopRowFraction + TopRowClearance))
+                    GetPremiumHeading(compact = false)
+                    Spacer(Modifier.height(HeadingToCardsGap - FeatureCardShadowRoom))
+                    FeatureCarousel(pagerState = cardsPagerState, cardWidth = cardWidth)
+                }
             }
         } else {
             val pagerState = rememberHeroPagerState()
@@ -484,21 +561,15 @@ private fun PremiumTop(onClose: (() -> Unit)?, onRestore: () -> Unit, featureCar
         // Top-left, below the status bar, where the design places it (≈ 8.7% across, 21.6% down the hero).
         if (onClose != null) CloseButton(
             onClose = onClose,
-            modifier = Modifier.offset(x = maxWidth * 0.087f - 20.dp, y = heroHeight * 0.216f - 20.dp),
+            modifier = Modifier.offset(x = maxWidth * 0.087f - 20.dp, y = heroHeight * TopRowFraction - 20.dp),
         )
         RestoreChip(
             onClick = onRestore,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .offset(x = (-16).dp, y = heroHeight * 0.216f - 16.dp),
+                .offset(x = (-16).dp, y = heroHeight * TopRowFraction - 16.dp),
         )
-        if (cardsPagerState != null) {
-            FeatureCarousel(
-                pagerState = cardsPagerState,
-                cardWidth = minOf(maxWidth, ReadableContentMaxWidth) * FeatureCardWidthFraction,
-                modifier = Modifier.padding(top = heroHeight - CardOverlap - FeatureCardShadowRoom),
-            )
-        } else {
+        if (cardsPagerState == null) {
             FeaturesCard(
                 modifier = Modifier
                     .padding(top = heroHeight - CardOverlap)
@@ -565,20 +636,39 @@ private fun FeatureCardsSideHero(
     modifier: Modifier = Modifier,
 ) {
     val pagerState = rememberHeroPagerState(FeatureCards.size)
-    Box(modifier = modifier.clipToBounds()) {
+    BoxWithConstraints(modifier = modifier.clipToBounds()) {
+        // A phone on its side has little height; a landscape iPad has room for the full-size
+        // title and bigger cards.
+        val roomy = maxHeight >= RoomySideHeroHeight
+        val cardWidth = if (roomy) (maxWidth * 0.42f).coerceIn(170.dp, 260.dp) else 170.dp
         CardBackdrop(
             backdrops = rememberBlurredBackdrops(FeatureCards),
             current = pagerState.currentPage % FeatureCards.size,
             modifier = Modifier.fillMaxSize(),
         )
-        Column(
-            modifier = Modifier.fillMaxSize().windowInsetsPadding(insets).padding(bottom = 12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                GetPremiumHeading(compact = true)
+        if (roomy) {
+            // A tablet: the title with the cards just under it, the two centred together, as the
+            // stacked layout has them.
+            Column(
+                modifier = Modifier.fillMaxSize().windowInsetsPadding(insets).padding(vertical = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                GetPremiumHeading(compact = false)
+                Spacer(Modifier.height(HeadingToCardsGap - FeatureCardShadowRoom))
+                FeatureCarousel(pagerState = pagerState, cardWidth = cardWidth)
             }
-            FeatureCarousel(pagerState = pagerState, cardWidth = 170.dp)
+        } else {
+            // A phone on its side: the title in what the cards leave clear, the cards at the foot.
+            Column(
+                modifier = Modifier.fillMaxSize().windowInsetsPadding(insets).padding(bottom = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    GetPremiumHeading(compact = true)
+                }
+                FeatureCarousel(pagerState = pagerState, cardWidth = cardWidth)
+            }
         }
         if (onClose != null) CloseButton(
             onClose = onClose,
@@ -592,8 +682,7 @@ private fun FeatureCardsSideHero(
 }
 
 /**
- * The in-app paywall's header: an "Unlock Unlimited Power" chip, the title and a line on what it
- * unlocks. Fixed colours: it always sits on the blurred card. [compact] beside the plans, where the
+ * The in-app paywall's header: the title and a line on what it unlocks. Fixed colours: it always sits on the blurred card. [compact] beside the plans, where the
  * cards leave it less room.
  */
 @Composable
@@ -603,25 +692,6 @@ private fun GetPremiumHeading(compact: Boolean) {
         modifier = Modifier.padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(
-            modifier = Modifier
-                .clip(PillShape)
-                .background(Color.White.copy(alpha = 0.16f))
-                .border(1.dp, Color.White.copy(alpha = 0.3f), PillShape)
-                .padding(horizontal = 12.dp, vertical = 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Color(0xFFFFC15E), modifier = Modifier.size(14.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = tr("Unlock Unlimited Power").uppercase(),
-                color = Color.White,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
-            )
-        }
-        Spacer(Modifier.height(if (compact) 8.dp else 12.dp))
         Text(
             text = tr("Get Premium"),
             style = TextStyle(color = Color.White, shadow = textShadow),
@@ -710,7 +780,7 @@ internal fun CloseButton(onClose: () -> Unit, modifier: Modifier = Modifier) {
                 .size(40.dp)
                 .bubbleClick(bubble, Color.White)
                 .clip(CircleShape)
-                .background(Color(0xFFD9D4D6).copy(alpha = 0.9f))
+                .background(GlassChipFill)
                 .clickable(
                     interactionSource = bubble.interactionSource,
                     indication = null,
@@ -719,10 +789,16 @@ internal fun CloseButton(onClose: () -> Unit, modifier: Modifier = Modifier) {
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Filled.Close, contentDescription = tr("Close"), tint = Color.Black, modifier = Modifier.size(24.dp))
+            Icon(Icons.Filled.Close, contentDescription = tr("Close"), tint = Color.White, modifier = Modifier.size(24.dp))
         }
     }
 }
+
+/**
+ * The see-through dark fill of the buttons over the paywall and onboarding photos (Restore, the
+ * close ✕, onboarding's skip), with white content, so they read on any picture.
+ */
+internal val GlassChipFill = Color.Black.copy(alpha = 0.35f)
 
 /** Restore Purchase: both stores require a way to restore from the paywall itself. */
 @Composable
@@ -731,7 +807,7 @@ internal fun RestoreChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
         text = tr("Restore"),
         modifier = modifier
             .clip(PillShape)
-            .background(Color.Black.copy(alpha = 0.35f))
+            .background(GlassChipFill)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         color = Color.White,
@@ -841,7 +917,7 @@ internal fun FeatureCardItem(card: FeatureCard, cardWidth: Dp, modifier: Modifie
                 .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.4f)))),
         )
         // Fixed colours: they always sit on the card's picture, whatever the theme.
-        Box(
+        if (card.icon != null) Box(
             modifier = Modifier
                 .padding(cardWidth * 0.06f)
                 .size(cardWidth * 0.17f)
@@ -943,11 +1019,12 @@ internal fun PlanPill(
             )
         }
         if (badge != null) {
+            val (badgeFill, badgeText) = planBadgeColors()
             Text(
                 text = badge,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(end = 26.dp)
+                    .padding(end = 12.dp)
                     // Centers the badge on the pill's top edge, whatever its measured height.
                     .layout { measurable, constraints ->
                         val placeable = measurable.measure(constraints)
@@ -955,9 +1032,9 @@ internal fun PlanPill(
                             placeable.place(0, -placeable.height / 2)
                         }
                     }
-                    .background(PlanBadgeColor, PillShape)
+                    .background(badgeFill, PillShape)
                     .padding(horizontal = 12.dp, vertical = 3.dp),
-                color = Color.White,
+                color = badgeText,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -972,12 +1049,28 @@ internal fun PremiumFooter(
     busy: Boolean,
     onStart: () -> Unit,
     onTermsAndPrivacy: () -> Unit,
+    offerLine: String? = null,
 ) {
     val terms = rememberPremiumTerms(onTermsAndPrivacy)
     Column(
         modifier = Modifier.readableWidth().padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // The selected plan's free trial or intro price, only when the store offers this user one.
+        if (offerLine != null) {
+            Text(
+                text = offerLine,
+                color = PremiumRed,
+                fontSize = 13.sp,
+                lineHeight = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(10.dp))
+        }
+        ContinueButton(label = startLabel, enabled = startEnabled && !busy, busy = busy, onClick = onStart)
+        Spacer(Modifier.height(10.dp))
+        // Terms and the auto-renewal notice under the button: both stores require them beside it.
         Text(
             text = terms,
             color = PremiumSubtext,
@@ -985,10 +1078,6 @@ internal fun PremiumFooter(
             lineHeight = 16.sp,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(12.dp))
-        ContinueButton(label = startLabel, enabled = startEnabled && !busy, busy = busy, onClick = onStart)
-        Spacer(Modifier.height(8.dp))
-        Text(tr("Auto Renewable. Cancel Anytime"), color = PremiumSubtext, fontSize = 11.sp)
         Spacer(Modifier.height(8.dp))
     }
 }

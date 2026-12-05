@@ -1,5 +1,6 @@
 package org.example.project.ui.templates
 
+import org.example.project.ui.premium.ProOfferFeature
 import org.example.project.i18n.tr
 import org.example.project.ui.common.TopBarButtonSize
 import org.example.project.ui.common.LoadingOverlay
@@ -96,6 +97,8 @@ fun TemplatesEditorScreen(
     title: String = tr("Templates"),
     // The category whose pack unlocks this frame without the full subscription.
     premiumPack: PremiumPack = PremiumPack.Templates,
+    // Where the premium banner's offer opens its hero: Home's Templates and Frames share this screen.
+    proOfferFeature: ProOfferFeature = ProOfferFeature.Templates,
     viewModel: TemplatesEditorViewModel = koinViewModel { parametersOf(frame, premiumPack) },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -173,7 +176,7 @@ fun TemplatesEditorScreen(
     }
     // The PRO bar, the hint and the two buttons: under the frame, or at the foot of the side column.
     val controls = @Composable {
-        ProFeatureBar(visible = frame.isPremium && !isSubscribed, pack = premiumPack)
+        ProFeatureBar(visible = frame.isPremium && !isSubscribed, feature = proOfferFeature, pack = premiumPack)
         PreventScreenCapture(enabled = frame.isPremium && !isSubscribed)
 
         Text(

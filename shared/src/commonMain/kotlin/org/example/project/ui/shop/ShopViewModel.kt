@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,6 +28,12 @@ internal sealed interface ShopLoad<out T> {
 
 /** The id of the New pill, beside the categories' own. */
 internal const val NewPillId = "#new"
+
+/** How long a bundled (Filter / Overlay) pack's Download takes: a short, steady progress ring. */
+private const val BundledAddMillis = 2_000L
+
+/** A bundled pack's key in [AppSettings.addedBundledPacks]. */
+private fun bundledKey(tab: ShopTab, packId: String): String = "${tab.name}/$packId"
 
 /**
  * One library tab: its pills, the picked one ([selectedId]: a category's id or [NewPillId]; null for
@@ -91,7 +98,7 @@ class ShopViewModel internal constructor(
     private val assetCache: AssetCache,
     private val picks: ShopPicks,
     private val offers: PremiumPackOffers,
-    settings: AppSettings,
+    private val settings: AppSettings,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ShopUiState(tab = initialTab))
@@ -191,8 +198,17 @@ class ShopViewModel internal constructor(
                 if (pillId == NewPillId) source.newPacks(categories) else source.packs(categories.first { it.id == pillId })
             }
             updateTab(tab) { it.copy(packs = it.packs + (pillId to packs)) }
-            if (packs is ShopLoad.Ready) checkDownloaded(packs.value)
+            if (packs is ShopLoad.Ready) {
+                if (tab.isBundled) markAddedBundled(tab, packs.value) else checkDownloaded(packs.value)
+            }
         }
+    }
+
+    /** Marks the bundled [packs] the user added on an earlier visit ([addBundled]). */
+    private fun markAddedBundled(tab: ShopTab, packs: List<ShopPack>) {
+        val added = settings.addedBundledPacks
+        val ids = packs.filter { bundledKey(tab, it.id) in added }.map { it.id }
+        if (ids.isNotEmpty()) _uiState.update { it.copy(downloaded = it.downloaded + ids) }
     }
 
     /** Marks the [packs] whose every item is already kept, e.g. by an earlier visit or by using them in the tool. */
@@ -211,8 +227,10 @@ class ShopViewModel internal constructor(
             selectTab(ShopTab.Premium)
             return
         }
-        // Bundled with the app: nothing to download (the Shop shows Use instead).
-        if (state.tab.isBundled) return
+        if (state.tab.isBundled) {
+            addBundled(state.tab, pack)
+            return
+        }
         _uiState.update { it.copy(downloading = it.downloading + (pack.id to 0f)) }
         viewModelScope.launch {
             var done = 0
@@ -236,6 +254,24 @@ class ShopViewModel internal constructor(
                     downloaded = if (ok) it.downloaded + pack.id else it.downloaded,
                 )
             }
+        }
+    }
+
+    /**
+     * A bundled pack (Filter / Overlay) ships with the app, so there is nothing to fetch: its Download
+     * still fills its progress ring over [BundledAddMillis], like a real download, so every tab works
+     * alike, then it shows Use, and keeps showing it on later visits ([AppSettings.addedBundledPacks]).
+     */
+    private fun addBundled(tab: ShopTab, pack: ShopPack) {
+        _uiState.update { it.copy(downloading = it.downloading + (pack.id to 0f)) }
+        viewModelScope.launch {
+            val steps = 20
+            repeat(steps) { step ->
+                delay(BundledAddMillis / steps)
+                _uiState.update { it.copy(downloading = it.downloading + (pack.id to (step + 1f) / steps)) }
+            }
+            settings.addedBundledPacks = settings.addedBundledPacks + bundledKey(tab, pack.id)
+            _uiState.update { it.copy(downloading = it.downloading - pack.id, downloaded = it.downloaded + pack.id) }
         }
     }
 

@@ -24,7 +24,7 @@ All products are **auto-renewing subscriptions**.
 | Premium pack sheet: Backgrounds | `backgrounds_pack_weekly` | `SubscriptionPlan.BackgroundsPack` | 1 week | Unlocks only backgrounds. |
 | Premium pack sheet: Frames | `frames_pack_weekly` | `SubscriptionPlan.FramesPack` | 1 week | Unlocks only frames. |
 | Premium pack sheet: Templates | `templates_pack_weekly` | `SubscriptionPlan.TemplatesPack` | 1 week | Unlocks only templates. |
-| (no screen sells it at the moment) | `yearly_subscription` | `SubscriptionPlan.Yearly` | 1 year | Optional. Kept so existing yearly subscribers stay premium. |
+| Main Premium + Shop › Premium (when Remote Config lists it) | `yearly_subscription` | `SubscriptionPlan.Yearly` | 1 year | Yearly price. Shown by default. |
 
 **Full plans vs pack plans**
 - **Full plans** unlock all premium content: Weekly, Monthly, MonthlyOffer, WeeklyPro and Yearly.
@@ -48,8 +48,14 @@ Nothing is hard-coded. A trial or intro price only appears when the store says t
 eligible.
 
 ### 2.1 Main Premium screen (startup flow, in-app, Shop › Premium)
-- **Plans:** Weekly (`item_1week`) and Monthly (`item_1m`).
-- **"SAVE x%" on Monthly:** compares Monthly with a month of Weekly (52 weeks ÷ 12).
+- **Plans:** any of Weekly (`item_1week`), Monthly (`item_1m`) and Yearly (`yearly_subscription`),
+  chosen by Remote Config (String): `premium_plans_android` / `premium_plans_ios`.
+  - Value: plan names separated by commas, shown in that order, e.g. `weekly,monthly`,
+    `weekly,yearly`, `monthly,yearly`, `weekly,monthly,yearly`.
+  - Missing, empty or no known name: **Monthly and Yearly** (`DefaultVisible` in `PremiumScreen.kt`).
+  - A subscriber's current plan is always listed, so it can show "CURRENT".
+  - Applies to the main Premium screen and Shop › Premium.
+- **"SAVE x%" on Monthly and Yearly:** compares the plan with paying Weekly for the same time (52 weeks a year).
 - **Free trial:** if a plan has one, its button reads "Start Free Trial".
 
 ### 2.2 Offer screen (`LaunchOfferScreen`, the startup `offer` step)

@@ -1,5 +1,6 @@
 package org.example.project.ui.setbackground
 
+import org.example.project.ui.premium.ProOfferFeature
 import org.example.project.ui.common.readableWidth
 import org.example.project.ui.common.EditorPanelLayout
 import androidx.compose.foundation.Canvas
@@ -348,6 +349,7 @@ private fun SetBackgroundContent(
                     // leads to the paywall, as Done does. Over the photo, so its size never changes.
                     ProFeatureBar(
                         visible = onPremiumArt,
+                        feature = ProOfferFeature.Backgrounds,
                         pack = PremiumPack.Backgrounds,
                         modifier = Modifier.align(Alignment.BottomCenter),
                     )

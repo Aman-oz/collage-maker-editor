@@ -352,6 +352,14 @@ internal val TranslationsTr: Map<String, String> = mapOf(
         "Önizleme arka planını değiştir",
     "Background is already removed" to
         "Arka plan zaten kaldırıldı",
+    "Allow photo upload?" to
+        "Fotoğraf yüklemeye izin verilsin mi?",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "Ai Magic, arka planı kaldırmak için bu fotoğrafı güvenli şekilde sunucumuza gönderir. Yalnızca bunun için kullanılır ve 1 saat içinde silinir.",
+    "Not now" to
+        "Şimdi değil",
+    "Allow" to
+        "İzin ver",
     "AI background remover is not set up" to
         "Yapay zekâ arka plan silici ayarlanmamış",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsTr: Map<String, String> = mapOf(
         "Haftalık",
     "Monthly" to
         "Aylık",
+    "Yearly" to
+        "Yıllık",
     "High-Quality Exports" to
         "Yüksek kaliteli dışa aktarma",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsTr: Map<String, String> = mapOf(
         "Sınırsız premium tasarım araçlarıyla etkileyici kolajlar ve güzel çerçeveler oluşturun",
     "Then {0}/{1} will be charged." to
         "Ardından {0}/{1} ücretlendirilir.",
+    "{0} then {1}" to
+        "{0}, ardından {1}",
+    "Pay {0} for {1} then {2}" to
+        "{1} için {0} öde, ardından {2}",
     "2000+ Layouts" to
         "2000+ Düzen",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsTr: Map<String, String> = mapOf(
         "100+ Kaplama",
     "2000+ Fonts" to
         "2000+ Yazı Tipi",
+    "Custom Colors" to
+        "Özel renkler",
     "Reminders" to
         "Hatırlatıcılar",
     "Your photos miss you 📸" to

@@ -352,6 +352,14 @@ internal val TranslationsKo: Map<String, String> = mapOf(
         "미리보기 배경 변경",
     "Background is already removed" to
         "배경이 이미 제거되었습니다",
+    "Allow photo upload?" to
+        "사진 업로드를 허용할까요?",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "Ai Magic은 배경을 제거하기 위해 이 사진을 안전하게 서버로 전송합니다. 이 용도로만 사용되며 1시간 이내에 삭제됩니다.",
+    "Not now" to
+        "나중에",
+    "Allow" to
+        "허용",
     "AI background remover is not set up" to
         "AI 배경 제거가 설정되지 않았습니다",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsKo: Map<String, String> = mapOf(
         "주간",
     "Monthly" to
         "월간",
+    "Yearly" to
+        "연간",
     "High-Quality Exports" to
         "고화질 내보내기",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsKo: Map<String, String> = mapOf(
         "무제한 프리미엄 디자인 도구로 멋진 콜라주와 아름다운 프레임을 만드세요",
     "Then {0}/{1} will be charged." to
         "이후 {0}/{1}이(가) 청구됩니다.",
+    "{0} then {1}" to
+        "{0}, 이후 {1}",
+    "Pay {0} for {1} then {2}" to
+        "{1} 동안 {0} 결제, 이후 {2}",
     "2000+ Layouts" to
         "2000개 이상의 레이아웃",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsKo: Map<String, String> = mapOf(
         "100개 이상의 오버레이",
     "2000+ Fonts" to
         "2000개 이상의 글꼴",
+    "Custom Colors" to
+        "사용자 지정 색상",
     "Reminders" to
         "알림",
     "Your photos miss you 📸" to

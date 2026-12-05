@@ -1,5 +1,6 @@
 package org.example.project.ui.filter
 
+import org.example.project.ui.premium.ProOfferFeature
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -267,7 +268,7 @@ private fun FilterContent(
             }
             // Under the photo while a non-subscriber previews a premium filter; it is part of the stage
             // so it fades in and out with it, and leads to the paywall like Done does.
-            ProFeatureBar(visible = selectedFilter.isPremium && !isSubscribed)
+            ProFeatureBar(visible = selectedFilter.isPremium && !isSubscribed, feature = ProOfferFeature.Filters)
             PreventScreenCapture(enabled = selectedFilter.isPremium && !isSubscribed)
         }
 

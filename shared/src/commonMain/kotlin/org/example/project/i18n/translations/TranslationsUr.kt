@@ -352,6 +352,14 @@ internal val TranslationsUr: Map<String, String> = mapOf(
         "پیش منظر کا پس منظر بدلیں",
     "Background is already removed" to
         "پس منظر پہلے ہی ہٹایا جا چکا ہے",
+    "Allow photo upload?" to
+        "تصویر اپ لوڈ کرنے کی اجازت دیں؟",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "پس منظر ہٹانے کے لیے Ai Magic یہ تصویر محفوظ طریقے سے ہمارے سرور پر بھیجتا ہے۔ یہ صرف اسی کام کے لیے استعمال ہوتی ہے اور 1 گھنٹے کے اندر حذف کر دی جاتی ہے۔",
+    "Not now" to
+        "ابھی نہیں",
+    "Allow" to
+        "اجازت دیں",
     "AI background remover is not set up" to
         "AI بیک گراؤنڈ ریموور سیٹ اپ نہیں ہے",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsUr: Map<String, String> = mapOf(
         "ہفتہ وار",
     "Monthly" to
         "ماہانہ",
+    "Yearly" to
+        "سالانہ",
     "High-Quality Exports" to
         "اعلیٰ معیار کی ایکسپورٹ",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsUr: Map<String, String> = mapOf(
         "لامحدود پریمیم ڈیزائن ٹولز کے ساتھ شاندار کولاج اور خوبصورت فریم بنائیں",
     "Then {0}/{1} will be charged." to
         "اس کے بعد {0}/{1} وصول کیے جائیں گے۔",
+    "{0} then {1}" to
+        "{0}، پھر {1}",
+    "Pay {0} for {1} then {2}" to
+        "{1} کے لیے {0} ادا کریں، پھر {2}",
     "2000+ Layouts" to
         "2000+ لے آؤٹس",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsUr: Map<String, String> = mapOf(
         "100+ اوورلیز",
     "2000+ Fonts" to
         "2000+ فونٹس",
+    "Custom Colors" to
+        "حسب ضرورت رنگ",
     "Reminders" to
         "یاد دہانیاں",
     "Your photos miss you 📸" to

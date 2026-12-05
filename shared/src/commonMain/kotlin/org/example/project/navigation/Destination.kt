@@ -79,9 +79,13 @@ sealed interface Destination : NavKey {
      * "Try this Pro feature" banner a non-subscriber sees while trying a premium item.
      *
      * @param pack as in [Premium.pack]: leaving without subscribing offers that pack on its own.
+     * @param feature what the user was trying: the hero starts on its picture.
      */
     @Serializable
-    data class ProOffer(val pack: org.example.project.data.billing.PremiumPack? = null) : Destination
+    data class ProOffer(
+        val pack: org.example.project.data.billing.PremiumPack? = null,
+        val feature: org.example.project.ui.premium.ProOfferFeature? = null,
+    ) : Destination
 
     /**
      * The limited-time launch deal ([org.example.project.ui.premium.LaunchOfferScreen]): the startup

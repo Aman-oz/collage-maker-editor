@@ -1,5 +1,6 @@
 package org.example.project.ui.onboarding
 
+import org.example.project.ui.premium.GlassChipFill
 import org.example.project.i18n.tr
 import org.example.project.ui.common.rememberLoopingLottiePainter
 import androidx.compose.animation.animateColorAsState
@@ -270,7 +271,7 @@ private fun OnboardingContent(
                 IconButton(
                     onClick = { scope.launch { pagerState.animateScrollToPage(OnboardingPages.lastIndex) } },
                     colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = Color.Black.copy(alpha = 0.35f),
+                        containerColor = GlassChipFill,
                         contentColor = Color.White,
                     ),
                 ) {

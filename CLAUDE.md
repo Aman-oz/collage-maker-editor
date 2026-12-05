@@ -125,7 +125,8 @@ the paywall every time for a non-subscriber.
 While a non-subscriber tries a premium filter, overlay, collage layout, template or frame, a
 `ProFeatureBar` (`ui/common/ProFeatureBar.kt`, on the paywall's `SelectedPlanGradient`) sits under
 the photo and opens the single-plan paywall, `Destination.ProOffer` (`ui/premium/ProOfferScreen.kt`:
-a hero pager of `img_premium_*` pictures and `ProOfferPlan`, whose trial and price the copy follows),
+a hero pager of `img_*_premium` pictures and `ProOfferPlan`, whose trial and price the copy follows;
+each bar names its `ProOfferFeature`, carried in the key, and the hero opens on that feature's picture),
 through `LocalOpenProOffer` from `AppNavDisplay`, so no screen passes it a lambda; Done gates still
 open the full `Destination.Premium`. At the same moments `PreventScreenCapture` blocks screenshots and
 recordings (Android `FLAG_SECURE`, reference-counted; a no-op on iOS, which has no public API for
@@ -355,6 +356,8 @@ from the back stack.
   tabs, opacity, saved colours (`AppSettings.savedColors`) and an eyedropper, which samples the
   whole screen through `EyedropperHost` around `App` (`ui/common/Eyedropper.kt`). Closing the
   dialog keeps the colour; there is no Done. A new colour list should lead with the swatch too.
+  A custom colour is premium everywhere: for a non-subscriber the swatch shows a crown and
+  `ColorPickerDialog` itself opens the pro offer (`LocalOpenProOffer`) instead, so every caller is gated.
 - **Templates** (`ui/templates/`): server-driven. `TemplatesRepository` reads the central-data
   server's `subcategories?categoryId=` (the category pills) and `assets?subCategoryId=` (the
   templates). Each asset's `more_fields.frames` holds the frame picture, its pixel size (which

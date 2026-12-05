@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,19 +16,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import io.github.fletchmckee.liquid.liquefiable
 import io.github.fletchmckee.liquid.liquid
-import io.github.fletchmckee.liquid.rememberLiquidState
-import kotlin.math.roundToInt
 import org.example.project.ui.theme.Brand
 import io.github.fletchmckee.liquid.LiquidState
 
@@ -84,17 +77,13 @@ internal enum class GlassButtonStyle {
 }
 
 /**
- * A circular top-bar button: Liquid Glass for back/close ([GlassButtonStyle.Neutral]), a solid
+ * A circular top-bar button: see-through glass for back/close ([GlassButtonStyle.Neutral]), a solid
  * primary disc for done ([GlassButtonStyle.Primary], see [SolidDoneButton]).
  *
- * Top bars sit above the content rather than over it, so there is nothing of the screen for the
- * glass to refract. Instead each button carries its own backdrop: a small diagonal gradient drawn
- * in a `liquefiable` sibling layer that only this button's `liquid` layer samples. The gradient
- * gives the rim refraction and dispersion something to bend, which is what makes it read as glass
- * rather than a flat disc. The backdrop must stay a sibling — a liquid node can't sample itself.
- *
- * On Android below 13 Liquid falls back to a plain tint, which still leaves the backdrop and rim
- * visible, so the button is never invisible.
+ * The glass is an even, see-through fill of the content colour with a hairline rim, the same idea
+ * as the paywall's close button ([org.example.project.ui.premium.GlassChipFill]). It is drawn flat
+ * on purpose: a Liquid lens here had only the button's own tint to bend, and bent it into a soft
+ * spot in the middle of the button (dark on light screens, light on dark ones).
  */
 @Composable
 internal fun GlassTopBarButton(
@@ -114,88 +103,47 @@ internal fun GlassTopBarButton(
         SolidDoneButton(icon, contentDescription, onClick, modifier, enabled, accentColor, onAccentColor)
         return
     }
-    val liquidState = rememberLiquidState()
     val isLight = MaterialTheme.colorScheme.background.luminance() > 0.5f
-    // An almost even wash, so the disc reads as glass without a dark side: a diagonal gradient is what
-    // the lens twisted at the rim, and a strong top-to-bottom one still shades the lower half like a
-    // shadow. Light mode needs a little more: over a white screen a fainter wash vanishes.
-    val backdrop = Brush.verticalGradient(
-        if (isLight) {
-            listOf(contentColor.copy(alpha = 0.06f), contentColor.copy(alpha = 0.09f))
-        } else {
-            listOf(contentColor.copy(alpha = 0.12f), contentColor.copy(alpha = 0.09f))
-        },
-    )
-    val glassTint = Color.White.copy(alpha = if (isLight) 0.1f else 0.08f)
-    val iconTint = contentColor
+    // One even fill, no gradient, so nothing inside the disc can look like a spot or a shadow.
+    // Light mode needs a little less: the dark content colour shows more on a white screen.
+    val fill = contentColor.copy(alpha = if (isLight) 0.07f else 0.12f)
     val bubble = rememberBubbleClick()
-    // Glass can't take the Done button's graphicsLayer squish (Liquid samples from layout bounds),
-    // so the glass is resized in layout instead; the underdamped press spring overshoots past full
-    // size on release, which is the bounce. The slot stays [TopBarButtonSize] so nothing shifts.
-    val glassSize = Modifier.layout { measurable, constraints ->
-        val side = (constraints.maxWidth * bubble.pressScale).roundToInt().coerceAtLeast(0)
-        val placeable = measurable.measure(Constraints.fixed(side, side))
-        layout(constraints.maxWidth, constraints.maxHeight) {
-            placeable.place((constraints.maxWidth - side) / 2, (constraints.maxHeight - side) / 2)
-        }
-    }
 
     Box(
         modifier = modifier
             .size(TopBarButtonSize)
             .alpha(if (enabled) 1f else 0.4f)
-            .bubbleBurstRing(bubble, contentColor.copy(alpha = 0.6f)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(glassSize)
-                .clip(CircleShape)
-                .liquefiable(liquidState)
-                .background(backdrop),
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(glassSize)
-                .calmGlassCircle(liquidState, glassTint)
-                .clickable(
-                    interactionSource = bubble.interactionSource,
-                    indication = null,
-                    enabled = enabled,
-                    role = Role.Button,
-                    onClick = { bubble.tap(onClick) },
-                )
-                // A white hairline highlight so the rim still reads on a flat backdrop. A white rim
-                // is invisible on a white screen, so light-mode neutral buttons get a faint dark
-                // outer edge with the highlight inset just inside it.
-                .then(
-                    if (isLight) {
-                        Modifier
-                            .border(0.75.dp, contentColor.copy(alpha = 0.14f), CircleShape)
-                            .padding(0.75.dp)
-                            .border(0.75.dp, Color.White.copy(alpha = 0.8f), CircleShape)
-                    } else {
-                        Modifier.border(
-                            width = 0.75.dp,
-                            color = Color.White.copy(alpha = 0.22f),
-                            shape = CircleShape,
-                        )
-                    },
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                tint = iconTint,
-                modifier = Modifier.size(22.dp).graphicsLayer {
-                    scaleX = bubble.pressScale
-                    scaleY = bubble.pressScale
+            .bubbleClick(bubble, contentColor.copy(alpha = 0.6f))
+            .clip(CircleShape)
+            .background(fill)
+            // A white hairline highlight so the rim reads as glass. A white rim is invisible on a
+            // white screen, so light mode gets a faint dark outer edge with the highlight inset
+            // just inside it.
+            .then(
+                if (isLight) {
+                    Modifier
+                        .border(0.75.dp, contentColor.copy(alpha = 0.14f), CircleShape)
+                        .padding(0.75.dp)
+                        .border(0.75.dp, Color.White.copy(alpha = 0.8f), CircleShape)
+                } else {
+                    Modifier.border(0.75.dp, Color.White.copy(alpha = 0.22f), CircleShape)
                 },
             )
-        }
+            .clickable(
+                interactionSource = bubble.interactionSource,
+                indication = null,
+                enabled = enabled,
+                role = Role.Button,
+                onClick = { bubble.tap(onClick) },
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = contentColor,
+            modifier = Modifier.size(22.dp),
+        )
     }
 }
 

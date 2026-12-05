@@ -1,5 +1,7 @@
 package org.example.project.ui.pip
 
+import org.example.project.ui.common.EditorIconSlotScale
+import androidx.compose.ui.graphics.graphicsLayer
 import org.example.project.ui.common.readableWidth
 import org.example.project.ui.common.EditorPanelLayout
 import io.github.fletchmckee.liquid.liquefiable
@@ -545,7 +547,16 @@ private fun BottomTab(icon: ImageVector, label: String, selected: Boolean, onCli
             .padding(horizontal = 12.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(26.dp))
+        // These are the photo editor's own icons; enlarged so they look as they do there.
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(26.dp).graphicsLayer {
+                scaleX = EditorIconSlotScale
+                scaleY = EditorIconSlotScale
+            },
+        )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = label,

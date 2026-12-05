@@ -1,5 +1,6 @@
 package org.example.project.ui.frame
 
+import org.example.project.ui.premium.ProOfferFeature
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -255,7 +256,7 @@ private fun FrameContent(
                 }
             }
             // Under the photo while a non-subscriber tries a premium frame; Done leads to the paywall too.
-            ProFeatureBar(visible = onPremiumFrame)
+            ProFeatureBar(visible = onPremiumFrame, feature = ProOfferFeature.Frames)
             PreventScreenCapture(enabled = onPremiumFrame)
         }
 

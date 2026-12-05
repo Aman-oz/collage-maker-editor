@@ -118,7 +118,24 @@ class AppSettings(private val store: KeyValueStore) {
         get() = store.getString(KeyPushPermissionAsked).toBoolean()
         set(value) = store.putString(KeyPushPermissionAsked, value.toString())
 
+    /**
+     * Whether the user allowed Ai Magic to upload a photo to the background-removal server. Asked
+     * once, before the first upload (App Store guideline 5.1.2: say what is sent and get permission).
+     */
+    var aiUploadAllowed: Boolean
+        get() = store.getString(KeyAiUploadAllowed).toBoolean()
+        set(value) = store.putString(KeyAiUploadAllowed, value.toString())
+
+    /**
+     * The Shop's bundled packs (Filter and Overlay, which ship with the app) the user has "downloaded",
+     * as `<tab>/<pack id>`: those show Use from then on, the rest Download.
+     */
+    var addedBundledPacks: Set<String>
+        get() = store.getString(KeyAddedBundledPacks)?.split('\n')?.filter { it.isNotEmpty() }?.toSet().orEmpty()
+        set(value) = store.putString(KeyAddedBundledPacks, value.joinToString("\n"))
+
     private companion object {
+        const val KeyAddedBundledPacks = "shop_added_bundled_packs"
         const val KeyThemeMode = "theme_mode"
         const val KeyLanguageCode = "language_code"
         const val KeyPremium = "is_premium"
@@ -127,5 +144,6 @@ class AppSettings(private val store: KeyValueStore) {
         const val KeyLaunchOfferStartedAt = "launch_offer_started_at"
         const val KeySavedColors = "saved_colors"
         const val KeyPushPermissionAsked = "push_permission_asked"
+        const val KeyAiUploadAllowed = "ai_upload_allowed"
     }
 }

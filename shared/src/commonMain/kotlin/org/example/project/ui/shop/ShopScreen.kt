@@ -164,7 +164,6 @@ private fun ShopContent(
                     state = tabState,
                     downloading = uiState.downloading,
                     downloaded = uiState.downloaded,
-                    unlocked = uiState.hasUnlocked(uiState.tab),
                     onQueryChange = onQueryChange,
                     onPillSelected = onPillSelected,
                     onDownload = onDownload,
@@ -255,7 +254,6 @@ private fun LibraryTab(
     state: ShopTabState,
     downloading: Map<String, Float>,
     downloaded: Set<String>,
-    unlocked: Boolean,
     onQueryChange: (String) -> Unit,
     onPillSelected: (String) -> Unit,
     onDownload: (ShopPack) -> Unit,
@@ -311,7 +309,6 @@ private fun LibraryTab(
                                 cellWidth = cellWidth,
                                 progress = downloading[pack.id],
                                 downloaded = pack.id in downloaded,
-                                unlocked = unlocked,
                                 onDownload = { onDownload(pack) },
                                 onUse = { onUse(pack) },
                                 sampleThumbnails = sampleThumbnails,
@@ -437,7 +434,8 @@ private fun Pill(label: String, selected: Boolean, onClick: () -> Unit) {
 
 /**
  * A pack: its name (crowned if premium) and Download / Use, over a row of its items. A bundled pack
- * (the Filter and Overlay tabs') has nothing to download: Use, or Unlock while it is premium and locked.
+ * (the Filter and Overlay tabs') has nothing to fetch, but shows Download and a short progress all the
+ * same, so every tab works alike (see [ShopViewModel.download]).
  */
 @Composable
 private fun PackSection(
@@ -446,7 +444,6 @@ private fun PackSection(
     cellWidth: Dp,
     progress: Float?,
     downloaded: Boolean,
-    unlocked: Boolean,
     onDownload: () -> Unit,
     onUse: () -> Unit,
     sampleThumbnails: FilterThumbnails,
@@ -485,9 +482,9 @@ private fun PackSection(
                     strokeWidth = 2.5.dp,
                     modifier = Modifier.size(28.dp),
                 )
-                // Download sends a locked premium pack to the Premium tab.
-                tab.isBundled && pack.isPremium && !unlocked -> UnlockButton(onClick = onDownload)
-                downloaded || tab.isBundled -> UseButton(onClick = onUse)
+                downloaded -> UseButton(onClick = onUse)
+                // Download sends a locked premium pack to the Premium tab; a bundled (Filter /
+                // Overlay) pack takes a short progress ring, then shows Use.
                 else -> DownloadButton(onClick = onDownload)
             }
         }
@@ -518,28 +515,6 @@ private fun DownloadButton(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(Icons.Outlined.FileDownload, contentDescription = tr("Download"), tint = scheme.primary, modifier = Modifier.size(18.dp))
-    }
-}
-
-/** In Download's place on a locked premium pack that has nothing to download: a crown and Unlock. */
-@Composable
-private fun UnlockButton(onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val bounce = rememberSpringBounce()
-    Row(
-        modifier = Modifier
-            .springBounce(bounce)
-            .height(28.dp)
-            .clip(RoundedCornerShape(50))
-            .background(scheme.primary.copy(alpha = 0.12f))
-            .border(1.dp, scheme.primary, RoundedCornerShape(50))
-            .clickable(interactionSource = bounce.interactionSource, indication = LocalIndication.current, onClick = onClick)
-            .padding(start = 10.dp, end = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Image(painter = painterResource(Res.drawable.ic_premium_icon), contentDescription = null, modifier = Modifier.size(16.dp))
-        Spacer(modifier = Modifier.width(4.dp))
-        Text(text = tr("Unlock"), color = scheme.primary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

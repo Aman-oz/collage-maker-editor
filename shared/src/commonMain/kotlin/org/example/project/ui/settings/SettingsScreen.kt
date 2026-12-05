@@ -79,7 +79,6 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 import photocollagemaker.shared.generated.resources.Res
-import photocollagemaker.shared.generated.resources.ic_about_us
 import photocollagemaker.shared.generated.resources.ic_language
 import photocollagemaker.shared.generated.resources.ic_more_apps
 import photocollagemaker.shared.generated.resources.ic_privacy_policy
@@ -143,7 +142,6 @@ fun SettingsScreen(
         onShareApp = {
             scope.launch { shareText(shareAppMessage(appStoreUrl())) }
         },
-        onAboutUs = { openLink(SettingsLinks.AboutUsUrl, tr("About Us")) },
         onMoreApps = { openLink(SettingsLinks.MoreAppsUrl, tr("More Apps")) },
         onPrivacyPolicy = { openLink(SettingsLinks.PrivacyPolicyUrl, tr("Privacy Policy")) },
         onTermsOfUse = { openLink(SettingsLinks.TermsOfUseUrl, tr("Terms of Use")) },
@@ -161,7 +159,6 @@ private fun SettingsContent(
     onApplyTheme: (ThemeMode) -> Unit,
     onRate: (rating: Int) -> Unit,
     onShareApp: () -> Unit,
-    onAboutUs: () -> Unit,
     onMoreApps: () -> Unit,
     onPrivacyPolicy: () -> Unit,
     onTermsOfUse: () -> Unit,
@@ -195,7 +192,6 @@ private fun SettingsContent(
             SettingsRow(Res.drawable.ic_rate_us, tr("Rate Us")) { dialogName = SettingsDialog.RateUs.name }
             SettingsRow(Res.drawable.ic_share_app, tr("Share App"), onShareApp)
             SettingsRow(Res.drawable.ic_more_apps, tr("More Apps"), onMoreApps)
-            SettingsRow(Res.drawable.ic_about_us, tr("About Us"), onAboutUs)
 
             SectionHeader(tr("Legal"))
             SettingsRow(Res.drawable.ic_privacy_policy, tr("Privacy Policy"), onPrivacyPolicy)
@@ -334,7 +330,7 @@ private fun PremiumCard(onClick: () -> Unit) {
                 .padding(start = 16.dp, bottom = 18.dp),
         ) {
             Text(
-                text = "Collage Maker: Pic Editor",
+                text = "Collage Maker", // Short name: the full one runs into the card artwork.
                 color = Color.White,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -376,7 +372,7 @@ private fun LandscapePremiumCard(onClick: () -> Unit) {
             contentScale = ContentScale.Crop,
         )
         Text(
-            text = "Collage Maker: Pic Editor",
+            text = "Collage Maker", // Short name: the full one runs into the card artwork.
             modifier = Modifier.align(Alignment.TopCenter).padding(top = unit * 22),
             color = Color.White,
             fontSize = with(LocalDensity.current) { (unit * 4.9f).toSp() },
@@ -467,7 +463,6 @@ private fun SettingsScreenPreview() {
             onApplyTheme = {},
             onRate = {},
             onShareApp = {},
-            onAboutUs = {},
             onMoreApps = {},
             onPrivacyPolicy = {},
             onTermsOfUse = {},

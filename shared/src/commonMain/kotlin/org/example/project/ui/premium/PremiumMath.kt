@@ -2,6 +2,7 @@ package org.example.project.ui.premium
 
 import kotlin.math.roundToInt
 import org.example.project.data.billing.BillingPeriod
+import org.example.project.data.billing.IntroPrice
 import org.example.project.data.billing.PeriodUnit
 import org.example.project.data.billing.SubscriptionProduct
 import org.example.project.i18n.tr
@@ -138,4 +139,57 @@ internal fun BillingPeriod.localizedTrialLabel(): String = when (unit) {
     PeriodUnit.Week -> tr("{0}-Week Free Trial", count)
     PeriodUnit.Month -> tr("{0}-Month Free Trial", count)
     PeriodUnit.Year -> tr("{0}-Year Free Trial", count)
+}
+
+/** An intro price as charged: "Rs 190" once, or "Rs 50/week" when it repeats. */
+internal fun introCharge(intro: IntroPrice): String =
+    if (intro.cycles <= 1) intro.formattedPrice else "${intro.formattedPrice}/${intro.period.localizedUnitLabel()}"
+
+/**
+ * The line a paywall shows above its button for [product]'s free trial or intro price, in the app's
+ * language: "3-Day Free Trial. Then Rs 300/week will be charged." or "Only Rs 50 for 1 week. Then
+ * Rs 300/week will be charged." Null when the store offers this user neither (or [product] hasn't
+ * loaded), so the paywall shows nothing there. The store only reports an offer the user is still
+ * eligible for, so a used trial is never promised again.
+ */
+internal fun trialOrIntroLine(product: SubscriptionProduct?): String? {
+    if (product == null) return null
+    val unit = product.billingPeriod.localizedUnitLabel()
+    val price = product.formattedPrice
+    val trial = product.freeTrial
+    val intro = product.introPrice
+    return when {
+        // A trial followed by an intro price (Play allows both) says both steps.
+        trial != null && intro != null -> trial.localizedTrialLabel() + ". " +
+            tr("Then {0} for {1}, then {2}/{3}.", introCharge(intro), intro.totalPeriod.localizedDurationLabel(), price, unit)
+        trial != null -> trial.localizedTrialLabel() + ". " + tr("Then {0}/{1} will be charged.", price, unit)
+        intro != null -> offerPriceLine(product) + ". " + tr("Then {0}/{1} will be charged.", price, unit)
+        else -> null
+    }
+}
+
+/**
+ * The Pro offer screen's price line for [product], in the app's language:
+ * - free trial: "3-Day Free Trial then Rs 300/week";
+ * - intro price: "Pay Rs 50 for 3 days then Rs 300/week" ("Pay Rs 50/week for 4 weeks…" when it repeats);
+ * - neither: "Rs 300/week".
+ * A trial followed by an intro price (Play allows both) names both steps. The store only reports
+ * offers the user is still eligible for, so a used trial is never promised again.
+ */
+internal fun proOfferPriceLine(product: SubscriptionProduct): String {
+    val price = "${product.formattedPrice}/${product.billingPeriod.localizedUnitLabel()}"
+    val trial = product.freeTrial
+    val intro = product.introPrice
+    return when {
+        trial != null && intro != null -> trial.localizedTrialLabel() + ". " + tr(
+            "Then {0} for {1}, then {2}/{3}.",
+            introCharge(intro),
+            intro.totalPeriod.localizedDurationLabel(),
+            product.formattedPrice,
+            product.billingPeriod.localizedUnitLabel(),
+        )
+        trial != null -> tr("{0} then {1}", trial.localizedTrialLabel(), price)
+        intro != null -> tr("Pay {0} for {1} then {2}", introCharge(intro), intro.totalPeriod.localizedDurationLabel(), price)
+        else -> price
+    }
 }

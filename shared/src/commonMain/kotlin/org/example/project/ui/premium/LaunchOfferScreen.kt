@@ -53,6 +53,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
@@ -79,6 +80,7 @@ import kotlin.time.Clock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.example.project.data.billing.BillingPeriod
+import org.example.project.ui.settings.SettingsLinks
 import org.example.project.data.billing.PeriodUnit
 import org.example.project.data.billing.IntroPrice
 import org.example.project.data.billing.SubscriptionPlan
@@ -136,13 +138,17 @@ fun LaunchOfferScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
+    fun showMessage(text: String) {
+        scope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            snackbarHostState.showSnackbar(text)
+        }
+    }
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                is PremiumEvent.Message -> scope.launch {
-                    snackbarHostState.currentSnackbarData?.dismiss()
-                    snackbarHostState.showSnackbar(event.text)
-                }
+                is PremiumEvent.Message -> showMessage(event.text)
                 PremiumEvent.Unlocked -> currentOnClose()
             }
         }
@@ -187,6 +193,12 @@ fun LaunchOfferScreen(
                     busy = uiState.busy,
                     onTryNow = { viewModel.purchase(offer?.plan ?: LaunchOfferPlan) },
                     onClose = onClose,
+                    // Like every paywall: Restore, and the Terms & Privacy link (App Store 3.1.2).
+                    onRestore = viewModel::restore,
+                    onTermsAndPrivacy = {
+                        val url = SettingsLinks.PrivacyPolicyUrl.ifBlank { SettingsLinks.TermsOfUseUrl }
+                        if (url.isBlank()) showMessage(tr("Terms & Privacy is coming soon")) else uriHandler.openUri(url)
+                    },
                 )
             }
             SnackbarHost(
@@ -245,6 +257,8 @@ private fun LaunchOfferContent(
     busy: Boolean,
     onTryNow: () -> Unit,
     onClose: () -> Unit,
+    onRestore: () -> Unit,
+    onTermsAndPrivacy: () -> Unit,
 ) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     // The discount is the offer's first charge against the main paywall's Monthly price, both from
@@ -280,7 +294,7 @@ private fun LaunchOfferContent(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 FloatingGifts()
-                Discount(savings, modifier = Modifier.padding(vertical = 22.dp))
+                Discount(savings, modifier = Modifier.padding(vertical = 14.dp))
             }
             // No price until the store answers (offline, or products not set up yet).
             Text(
@@ -307,19 +321,31 @@ private fun LaunchOfferContent(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             ContinueButton(label = tr("Try Now"), enabled = !busy, busy = busy, onClick = onTryNow)
             Spacer(Modifier.height(8.dp))
+            // The design's line for a free trial, or the price after an intro price. A plain plan needs
+            // none: its price line already says "per month", and the terms below say it auto-renews.
+            val offerTerms = when {
+                offer?.freeTrial != null -> tr("Subscription is billed after the trial ends and will auto-renew.")
+                offer?.introPrice != null -> tr(
+                    "Then {0}/{1}. Renews automatically until you cancel.",
+                    offer.formattedPrice,
+                    offer.billingPeriod.localizedUnitLabel(),
+                )
+                else -> null
+            }
+            if (offerTerms != null) {
+                Text(
+                    text = offerTerms,
+                    color = onSurface.copy(alpha = 0.6f),
+                    fontSize = 11.sp,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(4.dp))
+            }
             Text(
-                // The design's line for a free trial; the price after an intro price; else the plain renewal note.
-                text = when {
-                    offer?.freeTrial != null -> tr("Subscription is billed after the trial ends and will auto-renew.")
-                    offer?.introPrice != null -> tr(
-                        "Then {0}/{1}. Renews automatically until you cancel.",
-                        offer.formattedPrice,
-                        offer.billingPeriod.localizedUnitLabel(),
-                    )
-                    else -> tr("Billed monthly. Renews automatically until you cancel.")
-                },
+                text = rememberPremiumTerms(onTermsAndPrivacy),
                 color = onSurface.copy(alpha = 0.6f),
                 fontSize = 11.sp,
+                lineHeight = 15.sp,
                 textAlign = TextAlign.Center,
             )
         }
@@ -361,8 +387,9 @@ private fun LaunchOfferContent(
                         .readableWidth()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 24.dp)
-                        // Just under the close button, as in the design; spare height goes above Try Now.
-                        .padding(top = 44.dp, bottom = 16.dp),
+                        // Just under the close button and Restore row, so the title clears both; spare
+                        // height goes above Try Now.
+                        .padding(top = 60.dp, bottom = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     heading()
@@ -379,6 +406,8 @@ private fun LaunchOfferContent(
         }
         // The paywall's own close button: it shows up after a moment, so the offer is seen first.
         CloseButton(onClose = onClose, modifier = Modifier.align(Alignment.TopStart).padding(12.dp))
+        // Level with the close button's centre, in the opposite corner, as on the other paywalls.
+        RestoreChip(onClick = onRestore, modifier = Modifier.align(Alignment.TopEnd).padding(top = 20.dp, end = 12.dp))
     }
 }
 
@@ -558,6 +587,8 @@ private fun LaunchOfferPreview() {
                 busy = false,
                 onTryNow = {},
                 onClose = {},
+                onRestore = {},
+                onTermsAndPrivacy = {},
             )
         }
     }

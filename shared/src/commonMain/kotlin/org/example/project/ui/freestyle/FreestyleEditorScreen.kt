@@ -1,5 +1,9 @@
 package org.example.project.ui.freestyle
 
+import org.example.project.ui.premium.ProOfferFeature
+import photocollagemaker.shared.generated.resources.ic_stickers_editor
+import org.example.project.ui.common.EditorIconSlotScale
+import androidx.compose.ui.graphics.graphicsLayer
 import org.example.project.data.billing.PremiumPack
 import org.example.project.ui.premium.unlockedFor
 import org.example.project.ui.text.TextLayersOverlay
@@ -51,8 +55,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
-import androidx.compose.material.icons.outlined.BorderClear
-import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.RoundedCorner
 import androidx.compose.material.icons.outlined.SpaceDashboard
 import androidx.compose.material.icons.outlined.SwapHoriz
@@ -131,6 +133,7 @@ import org.example.project.ui.shop.ShopPicks
 import org.example.project.ui.shop.ShopTab
 import org.example.project.ui.stickers.LibrarySearchButton
 import org.jetbrains.compose.resources.painterResource
+import photocollagemaker.shared.generated.resources.ic_border
 import photocollagemaker.shared.generated.resources.ic_premium_icon
 import photocollagemaker.shared.generated.resources.Res
 import photocollagemaker.shared.generated.resources.ic_background
@@ -139,12 +142,20 @@ import photocollagemaker.shared.generated.resources.ic_sticker_editor
 import photocollagemaker.shared.generated.resources.ic_undo
 
 /** [icon] is composable so a tool can use a drawable resource, which only loads in composition. */
-private enum class FreestyleTool(private val englishLabel: String, val icon: @Composable () -> ImageVector) {
+/**
+ * [editorIcon]: [icon] is one of the photo editor's `ic_*_editor` icons, drawn enlarged by
+ * [EditorIconSlotScale] so it looks as it does in the editor.
+ */
+private enum class FreestyleTool(
+    private val englishLabel: String,
+    val icon: @Composable () -> ImageVector,
+    val editorIcon: Boolean = false,
+) {
     Background("Background", { vectorResource(Res.drawable.ic_background) }),
-    Stickers("Emoji", { Icons.Outlined.EmojiEmotions }),
+    Stickers("Emoji", { vectorResource(Res.drawable.ic_stickers_editor) }, editorIcon = true),
     /** Opens the photo editor's Stickers tool over the screen, as Text opens the Text tool. */
-    ServerStickers("Stickers", { vectorResource(Res.drawable.ic_sticker_editor) }),
-    Border("Border", { Icons.Outlined.BorderClear }),
+    ServerStickers("Stickers", { vectorResource(Res.drawable.ic_sticker_editor) }, editorIcon = true),
+    Border("Border", { vectorResource(Res.drawable.ic_border) }),
     Text("Text", { Icons.Outlined.TextFields }),
     ;
 
@@ -423,6 +434,7 @@ private fun FreestyleEditorContent(
                     // smaller canvas would move every layer, which are placed in fractions of it.
                     ProFeatureBar(
                         visible = onPremiumBackground,
+                        feature = ProOfferFeature.Backgrounds,
                         modifier = Modifier.align(Alignment.BottomCenter).padding(12.dp),
                     )
                 }
@@ -597,6 +609,7 @@ private fun FreestyleToolRow(
             ToolItem(
                 chrome = chrome,
                 icon = tool.icon(),
+                iconScale = if (tool.editorIcon) EditorIconSlotScale else 1f,
                 label = tool.label,
                 selected = tool == selected,
                 enabled = enabled,
@@ -625,6 +638,7 @@ private fun ToolItem(
     enabled: Boolean,
     width: Dp,
     onClick: () -> Unit,
+    iconScale: Float = 1f,
 ) {
     val tint = when {
         selected -> chrome.accent
@@ -646,7 +660,15 @@ private fun ToolItem(
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(24.dp))
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(24.dp).graphicsLayer {
+                scaleX = iconScale
+                scaleY = iconScale
+            },
+        )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = label,
@@ -711,19 +733,11 @@ private fun BackgroundPanel(
     val selectedColor = (selectedFill as? FreestyleFill.Solid)?.color
 
     Column {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        // No title: the selected Background tool below already says which panel this is.
+        Box(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = tr("Background"),
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = chrome.content,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f).padding(end = 8.dp),
-            )
             BackgroundTabSwitch(chrome = chrome, selected = tab, onSelected = { tab = it })
         }
         if (tab == BackgroundTab.Picture) {

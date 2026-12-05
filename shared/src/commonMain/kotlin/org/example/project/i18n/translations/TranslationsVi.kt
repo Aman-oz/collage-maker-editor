@@ -352,6 +352,14 @@ internal val TranslationsVi: Map<String, String> = mapOf(
         "Đổi nền xem trước",
     "Background is already removed" to
         "Nền đã được xóa rồi",
+    "Allow photo upload?" to
+        "Cho phép tải ảnh lên?",
+    "Ai Magic sends this photo securely to our server to remove the background. It is used only for this and deleted within 1 hour." to
+        "Ai Magic gửi ảnh này một cách an toàn đến máy chủ của chúng tôi để xóa nền. Ảnh chỉ được dùng cho việc này và bị xóa trong vòng 1 giờ.",
+    "Not now" to
+        "Để sau",
+    "Allow" to
+        "Cho phép",
     "AI background remover is not set up" to
         "Xóa nền bằng AI chưa được thiết lập",
     "Could not remove the background. Please try again" to
@@ -528,6 +536,8 @@ internal val TranslationsVi: Map<String, String> = mapOf(
         "Hằng tuần",
     "Monthly" to
         "Hằng tháng",
+    "Yearly" to
+        "Hằng năm",
     "High-Quality Exports" to
         "Xuất ảnh chất lượng cao",
     "Remove Ads" to
@@ -1024,6 +1034,10 @@ internal val TranslationsVi: Map<String, String> = mapOf(
         "Tạo ảnh ghép tuyệt đẹp và khung ảnh xinh xắn với công cụ thiết kế cao cấp không giới hạn",
     "Then {0}/{1} will be charged." to
         "Sau đó sẽ bị tính phí {0}/{1}.",
+    "{0} then {1}" to
+        "{0}, sau đó {1}",
+    "Pay {0} for {1} then {2}" to
+        "Trả {0} trong {1}, sau đó {2}",
     "2000+ Layouts" to
         "Hơn 2000 bố cục",
     "No Watermark" to
@@ -1038,6 +1052,8 @@ internal val TranslationsVi: Map<String, String> = mapOf(
         "Hơn 100 lớp phủ",
     "2000+ Fonts" to
         "Hơn 2000 phông chữ",
+    "Custom Colors" to
+        "Màu tùy chỉnh",
     "Reminders" to
         "Lời nhắc",
     "Your photos miss you 📸" to
