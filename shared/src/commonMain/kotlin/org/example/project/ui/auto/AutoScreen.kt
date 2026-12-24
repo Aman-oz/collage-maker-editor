@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -39,6 +40,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.example.project.i18n.tr
+import org.example.project.ui.common.ApplyingEffect
 import org.example.project.ui.common.ToolScaffold
 import org.example.project.ui.common.UndoRedoButton
 import org.example.project.ui.preview.ThemePreviews
@@ -69,6 +71,7 @@ internal fun AutoTool(
     AutoContent(
         sourceImage = sourceImage,
         autoMatrix = autoMatrix,
+        processing = autoMatrix == null || applying,
         onBack = onClose,
         onDone = { applied ->
             if (!applied) {
@@ -95,6 +98,7 @@ private fun AutoContent(
     autoMatrix: FloatArray?,
     onBack: () -> Unit,
     onDone: (applied: Boolean) -> Unit,
+    processing: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -117,16 +121,23 @@ private fun AutoContent(
         ) {
             if (sourceImage != null) {
                 // aspectRatio sizes the Image to the photo itself, so the rounded clip follows the
-                // photo's edges instead of the letterboxed stage.
-                Image(
-                    bitmap = sourceImage,
-                    contentDescription = tr("Photo preview"),
+                // photo's edges instead of the letterboxed stage. ImageToolbox's applying effect
+                // plays while the photo is analysed and while Done bakes the correction.
+                ApplyingEffect(
+                    processing = processing,
                     modifier = Modifier
                         .aspectRatio(sourceImage.width.toFloat() / sourceImage.height)
                         .clip(RoundedCornerShape(16.dp)),
-                    contentScale = ContentScale.Fit,
-                    colorFilter = if (edit.applied && !comparing) colorFilter else null,
-                )
+                    shape = RoundedCornerShape(16.dp),
+                ) {
+                    Image(
+                        bitmap = sourceImage,
+                        contentDescription = tr("Photo preview"),
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Fit,
+                        colorFilter = if (edit.applied && !comparing) colorFilter else null,
+                    )
+                }
             } else {
                 Text(
                     text = tr("No image to enhance"),

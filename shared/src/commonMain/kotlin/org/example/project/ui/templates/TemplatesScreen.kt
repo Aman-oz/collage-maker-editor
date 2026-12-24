@@ -68,6 +68,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -173,8 +174,18 @@ internal fun TemplatesContent(
     }
 }
 
+/**
+ * [action] is an optional button after the crown, such as the Photo Tools' Save tick, and
+ * [backIcon] lets a screen that is closed rather than stepped back from show a cross.
+ */
 @Composable
-internal fun TemplatesTopBar(title: String, onBack: () -> Unit, onGoPro: () -> Unit) {
+internal fun TemplatesTopBar(
+    title: String,
+    onBack: () -> Unit,
+    onGoPro: () -> Unit,
+    backIcon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+    action: (@Composable () -> Unit)? = null,
+) {
     // Centered on the screen like the other top bars; the side padding reserves room for the 48dp
     // premium button so a long title ellipsizes instead of running under it.
     Box(
@@ -183,7 +194,7 @@ internal fun TemplatesTopBar(title: String, onBack: () -> Unit, onGoPro: () -> U
         contentAlignment = Alignment.Center,
     ) {
         GlassTopBarButton(
-            icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+            icon = backIcon,
             contentDescription = tr("Back"),
             onClick = onBack,
             contentColor = MaterialTheme.colorScheme.onBackground,
@@ -197,20 +208,26 @@ internal fun TemplatesTopBar(title: String, onBack: () -> Unit, onGoPro: () -> U
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 56.dp),
+            modifier = Modifier.padding(horizontal = if (action == null) 56.dp else 104.dp),
         )
-        val proBounce = rememberSpringBounce()
-        IconButton(
-            onClick = onGoPro,
-            interactionSource = proBounce.interactionSource,
-            modifier = Modifier.align(Alignment.CenterEnd).springBounce(proBounce),
+        Row(
+            modifier = Modifier.align(Alignment.CenterEnd).padding(end = if (action == null) 0.dp else 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Image(
-                painter = painterResource(Res.drawable.ic_premium_icon),
-                contentDescription = tr("Premium"),
-                modifier = Modifier.size(TopBarPremiumIconSize),
-            )
+            val proBounce = rememberSpringBounce()
+            IconButton(
+                onClick = onGoPro,
+                interactionSource = proBounce.interactionSource,
+                modifier = Modifier.springBounce(proBounce),
+            ) {
+                Image(
+                    painter = painterResource(Res.drawable.ic_premium_icon),
+                    contentDescription = tr("Premium"),
+                    modifier = Modifier.size(TopBarPremiumIconSize),
+                )
 //            Icon(imageVector = Icons.Filled.WorkspacePremium, contentDescription = "Premium", tint = PremiumGold)
+            }
+            action?.invoke()
         }
     }
 }

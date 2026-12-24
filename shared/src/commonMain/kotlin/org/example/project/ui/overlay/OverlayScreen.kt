@@ -26,7 +26,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -55,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.example.project.i18n.tr
+import org.example.project.ui.common.ApplyingEffect
 import org.example.project.ui.filter.FilterPreviewLongSide
 import org.example.project.ui.filter.FilterThumbnailLongSide
 import org.example.project.ui.filter.FilterThumbnails
@@ -188,10 +188,14 @@ private fun OverlayContent(
                 if (sourceImage != null) {
                     // aspectRatio sizes the stage to the photo itself, so the overlay canvas covers
                     // exactly the photo and the rounded clip follows its edges.
-                    Box(
+                    val rendering = selectedPreset != null && rendered?.key != selectedPreset.key
+                    // ImageToolbox's applying effect while the overlay renders or Done bakes it.
+                    ApplyingEffect(
+                        processing = rendering || busy,
                         modifier = Modifier
                             .aspectRatio(sourceImage.width.toFloat() / sourceImage.height)
                             .clip(RoundedCornerShape(16.dp)),
+                        shape = RoundedCornerShape(16.dp),
                     ) {
                         Image(
                             bitmap = previewSource ?: sourceImage,
@@ -206,14 +210,6 @@ private fun OverlayContent(
                                 modifier = Modifier.fillMaxSize(),
                                 contentScale = ContentScale.Fit,
                                 alpha = intensity / OverlayIntensityRange.endInclusive,
-                            )
-                        }
-                        val rendering = selectedPreset != null && rendered?.key != selectedPreset.key
-                        if (rendering || busy) {
-                            CircularProgressIndicator(
-                                color = Color.White,
-                                strokeWidth = 2.5.dp,
-                                modifier = Modifier.align(Alignment.Center).size(28.dp),
                             )
                         }
                     }

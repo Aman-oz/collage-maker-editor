@@ -55,6 +55,12 @@ object AdPoints {
     /** `internal_app_native` at the bottom of the Save Image screen. */
     const val INTERNAL_APP_NATIVE_SAVE = "internal_app_native_save"
 
+    /** `internal_app_interstitial` before a Photo Tool (Resize, Compress, Convert, Split) saves. */
+    const val INTERNAL_APP_INTERSTITIAL_PHOTO_TOOLS = "internal_app_interstitial_photo_tools"
+
+    /** `internal_app_banner` at the bottom of a Photo Tool's screen. */
+    const val INTERNAL_APP_BANNER_PHOTO_TOOLS = "internal_app_banner_photo_tools"
+
     /** `internal_app_native` at the bottom of the Share Image screen. */
     const val INTERNAL_APP_NATIVE_SHARE = "internal_app_native_share"
 }

@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import org.example.project.data.billing.PremiumPack
 import org.example.project.i18n.tr
+import org.example.project.ui.common.ApplyingEffect
 import org.example.project.ui.common.CenterFillSlider
 import org.example.project.ui.common.ColorPickerFill
 import org.example.project.ui.common.rememberColorPickerLauncher
@@ -145,6 +146,7 @@ internal fun FrameTool(
         },
         onBack = onClose,
         onOpenPremium = onOpenPremium,
+        processing = baking,
         onApply = { color, width, cornerRadius, art, canvasWidthPx ->
             when {
                 art?.isPremium == true && !unlocked -> onOpenPremium()
@@ -191,6 +193,7 @@ private fun FrameContent(
     onOpenPremium: () -> Unit,
     onApply: (color: Color, width: Float, cornerRadius: Float, art: LayoutArt?, canvasWidthPx: Float) -> Unit,
     modifier: Modifier = Modifier,
+    processing: Boolean = false,
 ) {
     val scheme = MaterialTheme.colorScheme
     // Saveable, so a premium frame's trip to the paywall comes back to the same picks.
@@ -220,11 +223,14 @@ private fun FrameContent(
                 if (sourceImage != null) {
                     // aspectRatio sizes the box to the photo itself, so the frame canvas's bounds are
                     // the image bounds (drawn at Offset.Zero) and the rounded clip follows its edges.
-                    Box(
+                    // ImageToolbox's applying effect plays while Done fetches the frame and bakes it.
+                    ApplyingEffect(
+                        processing = processing,
                         modifier = Modifier
                             .aspectRatio(sourceImage.width.toFloat() / sourceImage.height)
                             .clip(RoundedCornerShape(16.dp))
                             .onSizeChanged { displayedImageWidthPx = it.width.toFloat() },
+                        shape = RoundedCornerShape(16.dp),
                     ) {
                         Image(
                             bitmap = sourceImage,

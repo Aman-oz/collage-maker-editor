@@ -164,3 +164,6 @@ actual suspend fun loadGalleryThumbnail(photoId: String): ImageBitmap? = withCon
 
 /** Already a `content://` URI string — the same one `PlatformFile(path)` elsewhere in this app decodes. */
 actual suspend fun resolveGalleryImagePath(photoId: String): String? = photoId
+
+/** The `content://` uri already is the original file. */
+actual suspend fun resolveGalleryOriginalPath(photoId: String): String? = photoId

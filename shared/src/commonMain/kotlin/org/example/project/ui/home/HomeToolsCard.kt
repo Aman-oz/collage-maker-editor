@@ -65,8 +65,11 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
-/** One entry of the Home "Tools" card. */
-internal class HomeTool(val label: String, val icon: DrawableResource, val onClick: () -> Unit)
+/**
+ * One entry of the Home "Tools" card. With an [accent] its circle is a pastel of that colour (the
+ * Photo Tools row) instead of the plain white-to-grey one, and its press lights up in it.
+ */
+internal class HomeTool(val label: String, val icon: DrawableResource, val onClick: () -> Unit, val accent: Color? = null)
 
 private val CardShape = RoundedCornerShape(14.dp)
 private val ToolCircleSize = 62.dp
@@ -202,7 +205,7 @@ internal fun HomeToolsCard(tools: List<HomeTool>, modifier: Modifier = Modifier,
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            ToolGlowColors[i % ToolGlowColors.size].copy(alpha = glowAlpha * pressProgress[i].value.coerceIn(0f, 1f)),
+                            (tools[i].accent ?: ToolGlowColors[i % ToolGlowColors.size]).copy(alpha = glowAlpha * pressProgress[i].value.coerceIn(0f, 1f)),
                             Color.Transparent,
                         ),
                         center = center,
@@ -278,8 +281,28 @@ private fun RowScope.ToolItem(
     val t = press.coerceIn(0f, 1f)
     val circleSize = ToolCircleSize * scale
     val dropSize = circleSize * (1f + (ToolDropPressedScale - 1f) * press)
-    // The resting circle's own grey border brightens into the drop's white rim.
-    val rim = lerp(ToolCircleBorder, Color.White, t)
+    val isLight = MaterialTheme.colorScheme.background.luminance() > 0.5f
+    val surface = MaterialTheme.colorScheme.surface
+    // A tinted tool rests on a pastel of its accent (on the dark card, a deep wash of it) instead
+    // of the white-to-grey circle.
+    val accent = tool.accent
+    val circleTop = when {
+        accent == null -> Color.White
+        isLight -> lerp(accent, Color.White, 0.86f)
+        else -> lerp(surface, accent, 0.24f)
+    }
+    val circleBottom = when {
+        accent == null -> ToolCircleBottom
+        isLight -> lerp(accent, Color.White, 0.82f)
+        else -> lerp(surface, accent, 0.2f)
+    }
+    val restingBorder = when {
+        accent == null -> ToolCircleBorder
+        isLight -> lerp(accent, Color.White, 0.7f)
+        else -> lerp(surface, accent, 0.4f)
+    }
+    // The resting circle's own border brightens into the drop's white rim.
+    val rim = lerp(restingBorder, Color.White, t)
     // Opaque at rest (the plain circle); mostly clear once pressed, so the drop shows through.
     val bodyAlpha = 1f - 0.72f * t
 
@@ -319,7 +342,7 @@ private fun RowScope.ToolItem(
                         drawContent()
                         drawCircle(
                             Brush.verticalGradient(
-                                listOf(Color.White.copy(alpha = bodyAlpha), ToolCircleBottom.copy(alpha = bodyAlpha)),
+                                listOf(circleTop.copy(alpha = bodyAlpha), circleBottom.copy(alpha = bodyAlpha)),
                             ),
                         )
                         // Light focused by the drop onto its lower inside edge.
@@ -331,7 +354,7 @@ private fun RowScope.ToolItem(
                         )
                     }
                     // Bounded to the circle; the accent ripple spreads over the drop as it swells.
-                    .indication(interaction, ripple(color = HomeAccent))
+                    .indication(interaction, ripple(color = accent ?: HomeAccent))
                     .border(
                         width = 1.dp + 0.5.dp * t,
                         // Even at rest; while pressed it fades at the sides like light on a drop.

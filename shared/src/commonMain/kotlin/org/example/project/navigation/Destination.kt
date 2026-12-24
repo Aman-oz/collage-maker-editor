@@ -18,6 +18,12 @@ enum class GalleryTarget {
 
     /** The Pip editor for [Destination.Gallery.pipTemplate]; one photo per window of the template. */
     Pip,
+
+    /**
+     * The Photo Tool [Destination.Gallery.photoTool]. The picks are resolved to their original
+     * files (not the editor's re-encoded copies), since the tools report and change file size and format.
+     */
+    PhotoTool,
 }
 
 /**
@@ -110,6 +116,7 @@ sealed interface Destination : NavKey {
         val target: GalleryTarget,
         val pipTemplate: String? = null,
         val collageLayout: String? = null,
+        val photoTool: org.example.project.ui.phototools.PhotoTool? = null,
     ) : Destination
 
     /**
@@ -257,5 +264,18 @@ sealed interface Destination : NavKey {
      */
     @Serializable
     data class Shop(val tab: org.example.project.ui.shop.ShopTab) : Destination
+
+    /** Every Photo Tool with a line on what it does: Home's Photo Tools "See all". */
+    @Serializable
+    data object PhotoTools : Destination
+
+    /**
+     * One Photo Tool ([tool]: Resize, Compress, Convert, Split) over the picked photos.
+     *
+     * @param imagePaths the original files, as in [CollageEditor.imagePaths]; more than one is a
+     * premium batch.
+     */
+    @Serializable
+    data class PhotoTool(val tool: org.example.project.ui.phototools.PhotoTool, val imagePaths: List<String>) : Destination
 
 }

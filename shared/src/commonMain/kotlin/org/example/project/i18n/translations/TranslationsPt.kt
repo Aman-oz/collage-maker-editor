@@ -1168,4 +1168,176 @@ internal val TranslationsPt: Map<String, String> = mapOf(
         "Seu layout ainda não está pronto",
     "Your layout is still waiting. Finish it and save it today." to
         "Seu layout ainda está esperando. Termine e salve hoje.",
+    "Free corners" to
+        "Cantos livres",
+    "Move area" to
+        "Mover área",
+    "Fit to image" to
+        "Ajustar à imagem",
+    "Magnifier" to
+        "Lupa",
+    "Straighten" to
+        "Endireitar",
+    "Crop mask" to
+        "Máscara de corte",
+    "Custom" to
+        "Personalizado",
+    "Radius" to
+        "Raio",
+    "Photo Tools" to
+        "Ferramentas de foto",
+    "See all" to
+        "Ver tudo",
+    "Resize" to
+        "Redimensionar",
+    "Compress" to
+        "Comprimir",
+    "Convert" to
+        "Converter",
+    "Split" to
+        "Dividir",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "Converta fotos HEIC, JPG, PNG e WEBP",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "Corte uma foto em uma grade de partes, salvas em ordem",
+    "Change the width and height, or pick a quick size" to
+        "Mude a largura e a altura, ou escolha um tamanho rápido",
+    "Make photos lighter with less quality or size" to
+        "Deixe as fotos mais leves com menos qualidade ou tamanho",
+    "Compressed" to
+        "Comprimido",
+    "Photo quality: {0}" to
+        "Qualidade da foto: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "Dimensões da foto: {0} × {1}",
+    "Photo dimensions" to
+        "Dimensões da foto",
+    "Low" to
+        "Baixa",
+    "Acceptable" to
+        "Aceitável",
+    "Good" to
+        "Boa",
+    "Best" to
+        "Ótima",
+    "Original size" to
+        "Tamanho original",
+    "New size" to
+        "Novo tamanho",
+    "View full screen" to
+        "Ver em tela cheia",
+    "Add photos" to
+        "Adicionar fotos",
+    "Columns" to
+        "Colunas",
+    "Rows" to
+        "Linhas",
+    "Convert to" to
+        "Converter para",
+    "Could not open this photo" to
+        "Não foi possível abrir esta foto",
+    "Fewer" to
+        "Menos",
+    "Width %" to
+        "Largura %",
+    "Height %" to
+        "Altura %",
+    "Lock aspect ratio" to
+        "Travar proporção",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG não tem perdas: mantém cada pixel, por isso os arquivos são maiores.",
+    "Quality" to
+        "Qualidade",
+    "Remove" to
+        "Remover",
+    "Save" to
+        "Salvar",
+    "Save all ({0})" to
+        "Salvar tudo ({0})",
+    "{0} photos saved" to
+        "{0} fotos salvas",
+    "Explicit" to
+        "Exato",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "Deixa a foto exatamente com esta largura e altura; ela pode esticar.",
+    "Flexible" to
+        "Flexível",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "Mantém as proporções da foto, a partir do lado que você escolher.",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "Coloca a foto numa tela deste tamanho; o que sobra é cortado.",
+    "Fit" to
+        "Ajustar",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "Encaixa a foto inteira neste tamanho; o espaço em volta é preenchido.",
+    "Larger" to
+        "Maior",
+    "Smaller" to
+        "Menor",
+    "Collapse" to
+        "Recolher",
+    "Expand" to
+        "Expandir",
+    "Presets" to
+        "Predefinições",
+    "Clear preset" to
+        "Limpar predefinição",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "Salva como PNG sem perdas, com 512 px no lado maior.",
+    "Fit to bounds" to
+        "Ajustar aos limites",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "Manter a foto inteira e preencher o espaço em volta, em vez de cortar.",
+    "Resize type" to
+        "Tipo de redimensionamento",
+    "The Telegram preset always resizes Flexible." to
+        "A predefinição do Telegram sempre redimensiona de forma flexível.",
+    "Resize by" to
+        "Redimensionar por",
+    "Upscale to fill the canvas" to
+        "Ampliar para preencher a tela",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "Amplia uma foto menor que a tela para que ela a cubra.",
+    "Blurred background" to
+        "Fundo desfocado",
+    "Fill the empty space with a blurred copy of the photo." to
+        "Preenche o espaço vazio com uma cópia desfocada da foto.",
+    "Blur radius" to
+        "Raio do desfoque",
+    "Background color" to
+        "Cor de fundo",
+    "Scale mode" to
+        "Modo de escala",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "Como os pixels são misturados ao mudar o tamanho. Modos mais nítidos mantêm mais detalhes; os mais suaves evitam halos.",
+    "Color space" to
+        "Espaço de cor",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "Onde a mistura acontece. Linear evita que detalhes claros escureçam; LAB e Oklab mantêm as cores limpas.",
+    "Basic" to
+        "Básico",
+    "True lossless" to
+        "Sem perdas de verdade",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "WEBP sem perdas: cada pixel é mantido exatamente, por isso o arquivo fica maior.",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "Não é possível gravar {0} neste dispositivo: é preciso um codificador que este sistema não tem.",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "O app Fotos não aceita arquivos {0}, então Salvar pergunta onde colocar o arquivo.",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0} é sem perdas: mantém cada pixel, por isso os arquivos são maiores.",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "O ICO guarda a foto de 16 a 256 px, cada tamanho encaixado num quadrado transparente.",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "O GIF tem no máximo 256 cores: qualidade menor usa menos cores.",
+    "Image Cutting" to
+        "Recorte de imagem",
+    "Vertical Pivot Line" to
+        "Linha de pivô vertical",
+    "Horizontal Pivot Line" to
+        "Linha de pivô horizontal",
+    "Result" to
+        "Resultado",
+    "Hold to see the result" to
+        "Segure para ver o resultado",
 )

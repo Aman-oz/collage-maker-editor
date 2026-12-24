@@ -28,7 +28,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -59,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.example.project.i18n.tr
+import org.example.project.ui.common.ApplyingEffect
 import org.example.project.ui.common.CenterFillSlider
 import org.example.project.ui.common.PreventScreenCapture
 import org.example.project.ui.common.ProFeatureBar
@@ -232,11 +232,14 @@ private fun FilterContent(
                     // Live, temporary preview — the actual bitmap is only baked when Done is tapped.
                     // aspectRatio sizes the stage to the photo itself, so the rounded clip follows the
                     // photo's edges instead of the letterboxed stage.
-                    Box(
+                    val rendering = !selectedFilter.isNoneOption && rendered?.key != selectedFilter.id
+                    // ImageToolbox's applying effect while the filter renders or Done bakes it.
+                    ApplyingEffect(
+                        processing = rendering || busy,
                         modifier = Modifier
                             .aspectRatio(sourceImage.width.toFloat() / sourceImage.height)
                             .clip(RoundedCornerShape(16.dp)),
-                        contentAlignment = Alignment.Center,
+                        shape = RoundedCornerShape(16.dp),
                     ) {
                         Image(
                             bitmap = previewSource ?: sourceImage,
@@ -252,10 +255,6 @@ private fun FilterContent(
                                 contentScale = ContentScale.Fit,
                                 alpha = intensity,
                             )
-                        }
-                        val rendering = !selectedFilter.isNoneOption && rendered?.key != selectedFilter.id
-                        if (rendering || busy) {
-                            CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(28.dp))
                         }
                     }
                 } else {

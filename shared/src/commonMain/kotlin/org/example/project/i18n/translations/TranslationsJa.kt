@@ -1168,4 +1168,176 @@ internal val TranslationsJa: Map<String, String> = mapOf(
         "レイアウトがまだ完成していません",
     "Your layout is still waiting. Finish it and save it today." to
         "レイアウトがまだ待っています。今日仕上げて保存しましょう。",
+    "Free corners" to
+        "自由な角",
+    "Move area" to
+        "範囲を移動",
+    "Fit to image" to
+        "画像に合わせる",
+    "Magnifier" to
+        "拡大鏡",
+    "Straighten" to
+        "水平補正",
+    "Crop mask" to
+        "切り抜きマスク",
+    "Custom" to
+        "カスタム",
+    "Radius" to
+        "半径",
+    "Photo Tools" to
+        "写真ツール",
+    "See all" to
+        "すべて表示",
+    "Resize" to
+        "リサイズ",
+    "Compress" to
+        "圧縮",
+    "Convert" to
+        "変換",
+    "Split" to
+        "分割",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "HEIC・JPG・PNG・WEBPの写真を変換",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "写真をグリッド状に分割し、順番に保存",
+    "Change the width and height, or pick a quick size" to
+        "幅と高さを変える、またはクイックサイズを選ぶ",
+    "Make photos lighter with less quality or size" to
+        "画質やサイズを下げて写真を軽くする",
+    "Compressed" to
+        "圧縮後",
+    "Photo quality: {0}" to
+        "写真の画質: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "写真のサイズ: {0} × {1}",
+    "Photo dimensions" to
+        "写真のサイズ",
+    "Low" to
+        "低",
+    "Acceptable" to
+        "標準",
+    "Good" to
+        "良好",
+    "Best" to
+        "最高",
+    "Original size" to
+        "元のサイズ",
+    "New size" to
+        "新しいサイズ",
+    "View full screen" to
+        "全画面表示",
+    "Add photos" to
+        "写真を追加",
+    "Columns" to
+        "列",
+    "Rows" to
+        "行",
+    "Convert to" to
+        "変換先",
+    "Could not open this photo" to
+        "この写真を開けませんでした",
+    "Fewer" to
+        "減らす",
+    "Width %" to
+        "幅 %",
+    "Height %" to
+        "高さ %",
+    "Lock aspect ratio" to
+        "縦横比を固定",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNGは可逆圧縮です。すべてのピクセルを保つため、ファイルが大きくなります。",
+    "Quality" to
+        "画質",
+    "Remove" to
+        "削除",
+    "Save" to
+        "保存",
+    "Save all ({0})" to
+        "すべて保存({0})",
+    "{0} photos saved" to
+        "{0}枚の写真を保存しました",
+    "Explicit" to
+        "正確",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "写真をこの幅と高さぴったりにします。引き伸ばされることがあります。",
+    "Flexible" to
+        "フレキシブル",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "写真の縦横比を保ち、選んだ辺に合わせてサイズを決めます。",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "写真をこのサイズのキャンバスに置き、はみ出た部分を切り取ります。",
+    "Fit" to
+        "フィット",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "写真全体をこのサイズに収め、周りの余白を塗りつぶします。",
+    "Larger" to
+        "長い方",
+    "Smaller" to
+        "短い方",
+    "Collapse" to
+        "閉じる",
+    "Expand" to
+        "開く",
+    "Presets" to
+        "プリセット",
+    "Clear preset" to
+        "プリセットを解除",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "可逆圧縮のPNGで、長辺512pxで保存します。",
+    "Fit to bounds" to
+        "枠に収める",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "切り抜かずに写真全体を残し、周りの余白を塗りつぶします。",
+    "Resize type" to
+        "リサイズの種類",
+    "The Telegram preset always resizes Flexible." to
+        "Telegramプリセットは常にフレキシブルでリサイズします。",
+    "Resize by" to
+        "基準",
+    "Upscale to fill the canvas" to
+        "キャンバスに合わせて拡大",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "キャンバスより小さい写真を拡大してキャンバスを覆います。",
+    "Blurred background" to
+        "ぼかし背景",
+    "Fill the empty space with a blurred copy of the photo." to
+        "空いた部分を写真のぼかしたコピーで埋めます。",
+    "Blur radius" to
+        "ぼかしの半径",
+    "Background color" to
+        "背景色",
+    "Scale mode" to
+        "スケールモード",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "サイズを変えるときのピクセルの混ぜ方。シャープなモードは細部を残し、柔らかいモードはハローを防ぎます。",
+    "Color space" to
+        "色空間",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "混ぜる場所。リニアは明るい細部が暗くなるのを防ぎ、LABとOklabは色をきれいに保ちます。",
+    "Basic" to
+        "基本",
+    "True lossless" to
+        "完全ロスレス",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "ロスレスWEBP：すべてのピクセルをそのまま残すため、ファイルが大きくなります。",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "このデバイスでは{0}を書き出せません。このシステムにないエンコーダーが必要です。",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "写真アプリには{0}ファイルを保存できないため、保存時に保存先を選びます。",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0}はロスレスです。すべてのピクセルが保たれるため、ファイルは大きくなります。",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "ICOは16〜256 pxの写真を含み、それぞれ透明な正方形に収めます。",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "GIFは最大256色です。品質を下げると色数が減ります。",
+    "Image Cutting" to
+        "画像切り取り",
+    "Vertical Pivot Line" to
+        "垂直ピボットライン",
+    "Horizontal Pivot Line" to
+        "水平ピボットライン",
+    "Result" to
+        "結果",
+    "Hold to see the result" to
+        "長押しで結果を表示",
 )

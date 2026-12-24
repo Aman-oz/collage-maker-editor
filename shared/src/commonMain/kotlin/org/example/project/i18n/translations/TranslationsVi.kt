@@ -1168,4 +1168,176 @@ internal val TranslationsVi: Map<String, String> = mapOf(
         "Bố cục của bạn chưa xong",
     "Your layout is still waiting. Finish it and save it today." to
         "Bố cục của bạn vẫn đang chờ. Hoàn thành và lưu ngay hôm nay.",
+    "Free corners" to
+        "Góc tự do",
+    "Move area" to
+        "Di chuyển vùng",
+    "Fit to image" to
+        "Vừa với ảnh",
+    "Magnifier" to
+        "Kính lúp",
+    "Straighten" to
+        "Làm thẳng",
+    "Crop mask" to
+        "Mặt nạ cắt",
+    "Custom" to
+        "Tùy chỉnh",
+    "Radius" to
+        "Bán kính",
+    "Photo Tools" to
+        "Công cụ ảnh",
+    "See all" to
+        "Xem tất cả",
+    "Resize" to
+        "Đổi kích thước",
+    "Compress" to
+        "Nén",
+    "Convert" to
+        "Chuyển đổi",
+    "Split" to
+        "Chia ảnh",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "Chuyển đổi ảnh HEIC, JPG, PNG và WEBP",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "Cắt ảnh thành lưới các mảnh, lưu theo thứ tự",
+    "Change the width and height, or pick a quick size" to
+        "Đổi chiều rộng và chiều cao, hoặc chọn kích thước nhanh",
+    "Make photos lighter with less quality or size" to
+        "Làm ảnh nhẹ hơn bằng cách giảm chất lượng hoặc kích thước",
+    "Compressed" to
+        "Đã nén",
+    "Photo quality: {0}" to
+        "Chất lượng ảnh: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "Kích thước ảnh: {0} × {1}",
+    "Photo dimensions" to
+        "Kích thước ảnh",
+    "Low" to
+        "Thấp",
+    "Acceptable" to
+        "Chấp nhận được",
+    "Good" to
+        "Tốt",
+    "Best" to
+        "Tốt nhất",
+    "Original size" to
+        "Kích thước gốc",
+    "New size" to
+        "Kích thước mới",
+    "View full screen" to
+        "Xem toàn màn hình",
+    "Add photos" to
+        "Thêm ảnh",
+    "Columns" to
+        "Cột",
+    "Rows" to
+        "Hàng",
+    "Convert to" to
+        "Chuyển sang",
+    "Could not open this photo" to
+        "Không thể mở ảnh này",
+    "Fewer" to
+        "Ít hơn",
+    "Width %" to
+        "Chiều rộng %",
+    "Height %" to
+        "Chiều cao %",
+    "Lock aspect ratio" to
+        "Khóa tỷ lệ khung hình",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG không mất dữ liệu: giữ mọi điểm ảnh nên tệp lớn hơn.",
+    "Quality" to
+        "Chất lượng",
+    "Remove" to
+        "Xóa",
+    "Save" to
+        "Lưu",
+    "Save all ({0})" to
+        "Lưu tất cả ({0})",
+    "{0} photos saved" to
+        "Đã lưu {0} ảnh",
+    "Explicit" to
+        "Chính xác",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "Đặt ảnh đúng chiều rộng và chiều cao này; ảnh có thể bị kéo giãn.",
+    "Flexible" to
+        "Linh hoạt",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "Giữ tỷ lệ của ảnh, tính theo cạnh bạn chọn.",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "Đặt ảnh lên khung có kích thước này; phần thừa ra ngoài bị cắt.",
+    "Fit" to
+        "Vừa khung",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "Đặt toàn bộ ảnh vừa trong kích thước này; khoảng trống xung quanh được lấp đầy.",
+    "Larger" to
+        "Cạnh lớn hơn",
+    "Smaller" to
+        "Cạnh nhỏ hơn",
+    "Collapse" to
+        "Thu gọn",
+    "Expand" to
+        "Mở rộng",
+    "Presets" to
+        "Cài đặt sẵn",
+    "Clear preset" to
+        "Bỏ cài đặt sẵn",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "Lưu dưới dạng PNG không mất dữ liệu, cạnh dài 512 px.",
+    "Fit to bounds" to
+        "Vừa với khung",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "Giữ toàn bộ ảnh và lấp đầy khoảng trống xung quanh thay vì cắt.",
+    "Resize type" to
+        "Kiểu đổi kích thước",
+    "The Telegram preset always resizes Flexible." to
+        "Cài đặt Telegram luôn đổi kích thước linh hoạt.",
+    "Resize by" to
+        "Đổi kích thước theo",
+    "Upscale to fill the canvas" to
+        "Phóng to để lấp đầy khung",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "Phóng to ảnh nhỏ hơn khung để phủ kín khung.",
+    "Blurred background" to
+        "Nền làm mờ",
+    "Fill the empty space with a blurred copy of the photo." to
+        "Lấp đầy khoảng trống bằng một bản sao làm mờ của ảnh.",
+    "Blur radius" to
+        "Bán kính làm mờ",
+    "Background color" to
+        "Màu nền",
+    "Scale mode" to
+        "Chế độ co giãn",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "Cách trộn các điểm ảnh khi đổi kích thước. Chế độ sắc nét giữ nhiều chi tiết hơn; chế độ mềm tránh quầng sáng.",
+    "Color space" to
+        "Không gian màu",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "Nơi việc trộn diễn ra. Linear giữ chi tiết sáng không bị tối đi; LAB và Oklab giữ màu sắc sạch.",
+    "Basic" to
+        "Cơ bản",
+    "True lossless" to
+        "Không mất dữ liệu thật sự",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "WEBP không mất dữ liệu: giữ nguyên từng điểm ảnh, nên tệp lớn hơn.",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "Không thể ghi {0} trên thiết bị này: cần bộ mã hóa mà hệ thống này không có.",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "Ảnh không lưu được tệp {0}, nên khi Lưu sẽ hỏi bạn đặt tệp ở đâu.",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0} là không mất dữ liệu: giữ mọi điểm ảnh nên tệp lớn hơn.",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "ICO chứa ảnh ở các cỡ từ 16 đến 256 px, mỗi cỡ được đặt vừa trong một hình vuông trong suốt.",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "GIF chứa tối đa 256 màu: chất lượng thấp hơn dùng ít màu hơn.",
+    "Image Cutting" to
+        "Cắt ảnh",
+    "Vertical Pivot Line" to
+        "Đường trục dọc",
+    "Horizontal Pivot Line" to
+        "Đường trục ngang",
+    "Result" to
+        "Kết quả",
+    "Hold to see the result" to
+        "Nhấn giữ để xem kết quả",
 )

@@ -12,7 +12,12 @@ internal actual suspend fun shareImage(imagePath: String, target: ShareTarget) {
     // FileKit's dialogs module already declares this provider, exposing the cache directory.
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.FileKitFileProvider", File(imagePath))
     val send = Intent(Intent.ACTION_SEND).apply {
-        type = "image/jpeg"
+        type = when (imagePath.substringAfterLast('.').lowercase()) {
+            "png" -> "image/png"
+            "webp" -> "image/webp"
+            "heic" -> "image/heic"
+            else -> "image/jpeg"
+        }
         putExtra(Intent.EXTRA_STREAM, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
     }

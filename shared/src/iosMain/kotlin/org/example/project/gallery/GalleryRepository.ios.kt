@@ -205,3 +205,34 @@ private suspend fun requestFullSizeImage(asset: PHAsset): UIImage? = suspendCanc
 
 @OptIn(ExperimentalForeignApi::class)
 private fun uiImageToJpegData(image: UIImage): NSData? = UIImageJPEGRepresentation(image, 0.92)
+
+/** The asset's original data (HEIC, JPEG, PNG…), written to a temp file named for its type. */
+@OptIn(ExperimentalForeignApi::class)
+actual suspend fun resolveGalleryOriginalPath(photoId: String): String? {
+    val asset = assetCache[photoId] ?: return null
+    val (data, uti) = requestOriginalData(asset) ?: return null
+    val extension = when {
+        uti == null -> "jpg"
+        uti.contains("heic") || uti.contains("heif") -> "heic"
+        uti.contains("png") -> "png"
+        uti.contains("webp") -> "webp"
+        uti.contains("gif") -> "gif"
+        else -> "jpg"
+    }
+    val separator = if (NSTemporaryDirectory().endsWith("/")) "" else "/"
+    val path = NSTemporaryDirectory() + separator + "original_${NSUUID().UUIDString()}.$extension"
+    NSFileManager.defaultManager.createFileAtPath(path, contents = data, attributes = null)
+    return path
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private suspend fun requestOriginalData(asset: PHAsset): Pair<NSData, String?>? = suspendCancellableCoroutine { continuation ->
+    val options = PHImageRequestOptions().apply {
+        deliveryMode = PHImageRequestOptionsDeliveryModeHighQualityFormat
+        networkAccessAllowed = true
+    }
+    val requestId = PHImageManager.defaultManager().requestImageDataAndOrientationForAsset(asset, options) { data, uti, _, _ ->
+        if (continuation.isActive) continuation.resume(data?.let { it to uti })
+    }
+    continuation.invokeOnCancellation { PHImageManager.defaultManager().cancelImageRequest(requestId) }
+}

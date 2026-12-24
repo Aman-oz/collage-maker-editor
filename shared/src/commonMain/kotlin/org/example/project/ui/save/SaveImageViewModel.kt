@@ -1,6 +1,7 @@
 package org.example.project.ui.save
 
 import androidx.compose.ui.graphics.ImageBitmap
+import org.example.project.ui.common.hasTransparency
 import org.example.project.ui.common.userMessage
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -62,8 +63,13 @@ class SaveImageViewModel(
                 val output = withContext(Dispatchers.Default) {
                     if (watermark != null) bakeWatermark(source, watermark) else source
                 }
-                val bytes = withContext(Dispatchers.Default) { output.encodeToByteArray(ImageFormat.JPEG, JpegQuality) }
-                val filename = "collage_${Clock.System.now().toEpochMilliseconds()}.jpg"
+                // A crop mask (or a crop off the photo's edge) leaves see-through pixels, which only
+                // a PNG keeps; everything else stays a JPEG.
+                val transparent = withContext(Dispatchers.Default) { output.hasTransparency() }
+                val format = if (transparent) ImageFormat.PNG else ImageFormat.JPEG
+                val bytes = withContext(Dispatchers.Default) { output.encodeToByteArray(format, JpegQuality) }
+                val extension = if (transparent) "png" else "jpg"
+                val filename = "collage_${Clock.System.now().toEpochMilliseconds()}.$extension"
                 FileKit.saveImageToGallery(bytes, filename).getOrThrow()
                 projects.add(bytes, filename)
                 // The gallery copy has no stable path we can share on both platforms, so keep our own.

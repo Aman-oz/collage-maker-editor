@@ -1168,4 +1168,176 @@ internal val TranslationsHi: Map<String, String> = mapOf(
         "आपका लेआउट अभी पूरा नहीं हुआ है",
     "Your layout is still waiting. Finish it and save it today." to
         "आपका लेआउट अभी भी इंतज़ार कर रहा है। आज ही पूरा करके सेव करें।",
+    "Free corners" to
+        "मुक्त कोने",
+    "Move area" to
+        "क्षेत्र खिसकाएं",
+    "Fit to image" to
+        "छवि में फ़िट करें",
+    "Magnifier" to
+        "आवर्धक",
+    "Straighten" to
+        "सीधा करें",
+    "Crop mask" to
+        "क्रॉप मास्क",
+    "Custom" to
+        "कस्टम",
+    "Radius" to
+        "त्रिज्या",
+    "Photo Tools" to
+        "फ़ोटो टूल",
+    "See all" to
+        "सभी देखें",
+    "Resize" to
+        "आकार बदलें",
+    "Compress" to
+        "कंप्रेस करें",
+    "Convert" to
+        "कन्वर्ट करें",
+    "Split" to
+        "विभाजित करें",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "HEIC, JPG, PNG और WEBP फ़ोटो कन्वर्ट करें",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "फ़ोटो को टुकड़ों के ग्रिड में काटें, क्रम से सेव होते हैं",
+    "Change the width and height, or pick a quick size" to
+        "चौड़ाई और ऊंचाई बदलें, या कोई झटपट आकार चुनें",
+    "Make photos lighter with less quality or size" to
+        "कम गुणवत्ता या आकार से फ़ोटो हल्की करें",
+    "Compressed" to
+        "संपीड़ित",
+    "Photo quality: {0}" to
+        "फ़ोटो गुणवत्ता: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "फ़ोटो आयाम: {0} × {1}",
+    "Photo dimensions" to
+        "फ़ोटो आयाम",
+    "Low" to
+        "कम",
+    "Acceptable" to
+        "स्वीकार्य",
+    "Good" to
+        "अच्छा",
+    "Best" to
+        "सर्वोत्तम",
+    "Original size" to
+        "मूल आकार",
+    "New size" to
+        "नया आकार",
+    "View full screen" to
+        "पूर्ण स्क्रीन देखें",
+    "Add photos" to
+        "फ़ोटो जोड़ें",
+    "Columns" to
+        "कॉलम",
+    "Rows" to
+        "पंक्तियाँ",
+    "Convert to" to
+        "इसमें कन्वर्ट करें",
+    "Could not open this photo" to
+        "यह फ़ोटो नहीं खुल सकी",
+    "Fewer" to
+        "कम",
+    "Width %" to
+        "चौड़ाई %",
+    "Height %" to
+        "ऊँचाई %",
+    "Lock aspect ratio" to
+        "आस्पेक्ट रेशियो लॉक करें",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG लॉसलेस है: यह हर पिक्सेल रखता है, इसलिए फ़ाइलें बड़ी होती हैं।",
+    "Quality" to
+        "क्वालिटी",
+    "Remove" to
+        "हटाएँ",
+    "Save" to
+        "सेव करें",
+    "Save all ({0})" to
+        "सभी सेव करें ({0})",
+    "{0} photos saved" to
+        "{0} फ़ोटो सेव हुईं",
+    "Explicit" to
+        "सटीक",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "फ़ोटो को ठीक इसी चौड़ाई और ऊँचाई का बनाता है; यह खिंच सकती है।",
+    "Flexible" to
+        "लचीला",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "फ़ोटो का अनुपात बनाए रखता है, आपकी चुनी हुई साइड के हिसाब से।",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "फ़ोटो को इस साइज़ के कैनवास पर रखता है; बाहर निकला हिस्सा कट जाता है।",
+    "Fit" to
+        "फ़िट",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "पूरी फ़ोटो को इस साइज़ में फ़िट करता है; आसपास की जगह भर दी जाती है।",
+    "Larger" to
+        "बड़ी साइड",
+    "Smaller" to
+        "छोटी साइड",
+    "Collapse" to
+        "समेटें",
+    "Expand" to
+        "फैलाएँ",
+    "Presets" to
+        "प्रीसेट",
+    "Clear preset" to
+        "प्रीसेट हटाएँ",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "लॉसलेस PNG के रूप में सेव होती है, लंबी साइड 512 px।",
+    "Fit to bounds" to
+        "सीमाओं में फ़िट करें",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "काटने के बजाय पूरी फ़ोटो रखें और आसपास की जगह भरें।",
+    "Resize type" to
+        "रीसाइज़ का प्रकार",
+    "The Telegram preset always resizes Flexible." to
+        "Telegram प्रीसेट हमेशा लचीले तरीके से रीसाइज़ करता है।",
+    "Resize by" to
+        "इसके हिसाब से रीसाइज़",
+    "Upscale to fill the canvas" to
+        "कैनवास भरने के लिए बड़ा करें",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "कैनवास से छोटी फ़ोटो को बड़ा करता है ताकि वह उसे ढक ले।",
+    "Blurred background" to
+        "धुंधला बैकग्राउंड",
+    "Fill the empty space with a blurred copy of the photo." to
+        "खाली जगह को फ़ोटो की धुंधली कॉपी से भरता है।",
+    "Blur radius" to
+        "ब्लर रेडियस",
+    "Background color" to
+        "बैकग्राउंड रंग",
+    "Scale mode" to
+        "स्केल मोड",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "साइज़ बदलते समय पिक्सेल कैसे मिलाए जाते हैं। तेज़ मोड ज़्यादा डिटेल रखते हैं; नरम मोड हेलो से बचाते हैं।",
+    "Color space" to
+        "कलर स्पेस",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "मिलान कहाँ होता है। लीनियर चमकीली डिटेल को गहरा होने से रोकता है; LAB और Oklab रंगों को साफ़ रखते हैं।",
+    "Basic" to
+        "बेसिक",
+    "True lossless" to
+        "असली लॉसलेस",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "लॉसलेस WEBP: हर पिक्सेल बिल्कुल वैसा ही रहता है, इसलिए फ़ाइल बड़ी होती है।",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "इस डिवाइस पर {0} नहीं लिखा जा सकता: इसके लिए ऐसा एन्कोडर चाहिए जो इस सिस्टम में नहीं है।",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "Photos में {0} फ़ाइलें नहीं रखी जा सकतीं, इसलिए सेव करते समय पूछा जाता है कि फ़ाइल कहाँ रखें।",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0} लॉसलेस है: हर पिक्सेल बना रहता है, इसलिए फ़ाइलें बड़ी होती हैं।",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "ICO में फ़ोटो 16 से 256 px तक के आकारों में होती है, हर आकार एक पारदर्शी वर्ग में फ़िट।",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "GIF में अधिकतम 256 रंग होते हैं: कम क्वालिटी कम रंग इस्तेमाल करती है।",
+    "Image Cutting" to
+        "छवि काटना",
+    "Vertical Pivot Line" to
+        "लंबवत धुरी रेखा",
+    "Horizontal Pivot Line" to
+        "क्षैतिज धुरी रेखा",
+    "Result" to
+        "परिणाम",
+    "Hold to see the result" to
+        "परिणाम देखने के लिए दबाए रखें",
 )

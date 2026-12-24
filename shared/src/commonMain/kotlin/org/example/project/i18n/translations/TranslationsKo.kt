@@ -1168,4 +1168,176 @@ internal val TranslationsKo: Map<String, String> = mapOf(
         "레이아웃이 아직 완성되지 않았어요",
     "Your layout is still waiting. Finish it and save it today." to
         "레이아웃이 아직 기다리고 있어요. 오늘 완성해서 저장하세요.",
+    "Free corners" to
+        "자유 모서리",
+    "Move area" to
+        "영역 이동",
+    "Fit to image" to
+        "이미지에 맞추기",
+    "Magnifier" to
+        "돋보기",
+    "Straighten" to
+        "수평 맞추기",
+    "Crop mask" to
+        "자르기 마스크",
+    "Custom" to
+        "사용자 지정",
+    "Radius" to
+        "반경",
+    "Photo Tools" to
+        "사진 도구",
+    "See all" to
+        "모두 보기",
+    "Resize" to
+        "크기 조절",
+    "Compress" to
+        "압축",
+    "Convert" to
+        "변환",
+    "Split" to
+        "분할",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "HEIC, JPG, PNG, WEBP 사진을 변환하세요",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "사진을 격자 조각으로 자르고 순서대로 저장하세요",
+    "Change the width and height, or pick a quick size" to
+        "너비와 높이를 바꾸거나 빠른 크기를 고르세요",
+    "Make photos lighter with less quality or size" to
+        "품질이나 크기를 낮춰 사진을 가볍게 만드세요",
+    "Compressed" to
+        "압축됨",
+    "Photo quality: {0}" to
+        "사진 품질: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "사진 크기: {0} × {1}",
+    "Photo dimensions" to
+        "사진 크기",
+    "Low" to
+        "낮음",
+    "Acceptable" to
+        "보통",
+    "Good" to
+        "좋음",
+    "Best" to
+        "최상",
+    "Original size" to
+        "원본 크기",
+    "New size" to
+        "새 크기",
+    "View full screen" to
+        "전체 화면으로 보기",
+    "Add photos" to
+        "사진 추가",
+    "Columns" to
+        "열",
+    "Rows" to
+        "행",
+    "Convert to" to
+        "변환 형식",
+    "Could not open this photo" to
+        "이 사진을 열 수 없습니다",
+    "Fewer" to
+        "줄이기",
+    "Width %" to
+        "너비 %",
+    "Height %" to
+        "높이 %",
+    "Lock aspect ratio" to
+        "가로세로 비율 고정",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG는 무손실이라 모든 픽셀을 보존하므로 파일이 더 큽니다.",
+    "Quality" to
+        "화질",
+    "Remove" to
+        "제거",
+    "Save" to
+        "저장",
+    "Save all ({0})" to
+        "모두 저장 ({0})",
+    "{0} photos saved" to
+        "사진 {0}장이 저장되었습니다",
+    "Explicit" to
+        "정확히",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "사진을 정확히 이 너비와 높이로 만듭니다. 늘어날 수 있어요.",
+    "Flexible" to
+        "유연하게",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "사진 비율을 유지하고, 선택한 변을 기준으로 크기를 정합니다.",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "이 크기의 캔버스에 사진을 놓고, 밖으로 나간 부분은 잘라냅니다.",
+    "Fit" to
+        "맞춤",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "사진 전체를 이 크기 안에 맞추고, 주변 공간을 채웁니다.",
+    "Larger" to
+        "더 긴 변",
+    "Smaller" to
+        "더 짧은 변",
+    "Collapse" to
+        "접기",
+    "Expand" to
+        "펼치기",
+    "Presets" to
+        "프리셋",
+    "Clear preset" to
+        "프리셋 해제",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "무손실 PNG로, 긴 변 512px로 저장됩니다.",
+    "Fit to bounds" to
+        "경계에 맞춤",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "자르지 않고 사진 전체를 유지한 채 주변 공간을 채웁니다.",
+    "Resize type" to
+        "크기 조정 방식",
+    "The Telegram preset always resizes Flexible." to
+        "Telegram 프리셋은 항상 유연하게 크기를 조정합니다.",
+    "Resize by" to
+        "기준",
+    "Upscale to fill the canvas" to
+        "캔버스를 채우도록 확대",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "캔버스보다 작은 사진을 확대해 캔버스를 덮습니다.",
+    "Blurred background" to
+        "흐린 배경",
+    "Fill the empty space with a blurred copy of the photo." to
+        "빈 공간을 사진의 흐린 사본으로 채웁니다.",
+    "Blur radius" to
+        "흐림 반경",
+    "Background color" to
+        "배경색",
+    "Scale mode" to
+        "스케일 모드",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "크기를 바꿀 때 픽셀을 섞는 방식입니다. 선명한 모드는 디테일을 더 살리고, 부드러운 모드는 헤일로를 막습니다.",
+    "Color space" to
+        "색 공간",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "섞는 공간입니다. 리니어는 밝은 디테일이 어두워지는 것을 막고, LAB와 Oklab은 색을 깨끗하게 유지합니다.",
+    "Basic" to
+        "기본",
+    "True lossless" to
+        "진짜 무손실",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "무손실 WEBP: 모든 픽셀을 그대로 유지하므로 파일이 더 큽니다.",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "이 기기에서는 {0}을(를) 저장할 수 없습니다. 이 시스템에 없는 인코더가 필요합니다.",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "사진 앱에는 {0} 파일을 저장할 수 없어, 저장할 때 위치를 묻습니다.",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0}은(는) 무손실입니다. 모든 픽셀을 유지하므로 파일이 더 큽니다.",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "ICO는 16~256 px 크기의 사진을 담으며, 각각 투명한 정사각형에 맞춥니다.",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "GIF는 최대 256색입니다. 품질이 낮을수록 더 적은 색을 사용합니다.",
+    "Image Cutting" to
+        "이미지 커팅",
+    "Vertical Pivot Line" to
+        "수직 피벗선",
+    "Horizontal Pivot Line" to
+        "수평 피벗선",
+    "Result" to
+        "결과",
+    "Hold to see the result" to
+        "길게 눌러 결과 보기",
 )

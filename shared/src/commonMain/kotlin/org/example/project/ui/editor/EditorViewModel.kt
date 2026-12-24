@@ -27,6 +27,8 @@ sealed interface EditorUiState {
         val image: ImageBitmap,
         val canUndo: Boolean = false,
         val canRedo: Boolean = false,
+        /** Goes up by one each time a tool's result is applied (not on undo or redo): the canvas plays the applying effect. */
+        val applied: Int = 0,
     ) : EditorUiState
     data class Error(val message: String) : EditorUiState
 }
@@ -103,6 +105,9 @@ class EditorViewModel(
     /** `null` until this editor's image is in the session; its first bitmap is the base state. */
     private var history: EditHistory<EditorFrame>? = null
 
+    /** How many tool results have been applied; see [EditorUiState.Ready.applied]. */
+    private var applied = 0
+
     init {
         loadImage()
         observeSession()
@@ -135,7 +140,7 @@ class EditorViewModel(
                     bitmap === current.current.image -> current
                     // A tool's result. Texts and stickers are flattened before any other tool
                     // opens, so a new photo never has live layers over it.
-                    else -> current.push(EditorFrame(bitmap))
+                    else -> current.push(EditorFrame(bitmap)).also { applied++ }
                 }
                 publish()
             }
@@ -158,6 +163,7 @@ class EditorViewModel(
         val current = history ?: return
         val frame = current.current
         history = current.push(EditorFrame(frame.image, layers.takeIf { it.texts.isNotEmpty() }, frame.stickers))
+        applied++
         publish()
     }
 
@@ -166,6 +172,7 @@ class EditorViewModel(
         val current = history ?: return
         val frame = current.current
         history = current.push(EditorFrame(frame.image, frame.texts, stickers))
+        applied++
         publish()
     }
 
@@ -221,7 +228,7 @@ class EditorViewModel(
 
     private fun publish() {
         val current = history ?: return
-        _uiState.value = EditorUiState.Ready(current.current.image, current.canUndo, current.canRedo)
+        _uiState.value = EditorUiState.Ready(current.current.image, current.canUndo, current.canRedo, applied)
         _texts.value = current.current.texts
         _stickers.value = current.current.stickers
     }

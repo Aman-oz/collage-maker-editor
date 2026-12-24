@@ -24,6 +24,9 @@ import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -117,9 +120,9 @@ private fun HomeFeedRow(
     }
 }
 
-/** A Home row's bold title with View All at its end. */
+/** A Home row's bold title with View All (or [actionLabel]) and a chevron at its end. */
 @Composable
-private fun HomeRowHeader(title: String, scale: Float, onViewAll: () -> Unit) {
+internal fun HomeRowHeader(title: String, scale: Float, onViewAll: () -> Unit, actionLabel: String = tr("View All")) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -134,12 +137,8 @@ private fun HomeRowHeader(title: String, scale: Float, onViewAll: () -> Unit) {
             modifier = Modifier.weight(1f),
         )
         val bounce = rememberSpringBounce()
-        Text(
-            text = tr("View All"),
-            color = MaterialTheme.colorScheme.onBackground,
-            fontSize = 13.sp * scale,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .springBounce(bounce)
                 .clip(RoundedCornerShape(8.dp))
@@ -149,8 +148,22 @@ private fun HomeRowHeader(title: String, scale: Float, onViewAll: () -> Unit) {
                     role = Role.Button,
                     onClick = onViewAll,
                 )
-                .padding(horizontal = 6.dp, vertical = 4.dp),
-        )
+                .padding(start = 6.dp, end = 2.dp, top = 4.dp, bottom = 4.dp),
+        ) {
+            Text(
+                text = actionLabel,
+                color = MaterialTheme.colorScheme.onBackground,
+                fontSize = 13.sp * scale,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+            )
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.size(18.dp * scale),
+            )
+        }
     }
 }
 

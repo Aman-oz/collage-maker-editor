@@ -99,6 +99,7 @@ import io.github.fletchmckee.liquid.rememberLiquidState
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import org.example.project.i18n.tr
+import org.example.project.ui.common.ApplyingEffect
 import org.example.project.ui.adjust.AdjustTool
 import org.example.project.ui.auto.AutoTool
 import org.example.project.ui.blur.BlurTool
@@ -806,7 +807,13 @@ private fun EditorCanvas(
                 contentAlignment = Alignment.Center,
             ) {
                 // Sized to the photo itself, so the stickers and texts over it land where they were put on it.
-                Box(modifier = Modifier.aspectRatio(uiState.image.width.toFloat() / uiState.image.height)) {
+                // Every tool's Done counts as an apply: ImageToolbox's applying effect plays over the
+                // photo, its loader turning for a moment before the new picture fades in.
+                ApplyingEffect(
+                    processing = false,
+                    applyKey = uiState.applied,
+                    modifier = Modifier.aspectRatio(uiState.image.width.toFloat() / uiState.image.height),
+                ) {
                     Image(
                         bitmap = uiState.image,
                         contentDescription = tr("Selected photo"),

@@ -1168,4 +1168,176 @@ internal val TranslationsTr: Map<String, String> = mapOf(
         "Düzenin henüz bitmedi",
     "Your layout is still waiting. Finish it and save it today." to
         "Düzenin hâlâ seni bekliyor. Bugün bitir ve kaydet.",
+    "Free corners" to
+        "Serbest köşeler",
+    "Move area" to
+        "Alanı taşı",
+    "Fit to image" to
+        "Görsele sığdır",
+    "Magnifier" to
+        "Büyüteç",
+    "Straighten" to
+        "Düzelt",
+    "Crop mask" to
+        "Kırpma maskesi",
+    "Custom" to
+        "Özel",
+    "Radius" to
+        "Yarıçap",
+    "Photo Tools" to
+        "Fotoğraf Araçları",
+    "See all" to
+        "Tümünü gör",
+    "Resize" to
+        "Boyutlandır",
+    "Compress" to
+        "Sıkıştır",
+    "Convert" to
+        "Dönüştür",
+    "Split" to
+        "Böl",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "HEIC, JPG, PNG ve WEBP fotoğraflarını dönüştürün",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "Bir fotoğrafı sırayla kaydedilen parçalardan oluşan bir ızgaraya bölün",
+    "Change the width and height, or pick a quick size" to
+        "Genişlik ve yüksekliği değiştirin ya da hızlı bir boyut seçin",
+    "Make photos lighter with less quality or size" to
+        "Kaliteyi ya da boyutu düşürerek fotoğrafları hafifletin",
+    "Compressed" to
+        "Sıkıştırıldı",
+    "Photo quality: {0}" to
+        "Fotoğraf kalitesi: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "Fotoğraf boyutları: {0} × {1}",
+    "Photo dimensions" to
+        "Fotoğraf boyutları",
+    "Low" to
+        "Düşük",
+    "Acceptable" to
+        "Kabul edilebilir",
+    "Good" to
+        "İyi",
+    "Best" to
+        "En iyi",
+    "Original size" to
+        "Orijinal boyut",
+    "New size" to
+        "Yeni boyut",
+    "View full screen" to
+        "Tam ekran görüntüle",
+    "Add photos" to
+        "Fotoğraf ekle",
+    "Columns" to
+        "Sütunlar",
+    "Rows" to
+        "Satırlar",
+    "Convert to" to
+        "Şuna dönüştür",
+    "Could not open this photo" to
+        "Bu fotoğraf açılamadı",
+    "Fewer" to
+        "Daha az",
+    "Width %" to
+        "Genişlik %",
+    "Height %" to
+        "Yükseklik %",
+    "Lock aspect ratio" to
+        "En-boy oranını kilitle",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG kayıpsızdır: her pikseli korur, bu yüzden dosyalar daha büyüktür.",
+    "Quality" to
+        "Kalite",
+    "Remove" to
+        "Kaldır",
+    "Save" to
+        "Kaydet",
+    "Save all ({0})" to
+        "Tümünü kaydet ({0})",
+    "{0} photos saved" to
+        "{0} fotoğraf kaydedildi",
+    "Explicit" to
+        "Tam",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "Fotoğrafı tam bu genişlik ve yükseklikte yapar; esneyebilir.",
+    "Flexible" to
+        "Esnek",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "Fotoğrafın oranlarını korur, seçtiğiniz kenara göre boyutlandırır.",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "Fotoğrafı bu boyutta bir tuvale koyar; dışarı taşan kısım kesilir.",
+    "Fit" to
+        "Sığdır",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "Fotoğrafın tamamını bu boyuta sığdırır; etrafındaki boşluk doldurulur.",
+    "Larger" to
+        "Büyük olan",
+    "Smaller" to
+        "Küçük olan",
+    "Collapse" to
+        "Daralt",
+    "Expand" to
+        "Genişlet",
+    "Presets" to
+        "Hazır ayarlar",
+    "Clear preset" to
+        "Hazır ayarı kaldır",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "Kayıpsız PNG olarak, uzun kenarı 512 px kaydedilir.",
+    "Fit to bounds" to
+        "Sınırlara sığdır",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "Kırpmak yerine fotoğrafın tamamını koru ve etrafını doldur.",
+    "Resize type" to
+        "Yeniden boyutlandırma türü",
+    "The Telegram preset always resizes Flexible." to
+        "Telegram hazır ayarı her zaman esnek boyutlandırır.",
+    "Resize by" to
+        "Şuna göre boyutlandır",
+    "Upscale to fill the canvas" to
+        "Tuvali doldurmak için büyüt",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "Tuvalden küçük bir fotoğrafı tuvali kaplayacak şekilde büyütür.",
+    "Blurred background" to
+        "Bulanık arka plan",
+    "Fill the empty space with a blurred copy of the photo." to
+        "Boş alanı fotoğrafın bulanık bir kopyasıyla doldurur.",
+    "Blur radius" to
+        "Bulanıklık yarıçapı",
+    "Background color" to
+        "Arka plan rengi",
+    "Scale mode" to
+        "Ölçekleme modu",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "Boyut değişirken piksellerin nasıl karıştırıldığı. Keskin modlar daha çok ayrıntı korur; yumuşak olanlar haleleri önler.",
+    "Color space" to
+        "Renk uzayı",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "Karıştırmanın yapıldığı yer. Doğrusal, parlak ayrıntıların kararmasını önler; LAB ve Oklab renkleri temiz tutar.",
+    "Basic" to
+        "Temel",
+    "True lossless" to
+        "Gerçek kayıpsız",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "Kayıpsız WEBP: her piksel aynen korunur, bu yüzden dosya daha büyüktür.",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "{0} bu cihazda yazılamıyor: bu sistemde olmayan bir kodlayıcı gerekiyor.",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "Fotoğraflar {0} dosyalarını tutamaz, bu yüzden Kaydet dosyanın nereye konacağını sorar.",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0} kayıpsızdır: her piksel korunur, bu yüzden dosyalar daha büyüktür.",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "ICO fotoğrafı 16 ile 256 px arasında tutar, her biri şeffaf bir kareye sığdırılır.",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "GIF en fazla 256 renk tutar: daha düşük kalite daha az renk kullanır.",
+    "Image Cutting" to
+        "Resim Kesme",
+    "Vertical Pivot Line" to
+        "Dikey Eksen Çizgisi",
+    "Horizontal Pivot Line" to
+        "Yatay Eksen Çizgisi",
+    "Result" to
+        "Sonuç",
+    "Hold to see the result" to
+        "Sonucu görmek için basılı tutun",
 )

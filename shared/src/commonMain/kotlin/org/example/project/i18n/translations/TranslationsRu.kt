@@ -1168,4 +1168,176 @@ internal val TranslationsRu: Map<String, String> = mapOf(
         "Ваш макет ещё не готов",
     "Your layout is still waiting. Finish it and save it today." to
         "Ваш макет всё ещё ждёт. Завершите и сохраните его сегодня.",
+    "Free corners" to
+        "Свободные углы",
+    "Move area" to
+        "Перемещать область",
+    "Fit to image" to
+        "Вписать в фото",
+    "Magnifier" to
+        "Лупа",
+    "Straighten" to
+        "Выровнять",
+    "Crop mask" to
+        "Маска обрезки",
+    "Custom" to
+        "Свой",
+    "Radius" to
+        "Радиус",
+    "Photo Tools" to
+        "Фотоинструменты",
+    "See all" to
+        "Все",
+    "Resize" to
+        "Размер",
+    "Compress" to
+        "Сжать",
+    "Convert" to
+        "Конвертировать",
+    "Split" to
+        "Разрезать",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "Конвертируйте фото HEIC, JPG, PNG и WEBP",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "Разрежьте фото на сетку частей, сохранённых по порядку",
+    "Change the width and height, or pick a quick size" to
+        "Измените ширину и высоту или выберите готовый размер",
+    "Make photos lighter with less quality or size" to
+        "Уменьшите вес фото за счёт качества или размера",
+    "Compressed" to
+        "Сжато",
+    "Photo quality: {0}" to
+        "Качество фото: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "Размеры фото: {0} × {1}",
+    "Photo dimensions" to
+        "Размеры фото",
+    "Low" to
+        "Низкое",
+    "Acceptable" to
+        "Приемлемое",
+    "Good" to
+        "Хорошее",
+    "Best" to
+        "Лучшее",
+    "Original size" to
+        "Исходный размер",
+    "New size" to
+        "Новый размер",
+    "View full screen" to
+        "Показать на весь экран",
+    "Add photos" to
+        "Добавить фото",
+    "Columns" to
+        "Столбцы",
+    "Rows" to
+        "Строки",
+    "Convert to" to
+        "Конвертировать в",
+    "Could not open this photo" to
+        "Не удалось открыть это фото",
+    "Fewer" to
+        "Меньше",
+    "Width %" to
+        "Ширина %",
+    "Height %" to
+        "Высота %",
+    "Lock aspect ratio" to
+        "Сохранять пропорции",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG без потерь: сохраняет каждый пиксель, поэтому файлы больше.",
+    "Quality" to
+        "Качество",
+    "Remove" to
+        "Удалить",
+    "Save" to
+        "Сохранить",
+    "Save all ({0})" to
+        "Сохранить все ({0})",
+    "{0} photos saved" to
+        "Сохранено фото: {0}",
+    "Explicit" to
+        "Точно",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "Делает фото ровно такой ширины и высоты; оно может растянуться.",
+    "Flexible" to
+        "Гибко",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "Сохраняет пропорции фото, по выбранной стороне.",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "Помещает фото на холст этого размера; всё, что выходит за край, обрезается.",
+    "Fit" to
+        "Вписать",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "Вписывает всё фото в этот размер; пространство вокруг заполняется.",
+    "Larger" to
+        "Большей",
+    "Smaller" to
+        "Меньшей",
+    "Collapse" to
+        "Свернуть",
+    "Expand" to
+        "Развернуть",
+    "Presets" to
+        "Пресеты",
+    "Clear preset" to
+        "Сбросить пресет",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "Сохраняется как PNG без потерь, 512 px по длинной стороне.",
+    "Fit to bounds" to
+        "Вписать в границы",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "Сохранить всё фото и заполнить пространство вокруг, а не обрезать.",
+    "Resize type" to
+        "Тип изменения размера",
+    "The Telegram preset always resizes Flexible." to
+        "Пресет Telegram всегда меняет размер гибко.",
+    "Resize by" to
+        "Менять размер по",
+    "Upscale to fill the canvas" to
+        "Увеличить, чтобы заполнить холст",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "Увеличивает фото меньше холста, чтобы оно его закрыло.",
+    "Blurred background" to
+        "Размытый фон",
+    "Fill the empty space with a blurred copy of the photo." to
+        "Заполняет пустое место размытой копией фото.",
+    "Blur radius" to
+        "Радиус размытия",
+    "Background color" to
+        "Цвет фона",
+    "Scale mode" to
+        "Режим масштабирования",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "Как смешиваются пиксели при изменении размера. Более резкие режимы сохраняют больше деталей; мягкие избегают ореолов.",
+    "Color space" to
+        "Цветовое пространство",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "Где происходит смешивание. Линейное не даёт светлым деталям темнеть; LAB и Oklab сохраняют чистые цвета.",
+    "Basic" to
+        "Базовый",
+    "True lossless" to
+        "Истинно без потерь",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "WEBP без потерь: каждый пиксель сохраняется точно, поэтому файл больше.",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "На этом устройстве нельзя сохранить {0}: нужен кодировщик, которого нет в системе.",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "В Фото нельзя сохранить файлы {0}, поэтому при сохранении спрашивается, куда положить файл.",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0} — без потерь: сохраняется каждый пиксель, поэтому файлы больше.",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "ICO хранит фото в размерах от 16 до 256 px, каждый вписан в прозрачный квадрат.",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "GIF вмещает не более 256 цветов: при меньшем качестве их меньше.",
+    "Image Cutting" to
+        "Вырезание",
+    "Vertical Pivot Line" to
+        "Вертикальная опорная линия",
+    "Horizontal Pivot Line" to
+        "Горизонтальная опорная линия",
+    "Result" to
+        "Результат",
+    "Hold to see the result" to
+        "Удерживайте, чтобы увидеть результат",
 )

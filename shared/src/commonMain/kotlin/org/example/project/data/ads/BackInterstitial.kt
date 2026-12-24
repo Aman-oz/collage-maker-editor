@@ -81,6 +81,8 @@ internal fun interstitialBackPoint(destination: Destination): String? {
         Destination.BackgroundRemoverEditor -> "bg_remover_editor"
         Destination.SetBackground -> "set_background"
         is Destination.Shop -> "shop"
+        Destination.PhotoTools -> "photo_tools"
+        is Destination.PhotoTool -> "photo_tool"
     }
     return "${AdPlacementKeys.INTERNAL_APP_INTERSTITIAL}_$screen"
 }

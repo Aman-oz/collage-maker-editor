@@ -6,7 +6,36 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import org.example.project.ui.common.navSharedElement
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.rounded.CropFree
+import androidx.compose.material.icons.rounded.DashboardCustomize
+import androidx.compose.material3.Slider
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material.icons.rounded.FitScreen
+import androidx.compose.material.icons.rounded.OpenWith
+import androidx.compose.material.icons.rounded.ZoomIn
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -135,12 +164,12 @@ internal fun CropContent(
                 cropSharedKey = cropSharedKey,
             )
         }
+        val cropControls: @Composable () -> Unit = {
+            CropRotationRuler(state)
+            CropOptionsRow(state)
+        }
         val ratioStrip: @Composable () -> Unit = {
-            AspectRatioStrip(
-                options = AspectRatioOptions,
-                selected = state.selectedOption,
-                onSelected = state::selectOption,
-            )
+            CropShapePicker(state = state, grid = false)
         }
 
         if (isSideBySideEditor(maxWidth, maxHeight)) {
@@ -152,6 +181,7 @@ internal fun CropContent(
                     topBar()
                     Spacer(modifier = Modifier.weight(1f))
                     transformRow()
+                    cropControls()
                     ratioStrip()
                 }
             }
@@ -160,6 +190,7 @@ internal fun CropContent(
                 topBar()
                 transformRow()
                 stage(Modifier.fillMaxWidth().weight(1f))
+                cropControls()
                 ratioStrip()
             }
         }
@@ -174,11 +205,10 @@ internal fun CropStage(state: CropState, modifier: Modifier = Modifier, cropShar
         val image = state.image
         if (image != null) {
             CropCanvas(
+                state = state,
                 image = image,
-                ratio = state.selectedOption.ratio,
-                cropRect = state.cropRect ?: fullImageRect(image),
-                onCropRectChange = state::updateCropRect,
                 accent = scheme.primary,
+                loupeBackground = scheme.surface,
                 cropSharedKey = cropSharedKey,
             )
         } else {
@@ -216,21 +246,15 @@ internal fun CropTool(
             onDone = { state.crop()?.let(onApply) },
             doneEnabled = state.canCrop,
         ) {
-            if (sideBySide) {
-                AspectRatioGrid(
-                    options = AspectRatioOptions,
-                    selected = state.selectedOption,
-                    onSelected = state::selectOption,
-                    modifier = Modifier.weight(1f),
-                )
-            } else {
-                AspectRatioStrip(
-                    options = AspectRatioOptions,
-                    selected = state.selectedOption,
-                    onSelected = state::selectOption,
-                    contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 12.dp),
-                )
-            }
+            // The rotation ruler sits right under ✕ / Crop / ✓, above the crop options.
+            CropRotationRuler(state)
+            CropOptionsRow(state)
+            CropShapePicker(
+                state = state,
+                grid = sideBySide,
+                stripPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 12.dp),
+                modifier = if (sideBySide) Modifier.weight(1f) else Modifier,
+            )
         }
     }
 }
@@ -276,174 +300,329 @@ private fun CropTransformButton(icon: ImageVector, contentDescription: String, e
     }
 }
 
+/** [RotationRuler] bound to [state]. */
 @Composable
-private fun CropCanvas(
-    image: ImageBitmap,
-    ratio: Float?,
-    cropRect: Rect,
-    onCropRectChange: (Rect) -> Unit,
-    accent: Color,
-    cropSharedKey: Any?,
-) {
-    // The canvas spans the whole stage while the photo is inset by StageInset, so handles sitting
-    // on the photo's edge still receive touches on their outer half.
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val density = LocalDensity.current
-        val boxWidthPx = with(density) { maxWidth.toPx() }
-        val boxHeightPx = with(density) { maxHeight.toPx() }
-        val insetPx = with(density) { CropStageInset.toPx() }
-        val bitmapWidth = image.width.toFloat()
-        val bitmapHeight = image.height.toFloat()
-        val scale = min((boxWidthPx - 2 * insetPx) / bitmapWidth, (boxHeightPx - 2 * insetPx) / bitmapHeight)
-        val displayWidth = bitmapWidth * scale
-        val displayHeight = bitmapHeight * scale
-        val imageOffset = Offset((boxWidthPx - displayWidth) / 2f, (boxHeightPx - displayHeight) / 2f)
-        val imageDisplayRect = Rect(imageOffset, Size(displayWidth, displayHeight))
-        val bounds = remember(bitmapWidth, bitmapHeight) { Rect(0f, 0f, bitmapWidth, bitmapHeight) }
-        val handleTouchPx = with(density) { 28.dp.toPx() }
-        val minSizePx = with(density) { 40.dp.toPx() } / scale
-
-        // Padding + Fit centers the photo exactly where imageOffset/scale above put it.
-        Image(
-            bitmap = image,
-            contentDescription = tr("Photo to crop"),
-            modifier = Modifier.fillMaxSize().padding(CropStageInset),
-            contentScale = ContentScale.Fit,
-        )
-
-        var activeHandle by remember { mutableStateOf<CropHandle?>(null) }
-        // pointerInput's suspend block only restarts when its keys change (box/bitmap size), so a
-        // gesture that spans several onDrag calls would otherwise keep seeing the `cropRect` and
-        // `ratio` values captured back when the block last (re)started. rememberUpdatedState keeps
-        // a live reference so each new gesture — and each ratio change mid-session — reads fresh.
-        val latestCropRect = rememberUpdatedState(cropRect)
-        val latestRatio = rememberUpdatedState(ratio)
-
-        fun displayRectFor(rect: Rect) = Rect(
-            offset = imageOffset + Offset(rect.left * scale, rect.top * scale),
-            size = Size(rect.width * scale, rect.height * scale),
-        )
-
-        if (cropSharedKey != null) {
-            // The shared element: a box exactly over the crop rectangle, showing the same pixels
-            // the photo underneath shows there (the whole photo again, shifted so the cropped part
-            // lands in the box, which clips the rest). At rest it is indistinguishable from the
-            // photo below it; in a transition it is the cropped picture that flies to the next
-            // screen, or that the next screen's photo shrinks back into. It sits under the handle
-            // canvas, so the crop frame still draws over it.
-            val cropDisplayRect = displayRectFor(cropRect)
-            Box(
-                modifier = Modifier
-                    .offset { IntOffset(cropDisplayRect.left.roundToInt(), cropDisplayRect.top.roundToInt()) }
-                    .size(with(density) { cropDisplayRect.width.toDp() }, with(density) { cropDisplayRect.height.toDp() })
-                    .navSharedElement(cropSharedKey)
-                    .clipToBounds(),
-            ) {
-                Image(
-                    bitmap = image,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .wrapContentSize(align = Alignment.TopStart, unbounded = true)
-                        .offset {
-                            IntOffset(
-                                (imageOffset.x - cropDisplayRect.left).roundToInt(),
-                                (imageOffset.y - cropDisplayRect.top).roundToInt(),
-                            )
-                        }
-                        .size(with(density) { displayWidth.toDp() }, with(density) { displayHeight.toDp() }),
-                    contentScale = ContentScale.FillBounds,
-                )
-            }
-        }
-
-        Canvas(
-            modifier = Modifier
-                .fillMaxSize()
-                .pointerInput(bitmapWidth, bitmapHeight, boxWidthPx, boxHeightPx) {
-                    // Accumulated within one continuous gesture; reseeded from the latest state at
-                    // the start of every new gesture.
-                    var gestureRect = latestCropRect.value
-                    detectDragGestures(
-                        onDragStart = { start ->
-                            gestureRect = latestCropRect.value
-                            activeHandle = hitTest(start, displayRectFor(gestureRect), handleTouchPx)
-                        },
-                        onDragEnd = { activeHandle = null },
-                        onDragCancel = { activeHandle = null },
-                        onDrag = { change, dragAmount ->
-                            change.consume()
-                            val deltaBitmap = Offset(dragAmount.x / scale, dragAmount.y / scale)
-                            gestureRect = when (val handle = activeHandle) {
-                                is CropHandle.Corner ->
-                                    resizeCropRect(gestureRect, handle.corner, deltaBitmap, latestRatio.value, bounds, minSizePx)
-                                is CropHandle.Edge ->
-                                    resizeCropEdge(gestureRect, handle.edge, deltaBitmap, latestRatio.value, bounds, minSizePx)
-                                CropHandle.Move -> translateCropRect(gestureRect, deltaBitmap, bounds)
-                                null -> gestureRect
-                            }
-                            onCropRectChange(gestureRect)
-                        },
-                    )
-                },
-        ) {
-            drawCropOverlay(displayRectFor(cropRect), imageDisplayRect, accent)
-        }
-    }
+private fun CropRotationRuler(state: CropState) {
+    RotationRuler(
+        value = state.rotation,
+        onValueChange = state::updateRotation,
+        onRotateQuarterTurn = state::rotateQuarterTurn,
+        enabled = state.image != null,
+        modifier = Modifier.padding(top = 4.dp),
+    )
 }
 
 /**
- * Dims the part of the photo outside [cropRect] (the grey stage around the photo is left alone),
- * then draws the accent border, rule-of-thirds grid, inset corner brackets and white edge bars.
+ * The crop's switches, as toggle chips: free corners (perspective crop), dragging the crop area,
+ * keeping the crop on the photo, and the magnifier.
  */
-private fun DrawScope.drawCropOverlay(cropRect: Rect, imageRect: Rect, accent: Color) {
-    val scrim = Color.Black.copy(alpha = 0.5f)
-    drawRect(scrim, imageRect.topLeft, Size(imageRect.width, (cropRect.top - imageRect.top).coerceAtLeast(0f)))
-    drawRect(
-        scrim,
-        Offset(imageRect.left, cropRect.bottom),
-        Size(imageRect.width, (imageRect.bottom - cropRect.bottom).coerceAtLeast(0f)),
-    )
-    drawRect(scrim, Offset(imageRect.left, cropRect.top), Size((cropRect.left - imageRect.left).coerceAtLeast(0f), cropRect.height))
-    drawRect(
-        scrim,
-        Offset(cropRect.right, cropRect.top),
-        Size((imageRect.right - cropRect.right).coerceAtLeast(0f), cropRect.height),
-    )
-
-    val gridStroke = 1.dp.toPx()
-    for (i in 1..2) {
-        val x = cropRect.left + cropRect.width * i / 3f
-        drawLine(accent, Offset(x, cropRect.top), Offset(x, cropRect.bottom), strokeWidth = gridStroke)
-        val y = cropRect.top + cropRect.height * i / 3f
-        drawLine(accent, Offset(cropRect.left, y), Offset(cropRect.right, y), strokeWidth = gridStroke)
-    }
-    drawRect(accent, topLeft = cropRect.topLeft, size = cropRect.size, style = Stroke(width = 3.dp.toPx()))
-
-    val inset = 8.dp.toPx()
-    val arm = 14.dp.toPx()
-    val bracketStroke = 3.dp.toPx()
-    val inner = Rect(cropRect.left + inset, cropRect.top + inset, cropRect.right - inset, cropRect.bottom - inset)
-    val brackets = listOf(
-        inner.topLeft to Offset(1f, 1f),
-        inner.topRight to Offset(-1f, 1f),
-        inner.bottomLeft to Offset(1f, -1f),
-        inner.bottomRight to Offset(-1f, -1f),
-    )
-    for ((corner, dir) in brackets) {
-        drawLine(accent, corner, corner + Offset(arm * dir.x, 0f), strokeWidth = bracketStroke, cap = StrokeCap.Square)
-        drawLine(accent, corner, corner + Offset(0f, arm * dir.y), strokeWidth = bracketStroke, cap = StrokeCap.Square)
-    }
-
-    val bar = 11.dp.toPx()
-    val barStroke = 6.dp.toPx()
-    val center = cropRect.center
-    listOf(Offset(center.x, cropRect.top), Offset(center.x, cropRect.bottom)).forEach { mid ->
-        drawLine(Color.White, mid - Offset(bar, 0f), mid + Offset(bar, 0f), strokeWidth = barStroke, cap = StrokeCap.Round)
-    }
-    listOf(Offset(cropRect.left, center.y), Offset(cropRect.right, center.y)).forEach { mid ->
-        drawLine(Color.White, mid - Offset(0f, bar), mid + Offset(0f, bar), strokeWidth = barStroke, cap = StrokeCap.Round)
+@Composable
+private fun CropOptionsRow(state: CropState) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        CropOptionChip(Icons.Rounded.CropFree, tr("Free corners"), state.freeCorners) { state.changeFreeCorners(!state.freeCorners) }
+        CropOptionChip(Icons.Rounded.OpenWith, tr("Move area"), state.moveAreaEnabled) { state.changeMoveArea(!state.moveAreaEnabled) }
+        CropOptionChip(Icons.Rounded.FitScreen, tr("Fit to image"), state.coerceToImage) { state.changeCoerceToImage(!state.coerceToImage) }
+        CropOptionChip(Icons.Rounded.ZoomIn, tr("Magnifier"), state.magnifierEnabled) { state.changeMagnifier(!state.magnifierEnabled) }
     }
 }
+
+@Composable
+private fun CropOptionChip(icon: ImageVector, label: String, selected: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(10.dp)
+    val tint by animateColorAsState(if (selected) scheme.primary else scheme.onSurface.copy(alpha = 0.75f))
+    val border by animateColorAsState(if (selected) scheme.primary else scheme.onSurface.copy(alpha = 0.25f))
+    val fill by animateColorAsState(if (selected) scheme.primary.copy(alpha = 0.12f) else Color.Transparent)
+    Row(
+        modifier = Modifier
+            .height(34.dp)
+            .clip(shape)
+            .background(fill)
+            .border(width = 1.dp, color = border, shape = shape)
+            .toggleable(value = selected, role = Role.Switch, onValueChange = { onClick() })
+            .padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+        Text(text = label, color = tint, fontSize = 12.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+    }
+}
+
+private enum class CropShapeTab { Ratio, Mask }
+
+/**
+ * The crop's shape: a Ratio tab (the presets, plus a Custom chip whose width:height the user types)
+ * and a Crop mask tab (shapes the crop is cut to, with a radius slider for the rounded and
+ * cut-corner ones), as ImageToolbox's aspect ratio selector and crop mask selection. Both shape the
+ * rectangle crop, so they are dimmed in free corners mode and picking one leaves it.
+ *
+ * @param grid lays the ratios out as [AspectRatioGrid], for the side column of a phone on its side.
+ */
+@Composable
+private fun CropShapePicker(
+    state: CropState,
+    grid: Boolean,
+    modifier: Modifier = Modifier,
+    stripPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+) {
+    var tab by remember { mutableStateOf(CropShapeTab.Ratio) }
+    Column(modifier = modifier.dimmedWhen(state.freeCorners)) {
+        CropShapeTabs(selected = tab, onSelected = { tab = it })
+        val listModifier = if (grid) Modifier.weight(1f) else Modifier
+        when (tab) {
+            CropShapeTab.Ratio -> {
+                if (grid) {
+                    AspectRatioGrid(
+                        options = AspectRatioOptions,
+                        selected = state.selectedOption,
+                        onSelected = state::selectOption,
+                        onCustomSelected = state::selectCustomRatio,
+                        modifier = listModifier,
+                    )
+                } else {
+                    AspectRatioStrip(
+                        options = AspectRatioOptions,
+                        selected = state.selectedOption,
+                        onSelected = state::selectOption,
+                        onCustomSelected = state::selectCustomRatio,
+                        contentPadding = stripPadding,
+                    )
+                }
+                AnimatedVisibility(visible = state.selectedOption.custom && !state.freeCorners) {
+                    CustomRatioEditor(state)
+                }
+            }
+            CropShapeTab.Mask -> {
+                CropMaskStrip(state = state, grid = grid, contentPadding = stripPadding, modifier = listModifier)
+                AnimatedVisibility(visible = state.mask.cornerShape != null && !state.freeCorners) {
+                    MaskRadiusSlider(state)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CropShapeTabs(selected: CropShapeTab, onSelected: (CropShapeTab) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    ) {
+        CropShapeTabLabel(tr("Ratio"), selected == CropShapeTab.Ratio) { onSelected(CropShapeTab.Ratio) }
+        CropShapeTabLabel(tr("Crop mask"), selected == CropShapeTab.Mask) { onSelected(CropShapeTab.Mask) }
+    }
+}
+
+@Composable
+private fun CropShapeTabLabel(label: String, selected: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val color by animateColorAsState(if (selected) scheme.primary else scheme.onSurface.copy(alpha = 0.6f))
+    val indicator by animateColorAsState(if (selected) scheme.primary else Color.Transparent)
+    Column(
+        modifier = Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .semantics { this.selected = selected }
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(text = label, color = color, fontSize = 13.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
+        Spacer(modifier = Modifier.height(4.dp))
+        Box(modifier = Modifier.width(24.dp).height(2.dp).clip(RoundedCornerShape(1.dp)).background(indicator))
+    }
+}
+
+/** The Custom ratio chip: a frame with a "customize" glyph, labelled with the typed ratio once chosen. */
+@Composable
+private fun CustomRatioChip(selected: AspectRatioOption, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val isSelected = selected.custom
+    val tint = if (isSelected) scheme.primary else scheme.onSurface
+    Column(
+        modifier = Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 6.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(modifier = Modifier.height(48.dp), contentAlignment = Alignment.Center) {
+            Box(
+                modifier = Modifier.size(36.dp).border(width = 1.5.dp, color = tint, shape = RoundedCornerShape(6.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(imageVector = Icons.Rounded.DashboardCustomize, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+            }
+        }
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = if (isSelected) selected.label else tr("Custom"),
+            color = tint,
+            fontSize = 10.sp,
+            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+            maxLines = 1,
+        )
+    }
+}
+
+/** Width : height fields for the custom ratio; every valid change re-fits the crop at once. */
+@Composable
+private fun CustomRatioEditor(state: CropState) {
+    var width by remember { mutableStateOf(state.customRatioWidth.formatRatioPart()) }
+    var height by remember { mutableStateOf(state.customRatioHeight.formatRatioPart()) }
+    fun apply() {
+        val w = width.replace(',', '.').toFloatOrNull() ?: return
+        val h = height.replace(',', '.').toFloatOrNull() ?: return
+        state.updateCustomRatio(w, h)
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RatioNumberField(label = tr("Width"), value = width, onValueChange = { width = it; apply() })
+        Text(text = ":", color = MaterialTheme.colorScheme.onSurface, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        RatioNumberField(label = tr("Height"), value = height, onValueChange = { height = it; apply() })
+    }
+}
+
+@Composable
+private fun RatioNumberField(label: String, value: String, onValueChange: (String) -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val focusManager = LocalFocusManager.current
+    val shape = RoundedCornerShape(10.dp)
+    // Focusing the field selects its number, so typing replaces it rather than adding digits to it.
+    var field by remember { mutableStateOf(TextFieldValue(value)) }
+    if (field.text != value) field = field.copy(text = value, selection = TextRange(value.length))
+    var selectAllOnFocus by remember { mutableStateOf(false) }
+    Row(
+        modifier = Modifier
+            .width(120.dp)
+            .height(40.dp)
+            .clip(shape)
+            .border(width = 1.dp, color = scheme.onSurface.copy(alpha = 0.25f), shape = shape)
+            .padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = label, color = scheme.onSurface.copy(alpha = 0.6f), fontSize = 11.sp, maxLines = 1)
+        BasicTextField(
+            value = field,
+            onValueChange = { input ->
+                if (selectAllOnFocus) {
+                    // The tap that focused the field placed a caret; keep the whole number selected.
+                    selectAllOnFocus = false
+                    if (input.text == field.text) {
+                        field = input.copy(selection = TextRange(0, input.text.length))
+                        return@BasicTextField
+                    }
+                }
+                // Digits and one decimal separator, a handful of characters.
+                val cleaned = input.text.filter { it.isDigit() || it == '.' || it == ',' }.take(6)
+                if (cleaned.count { it == '.' || it == ',' } > 1) return@BasicTextField
+                field = input.copy(text = cleaned, selection = TextRange(minOf(input.selection.end, cleaned.length)))
+                if (cleaned != value) onValueChange(cleaned)
+            },
+            singleLine = true,
+            textStyle = TextStyle(color = scheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End),
+            cursorBrush = SolidColor(scheme.primary),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+            modifier = Modifier
+                .weight(1f)
+                .onFocusChanged { focus ->
+                    if (focus.isFocused) {
+                        field = field.copy(selection = TextRange(0, field.text.length))
+                        selectAllOnFocus = true
+                    }
+                }
+                .semantics { contentDescription = label },
+        )
+    }
+}
+
+/** The crop masks as filled shape swatches; the selected one is outlined in the accent. */
+@Composable
+private fun CropMaskStrip(state: CropState, grid: Boolean, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
+    val swatch: @Composable (CropMask) -> Unit = { mask -> CropMaskSwatch(mask, state) }
+    if (grid) {
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(56.dp),
+            modifier = modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            gridItems(CropMasks, key = { it.id }) { mask -> Box(contentAlignment = Alignment.Center) { swatch(mask) } }
+        }
+    } else {
+        LazyRow(
+            modifier = modifier.fillMaxWidth(),
+            contentPadding = contentPadding,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            items(CropMasks, key = { it.id }) { mask -> swatch(mask) }
+        }
+    }
+}
+
+@Composable
+private fun CropMaskSwatch(mask: CropMask, state: CropState) {
+    val scheme = MaterialTheme.colorScheme
+    val selected = mask.id == state.mask.id
+    val shape = RoundedCornerShape(12.dp)
+    val border by animateColorAsState(if (selected) scheme.primary else scheme.onSurface.copy(alpha = 0.2f))
+    val fill by animateColorAsState(if (selected) scheme.primary.copy(alpha = 0.12f) else Color.Transparent)
+    val tint by animateColorAsState(if (selected) scheme.primary else scheme.onSurface.copy(alpha = 0.75f))
+    Box(
+        modifier = Modifier
+            .size(52.dp)
+            .clip(shape)
+            .background(fill)
+            .border(width = if (selected) 1.5.dp else 1.dp, color = border, shape = shape)
+            .semantics { this.selected = selected; contentDescription = tr("Crop mask") }
+            .clickable { state.selectMask(mask) },
+        contentAlignment = Alignment.Center,
+    ) {
+        val swatchShape = if (selected) state.maskShape else mask.shape
+        Box(modifier = Modifier.size(30.dp).background(tint, swatchShape))
+    }
+}
+
+/** The rounded / cut-corner masks' radius, 0–50 % of the crop's shorter side. */
+@Composable
+private fun MaskRadiusSlider(state: CropState) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = tr("Radius"), color = scheme.onSurface.copy(alpha = 0.75f), fontSize = 12.sp)
+        Slider(
+            value = state.maskCornerPercent.toFloat(),
+            onValueChange = { state.updateMaskCornerPercent(it.roundToInt()) },
+            valueRange = 0f..50f,
+            modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
+        )
+        Text(
+            text = "${state.maskCornerPercent}%",
+            color = scheme.onSurface,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.width(36.dp),
+        )
+    }
+}
+
+/** Ratios don't apply to free corners; picking one switches back to the rectangle crop. */
+private fun Modifier.dimmedWhen(dimmed: Boolean): Modifier = alpha(if (dimmed) 0.45f else 1f)
 
 @Composable
 internal fun AspectRatioStrip(
@@ -451,15 +630,23 @@ internal fun AspectRatioStrip(
     selected: AspectRatioOption,
     onSelected: (AspectRatioOption) -> Unit,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 20.dp),
+    modifier: Modifier = Modifier,
+    // When set, a Custom chip follows the first option (Free): the user types their own ratio.
+    onCustomSelected: (() -> Unit)? = null,
 ) {
     LazyRow(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        items(options) { option ->
-            AspectRatioChip(option = option, selected = option == selected, onClick = { onSelected(option) })
+        options.forEachIndexed { index, option ->
+            item {
+                AspectRatioChip(option = option, selected = option == selected, onClick = { onSelected(option) })
+            }
+            if (index == 0 && onCustomSelected != null) {
+                item { CustomRatioChip(selected = selected, onClick = onCustomSelected) }
+            }
         }
     }
 }
@@ -474,6 +661,7 @@ internal fun AspectRatioGrid(
     selected: AspectRatioOption,
     onSelected: (AspectRatioOption) -> Unit,
     modifier: Modifier = Modifier,
+    onCustomSelected: (() -> Unit)? = null,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(AspectRatioGridCellWidth),
@@ -482,9 +670,16 @@ internal fun AspectRatioGrid(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        gridItems(options) { option ->
-            Box(contentAlignment = Alignment.Center) {
-                AspectRatioChip(option = option, selected = option == selected, onClick = { onSelected(option) })
+        options.forEachIndexed { index, option ->
+            item {
+                Box(contentAlignment = Alignment.Center) {
+                    AspectRatioChip(option = option, selected = option == selected, onClick = { onSelected(option) })
+                }
+            }
+            if (index == 0 && onCustomSelected != null) {
+                item {
+                    Box(contentAlignment = Alignment.Center) { CustomRatioChip(selected = selected, onClick = onCustomSelected) }
+                }
             }
         }
     }

@@ -6,6 +6,9 @@ import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.saveable.rememberSaveable
 import org.example.project.i18n.tr
+import org.example.project.ui.common.ApplyingIndicator
+import org.example.project.ui.common.applyingShimmer
+import org.example.project.ui.common.rememberApplying
 import org.example.project.ui.common.DiscardChangesPopup
 import org.example.project.ui.common.rememberDiscardChangesState
 import androidx.compose.animation.core.Spring
@@ -40,7 +43,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
@@ -277,6 +279,8 @@ private fun BackgroundRemoverEditorContent(
     var pan by remember { mutableStateOf(Offset.Zero) }
     var comparing by remember { mutableStateOf(false) }
     var magicRunning by remember { mutableStateOf(false) }
+    // Magic's applying effect, kept up for ImageToolbox's minimum even when the area comes back at once.
+    val magicApplying = rememberApplying(magicRunning)
     var sampler by remember(original) { mutableStateOf<MagicSampler?>(null) }
     var currentStroke by remember { mutableStateOf(emptyList<Offset>()) }
     var isDragging by remember { mutableStateOf(false) }
@@ -421,7 +425,9 @@ private fun BackgroundRemoverEditorContent(
                                         scaleY = zoom
                                         translationX = pan.x
                                         translationY = pan.y
-                                    },
+                                    }
+                                    // ImageToolbox's applying shimmer while Magic works out the area.
+                                    .applyingShimmer(visible = magicApplying),
                             ) {
                                 val density = LocalDensity.current
                                 val widthPx = with(density) { maxWidth.toPx() }
@@ -502,7 +508,14 @@ private fun BackgroundRemoverEditorContent(
                             )
                         }
 
-                        if (magicRunning) CircularProgressIndicator()
+                        // ImageToolbox's loader over the photo, for at least as long as the shimmer under it.
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = magicApplying,
+                            enter = androidx.compose.animation.fadeIn(),
+                            exit = androidx.compose.animation.fadeOut(),
+                        ) {
+                            ApplyingIndicator()
+                        }
                         if (aiRunning) LoadingOverlay(contentDescription = tr("Removing background"))
                     } else {
                         Text(tr("No image to edit"), color = scheme.onSurface, style = MaterialTheme.typography.bodyLarge)

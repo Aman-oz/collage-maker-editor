@@ -1168,4 +1168,176 @@ internal val TranslationsAr: Map<String, String> = mapOf(
         "التخطيط الخاص بك لم يكتمل بعد",
     "Your layout is still waiting. Finish it and save it today." to
         "التخطيط الخاص بك ما زال بانتظارك. أكمله واحفظه اليوم.",
+    "Free corners" to
+        "زوايا حرة",
+    "Move area" to
+        "تحريك المنطقة",
+    "Fit to image" to
+        "ملاءمة للصورة",
+    "Magnifier" to
+        "المكبّر",
+    "Straighten" to
+        "تقويم",
+    "Crop mask" to
+        "قناع القص",
+    "Custom" to
+        "مخصص",
+    "Radius" to
+        "نصف القطر",
+    "Photo Tools" to
+        "أدوات الصور",
+    "See all" to
+        "عرض الكل",
+    "Resize" to
+        "تغيير الحجم",
+    "Compress" to
+        "ضغط",
+    "Convert" to
+        "تحويل",
+    "Split" to
+        "تقسيم",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "حوّل صور HEIC وJPG وPNG وWEBP",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "قصّ الصورة إلى شبكة من القطع تُحفظ بالترتيب",
+    "Change the width and height, or pick a quick size" to
+        "غيّر العرض والارتفاع أو اختر مقاسًا سريعًا",
+    "Make photos lighter with less quality or size" to
+        "اجعل الصور أخف بتقليل الجودة أو المقاس",
+    "Compressed" to
+        "مضغوط",
+    "Photo quality: {0}" to
+        "جودة الصورة: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "أبعاد الصورة: {0} × {1}",
+    "Photo dimensions" to
+        "أبعاد الصورة",
+    "Low" to
+        "منخفضة",
+    "Acceptable" to
+        "مقبولة",
+    "Good" to
+        "جيدة",
+    "Best" to
+        "الأفضل",
+    "Original size" to
+        "الحجم الأصلي",
+    "New size" to
+        "الحجم الجديد",
+    "View full screen" to
+        "عرض بملء الشاشة",
+    "Add photos" to
+        "إضافة صور",
+    "Columns" to
+        "الأعمدة",
+    "Rows" to
+        "الصفوف",
+    "Convert to" to
+        "التحويل إلى",
+    "Could not open this photo" to
+        "تعذّر فتح هذه الصورة",
+    "Fewer" to
+        "أقل",
+    "Width %" to
+        "العرض %",
+    "Height %" to
+        "الارتفاع %",
+    "Lock aspect ratio" to
+        "قفل نسبة العرض إلى الارتفاع",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG بلا فقدان: يحتفظ بكل بكسل، لذا تكون الملفات أكبر.",
+    "Quality" to
+        "الجودة",
+    "Remove" to
+        "إزالة",
+    "Save" to
+        "حفظ",
+    "Save all ({0})" to
+        "حفظ الكل ({0})",
+    "{0} photos saved" to
+        "تم حفظ {0} صور",
+    "Explicit" to
+        "مطابق",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "يجعل الصورة بهذا العرض والارتفاع تمامًا؛ وقد تتمدد.",
+    "Flexible" to
+        "مرن",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "يحافظ على نسب الصورة، بحسب الضلع الذي تختاره.",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "يضع الصورة على لوحة بهذا الحجم؛ ويُقص ما يخرج عنها.",
+    "Fit" to
+        "احتواء",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "يضع الصورة كاملة داخل هذا الحجم؛ وتُملأ المساحة حولها.",
+    "Larger" to
+        "الأكبر",
+    "Smaller" to
+        "الأصغر",
+    "Collapse" to
+        "طي",
+    "Expand" to
+        "توسيع",
+    "Presets" to
+        "إعدادات مسبقة",
+    "Clear preset" to
+        "إزالة الإعداد المسبق",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "تُحفظ بصيغة PNG بلا فقدان، 512 بكسل على الضلع الأطول.",
+    "Fit to bounds" to
+        "احتواء ضمن الحدود",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "الاحتفاظ بالصورة كاملة وملء المساحة حولها بدلًا من القص.",
+    "Resize type" to
+        "نوع تغيير الحجم",
+    "The Telegram preset always resizes Flexible." to
+        "إعداد Telegram يغيّر الحجم دائمًا بشكل مرن.",
+    "Resize by" to
+        "تغيير الحجم حسب",
+    "Upscale to fill the canvas" to
+        "تكبير لملء اللوحة",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "يكبّر الصورة الأصغر من اللوحة لتغطيها.",
+    "Blurred background" to
+        "خلفية ضبابية",
+    "Fill the empty space with a blurred copy of the photo." to
+        "يملأ المساحة الفارغة بنسخة ضبابية من الصورة.",
+    "Blur radius" to
+        "نصف قطر الضبابية",
+    "Background color" to
+        "لون الخلفية",
+    "Scale mode" to
+        "وضع التحجيم",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "طريقة مزج البكسلات عند تغيير الحجم. الأوضاع الأحدّ تحفظ تفاصيل أكثر، والأنعم تتجنب الهالات.",
+    "Color space" to
+        "فضاء الألوان",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "المكان الذي يتم فيه المزج. الخطي يمنع التفاصيل الساطعة من أن تغمق، وLAB وOklab يحافظان على نقاء الألوان.",
+    "Basic" to
+        "أساسي",
+    "True lossless" to
+        "بلا فقدان حقيقي",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "WEBP بلا فقدان: يُحفظ كل بكسل كما هو، لذا يكون الملف أكبر.",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "لا يمكن كتابة {0} على هذا الجهاز: يحتاج إلى مُرمِّز لا يوفره هذا النظام.",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "لا يمكن لتطبيق الصور حفظ ملفات {0}، لذا يسألك الحفظ عن مكان وضع الملف.",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0} بلا فقدان: يحتفظ بكل بكسل، لذا تكون الملفات أكبر.",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "يحفظ ICO الصورة بمقاسات من 16 إلى 256 بكسل، كل منها موضوع داخل مربع شفاف.",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "يحتوي GIF على 256 لونًا كحد أقصى: الجودة الأقل تستخدم ألوانًا أقل.",
+    "Image Cutting" to
+        "قطع الصور",
+    "Vertical Pivot Line" to
+        "الخط المحوري العمودي",
+    "Horizontal Pivot Line" to
+        "الخط المحوري الأفقي",
+    "Result" to
+        "النتيجة",
+    "Hold to see the result" to
+        "اضغط مطولاً لرؤية النتيجة",
 )

@@ -1168,4 +1168,176 @@ internal val TranslationsUr: Map<String, String> = mapOf(
         "آپ کا لے آؤٹ ابھی مکمل نہیں ہوا",
     "Your layout is still waiting. Finish it and save it today." to
         "آپ کا لے آؤٹ ابھی بھی منتظر ہے۔ آج ہی مکمل کر کے محفوظ کریں۔",
+    "Free corners" to
+        "آزاد کونے",
+    "Move area" to
+        "حصہ منتقل کریں",
+    "Fit to image" to
+        "تصویر میں فٹ کریں",
+    "Magnifier" to
+        "میگنیفائر",
+    "Straighten" to
+        "سیدھا کریں",
+    "Crop mask" to
+        "کراپ ماسک",
+    "Custom" to
+        "حسبِ منشا",
+    "Radius" to
+        "رداس",
+    "Photo Tools" to
+        "فوٹو ٹولز",
+    "See all" to
+        "سب دیکھیں",
+    "Resize" to
+        "سائز تبدیل کریں",
+    "Compress" to
+        "کمپریس کریں",
+    "Convert" to
+        "کنورٹ کریں",
+    "Split" to
+        "تقسیم کریں",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "HEIC، JPG، PNG اور WEBP تصاویر کنورٹ کریں",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "تصویر کو ٹکڑوں کے گرڈ میں کاٹیں، ترتیب سے محفوظ",
+    "Change the width and height, or pick a quick size" to
+        "چوڑائی اور اونچائی بدلیں، یا فوری سائز چنیں",
+    "Make photos lighter with less quality or size" to
+        "کم معیار یا سائز سے تصاویر ہلکی کریں",
+    "Compressed" to
+        "کمپریس شدہ",
+    "Photo quality: {0}" to
+        "تصویر کا معیار: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "تصویر کے ابعاد: {0} × {1}",
+    "Photo dimensions" to
+        "تصویر کے ابعاد",
+    "Low" to
+        "کم",
+    "Acceptable" to
+        "قابل قبول",
+    "Good" to
+        "اچھا",
+    "Best" to
+        "بہترین",
+    "Original size" to
+        "اصل سائز",
+    "New size" to
+        "نیا سائز",
+    "View full screen" to
+        "فل اسکرین دیکھیں",
+    "Add photos" to
+        "تصاویر شامل کریں",
+    "Columns" to
+        "کالم",
+    "Rows" to
+        "قطاریں",
+    "Convert to" to
+        "اس میں کنورٹ کریں",
+    "Could not open this photo" to
+        "یہ تصویر نہیں کھل سکی",
+    "Fewer" to
+        "کم",
+    "Width %" to
+        "چوڑائی %",
+    "Height %" to
+        "اونچائی %",
+    "Lock aspect ratio" to
+        "تناسب لاک کریں",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG لاس لیس ہے: یہ ہر پکسل رکھتا ہے، اس لیے فائلیں بڑی ہوتی ہیں۔",
+    "Quality" to
+        "کوالٹی",
+    "Remove" to
+        "ہٹائیں",
+    "Save" to
+        "محفوظ کریں",
+    "Save all ({0})" to
+        "سب محفوظ کریں ({0})",
+    "{0} photos saved" to
+        "{0} تصاویر محفوظ ہو گئیں",
+    "Explicit" to
+        "بالکل درست",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "تصویر کو بالکل اسی چوڑائی اور اونچائی کا بناتا ہے؛ یہ کھنچ سکتی ہے۔",
+    "Flexible" to
+        "لچکدار",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "تصویر کا تناسب برقرار رکھتا ہے، آپ کی منتخب سائیڈ کے حساب سے۔",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "تصویر کو اس سائز کے کینوس پر رکھتا ہے؛ باہر نکلنے والا حصہ کٹ جاتا ہے۔",
+    "Fit" to
+        "فٹ",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "پوری تصویر کو اس سائز میں فٹ کرتا ہے؛ ارد گرد کی جگہ بھر دی جاتی ہے۔",
+    "Larger" to
+        "بڑی سائیڈ",
+    "Smaller" to
+        "چھوٹی سائیڈ",
+    "Collapse" to
+        "سمیٹیں",
+    "Expand" to
+        "پھیلائیں",
+    "Presets" to
+        "پری سیٹس",
+    "Clear preset" to
+        "پری سیٹ ہٹائیں",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "لاس لیس PNG کے طور پر محفوظ ہوتی ہے، لمبی سائیڈ 512 px۔",
+    "Fit to bounds" to
+        "حدود میں فٹ کریں",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "کاٹنے کے بجائے پوری تصویر رکھیں اور ارد گرد کی جگہ بھریں۔",
+    "Resize type" to
+        "سائز تبدیلی کی قسم",
+    "The Telegram preset always resizes Flexible." to
+        "Telegram پری سیٹ ہمیشہ لچکدار طریقے سے سائز بدلتا ہے۔",
+    "Resize by" to
+        "اس کے لحاظ سے سائز",
+    "Upscale to fill the canvas" to
+        "کینوس بھرنے کے لیے بڑا کریں",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "کینوس سے چھوٹی تصویر کو بڑا کرتا ہے تاکہ وہ اسے ڈھانپ لے۔",
+    "Blurred background" to
+        "دھندلا پس منظر",
+    "Fill the empty space with a blurred copy of the photo." to
+        "خالی جگہ کو تصویر کی دھندلی کاپی سے بھرتا ہے۔",
+    "Blur radius" to
+        "بلر ریڈیئس",
+    "Background color" to
+        "پس منظر کا رنگ",
+    "Scale mode" to
+        "اسکیل موڈ",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "سائز بدلتے وقت پکسلز کیسے ملائے جاتے ہیں۔ تیز موڈ زیادہ تفصیل رکھتے ہیں؛ نرم موڈ ہالے سے بچاتے ہیں۔",
+    "Color space" to
+        "کلر اسپیس",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "ملانا کہاں ہوتا ہے۔ لینیئر روشن تفصیل کو گہرا ہونے سے روکتا ہے؛ LAB اور Oklab رنگوں کو صاف رکھتے ہیں۔",
+    "Basic" to
+        "بنیادی",
+    "True lossless" to
+        "حقیقی لاس لیس",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "لاس لیس WEBP: ہر پکسل بالکل ویسا ہی رہتا ہے، اس لیے فائل بڑی ہوتی ہے۔",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "اس ڈیوائس پر {0} نہیں لکھا جا سکتا: اس کے لیے ایسا انکوڈر چاہیے جو اس سسٹم میں نہیں ہے۔",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "Photos میں {0} فائلیں نہیں رکھی جا سکتیں، اس لیے محفوظ کرتے وقت پوچھا جاتا ہے کہ فائل کہاں رکھیں۔",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0} لاس لیس ہے: ہر پکسل برقرار رہتا ہے، اس لیے فائلیں بڑی ہوتی ہیں۔",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "ICO میں تصویر 16 سے 256 px کے سائز میں ہوتی ہے، ہر سائز ایک شفاف مربع میں فِٹ۔",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "GIF میں زیادہ سے زیادہ 256 رنگ ہوتے ہیں: کم کوالٹی کم رنگ استعمال کرتی ہے۔",
+    "Image Cutting" to
+        "تصویر کی کٹائی",
+    "Vertical Pivot Line" to
+        "عمودی محوری لائن",
+    "Horizontal Pivot Line" to
+        "افقی محوری لائن",
+    "Result" to
+        "نتیجہ",
+    "Hold to see the result" to
+        "نتیجہ دیکھنے کے لیے دبائے رکھیں",
 )

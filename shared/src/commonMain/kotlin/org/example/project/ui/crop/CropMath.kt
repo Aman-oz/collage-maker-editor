@@ -11,7 +11,23 @@ import kotlin.math.min
  * picks the social-network glyph drawn inside the chip's frame for sizes that are a platform's
  * standard (Instagram post/portrait/story, YouTube video).
  */
-internal data class AspectRatioOption(val label: String, val ratio: Float?, val platform: RatioPlatform? = null)
+internal data class AspectRatioOption(
+    val label: String,
+    val ratio: Float?,
+    val platform: RatioPlatform? = null,
+    /** A width:height the user typed in, rather than one of the presets. */
+    val custom: Boolean = false,
+)
+
+/** A user-entered ratio; [label] reads "W:H" with the numbers as typed. */
+internal fun customAspectRatioOption(width: Float, height: Float): AspectRatioOption =
+    AspectRatioOption("${width.formatRatioPart()}:${height.formatRatioPart()}", width / height, custom = true)
+
+/** "16", "1.5": whole numbers without a decimal point. */
+internal fun Float.formatRatioPart(): String {
+    val whole = toLong()
+    return if (whole.toFloat() == this) whole.toString() else toString()
+}
 
 internal enum class RatioPlatform { Instagram, YouTube }
 

@@ -65,6 +65,8 @@ import org.example.project.data.ads.AdsInitializer
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
+import org.example.project.ui.phototools.PhotoTool
+import org.example.project.ui.phototools.PhotoToolViewModel
 import org.koin.dsl.module
 import org.example.project.data.ads.BackInterstitial
 
@@ -140,6 +142,7 @@ val viewModelModule: Module = module {
     viewModel { (imagePath: String) -> PreviewViewModel(imagePath, get()) }
     // The exported file path comes from the navigation key, passed in as a runtime parameter.
     viewModel { (imagePath: String) -> ShareImageViewModel(imagePath, get()) }
+    viewModel { (tool: PhotoTool, imagePaths: List<String>) -> PhotoToolViewModel(tool, imagePaths, get(), get()) }
     // Shared by the Splash / s-Blur / s-Splash reveal tools (one scoped instance per destination).
     // The category to open on comes from the navigation key (Home's View All), or is null.
     viewModel { params -> TemplatesViewModel(get(), params.getOrNull()) }

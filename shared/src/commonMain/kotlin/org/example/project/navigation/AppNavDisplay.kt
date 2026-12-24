@@ -1,5 +1,10 @@
 package org.example.project.navigation
 
+import org.example.project.ui.phototools.PhotoTool
+import org.example.project.ui.phototools.PhotoToolBatchMax
+import org.example.project.ui.phototools.PhotoToolScreen
+import org.example.project.ui.phototools.PhotoToolsScreen
+
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.ExitTransition
@@ -79,6 +84,8 @@ import org.example.project.data.ads.BackInterstitial
 import org.example.project.data.reminders.ReminderFeature
 import org.example.project.data.reminders.ReminderTaps
 import org.example.project.data.reminders.UsageTracker
+import org.example.project.data.deeplink.DeepLinks
+import org.example.project.data.deeplink.DeepLinkTarget
 
 /** How long a slide-up screen (gallery, save, paywall, ...) takes to slide up over / down off what is underneath. */
 private const val ToolScreenTransitionMillis = 320
@@ -181,6 +188,25 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
         }
     }
 
+    // A deep link (iOS Universal Link, set by iOSApp) opens its destination once the cold-start flow
+    // is past, like a reminder tap. On a cold start the value is held until Home appears.
+    val pendingDeepLink by DeepLinks.pending.collectAsState()
+    LaunchedEffect(pendingDeepLink, top) {
+        val target = pendingDeepLink ?: return@LaunchedEffect
+        when (top) {
+            // Still on the way in (cold start): wait until the app proper is showing.
+            is Destination.Splash, is Destination.Language, is Destination.Onboarding,
+            is Destination.Premium, is Destination.LaunchOffer -> Unit
+            else -> {
+                DeepLinks.consume()
+                when (target) {
+                    is DeepLinkTarget.Templates -> backStack.add(Destination.Templates(target.category))
+                    is DeepLinkTarget.Frames -> backStack.add(Destination.Frames(target.category))
+                }
+            }
+        }
+    }
+
     // One scope around the whole NavDisplay so an element can morph between two entries (the
     // Projects grid thumbnail into the full-screen Preview, a Templates grid cell into its editor).
     SharedTransitionLayout(modifier = modifier) {
@@ -244,6 +270,8 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
                                 onOpenSettings = { backStack.add(Destination.Settings) },
                                 onOpenPremium = { backStack.add(Destination.Premium()) },
                                 onOpenProject = { imagePath -> backStack.add(Destination.Preview(imagePath)) },
+                                onOpenPhotoTools = { backStack.add(Destination.PhotoTools) },
+                                onOpenPhotoTool = { tool -> backStack.add(photoToolGallery(tool, settings.isPremium.value)) },
                             )
                         }
                     }
@@ -374,6 +402,7 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
                     entry<Destination.Gallery>(metadata = slideUpMetadata()) { key ->
                         GalleryScreen(
                             maxSelection = key.maxSelection,
+                            keepOriginals = key.target == GalleryTarget.PhotoTool,
                             onBack = goBack,
                             onImagesSelected = { imagePaths ->
                                 when (key.target) {
@@ -387,6 +416,8 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
                                         backStack.add(Destination.BackgroundRemoverCrop(imagePaths.first()))
                                     GalleryTarget.Pip ->
                                         backStack.add(Destination.PipEditor(key.pipTemplate.orEmpty(), imagePaths))
+                                    GalleryTarget.PhotoTool ->
+                                        backStack.add(Destination.PhotoTool(key.photoTool ?: PhotoTool.Resize, imagePaths))
                                 }
                                 backStack.remove(key)
                             },
@@ -513,6 +544,28 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
                         ShopScreen(initialTab = key.tab, onBack = goBack)
                     }
 
+                    entry<Destination.PhotoTools>(metadata = slideUpMetadata()) {
+                        PhotoToolsScreen(
+                            onBack = goBack,
+                            onOpenTool = { tool -> backStack.add(photoToolGallery(tool, settings.isPremium.value)) },
+                            onOpenPremium = { backStack.add(Destination.Premium()) },
+                        )
+                    }
+
+                    entry<Destination.PhotoTool> { key ->
+                        PhotoToolScreen(
+                            tool = key.tool,
+                            imagePaths = key.imagePaths,
+                            onBack = goBack,
+                            // The tool stays underneath, so Back from the share screen returns to it.
+                            onSaved = { sharePath ->
+                                usage.onImageSaved()
+                                backStack.add(Destination.ShareImage(sharePath))
+                            },
+                            onOpenPremium = { backStack.add(Destination.Premium()) },
+                        )
+                    }
+
                     entry<Destination.SetBackground> {
                         // Like Collage: the flattened photo is in the session and this screen stays
                         // underneath, so Back from the photo editor returns here to try another backdrop.
@@ -536,6 +589,10 @@ fun AppNavDisplay(modifier: Modifier = Modifier) {
 private fun WithNavAnimatedScope(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalNavAnimatedScope provides LocalNavAnimatedContentScope.current, content = content)
 }
+
+/** The photo picker for [tool]: one photo for a free user, a batch for a subscriber. */
+private fun photoToolGallery(tool: PhotoTool, isPremium: Boolean): Destination.Gallery =
+    Destination.Gallery(if (isPremium) PhotoToolBatchMax else 1, GalleryTarget.PhotoTool, photoTool = tool)
 
 /** Drops every entry above [Destination.Home], so finishing a flow lands back on the home screen. */
 private fun MutableList<NavKey>.popToHome() {

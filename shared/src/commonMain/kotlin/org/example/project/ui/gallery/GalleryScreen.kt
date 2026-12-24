@@ -164,6 +164,7 @@ fun GalleryScreen(
     onBack: () -> Unit,
     onImagesSelected: (List<String>) -> Unit,
     modifier: Modifier = Modifier,
+    keepOriginals: Boolean = false,
     viewModel: GalleryViewModel = koinViewModel(),
 ) {
     val loadState by viewModel.loadState.collectAsStateWithLifecycle()
@@ -219,7 +220,7 @@ fun GalleryScreen(
     fun confirmSelection(photoIds: List<String>) {
         isResolving = true
         scope.launch {
-            val paths = viewModel.resolvePaths(photoIds)
+            val paths = viewModel.resolvePaths(photoIds, originals = keepOriginals)
             isResolving = false
             if (paths.isNotEmpty()) {
                 onImagesSelected(paths)

@@ -17,6 +17,7 @@ import org.example.project.gallery.loadGalleryAlbumPhotos
 import org.example.project.gallery.loadGalleryAlbums
 import org.example.project.gallery.loadGalleryPhotos
 import org.example.project.gallery.resolveGalleryImagePath
+import org.example.project.gallery.resolveGalleryOriginalPath
 
 sealed interface GalleryLoadState {
     data object Loading : GalleryLoadState
@@ -83,11 +84,20 @@ class GalleryViewModel : ViewModel() {
 
     /**
      * Resolves every selected photo to a `PlatformFile`-compatible path, in parallel. A captured
-     * photo's id is its path already.
+     * photo's id is its path already. [originals] resolves each to its original file instead
+     * ([resolveGalleryOriginalPath]), for the Photo Tools.
      */
-    suspend fun resolvePaths(photoIds: List<String>): List<String> = coroutineScope {
+    suspend fun resolvePaths(photoIds: List<String>, originals: Boolean = false): List<String> = coroutineScope {
         val capturedPaths = _capturedPhotos.value.map { it.id }.toSet()
-        photoIds.map { id -> async { if (id in capturedPaths) id else resolveGalleryImagePath(id) } }
+        photoIds.map { id ->
+            async {
+                when {
+                    id in capturedPaths -> id
+                    originals -> resolveGalleryOriginalPath(id)
+                    else -> resolveGalleryImagePath(id)
+                }
+            }
+        }
             .awaitAll()
             .filterNotNull()
     }

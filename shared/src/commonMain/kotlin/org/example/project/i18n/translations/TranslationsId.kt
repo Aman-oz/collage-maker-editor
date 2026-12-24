@@ -1168,4 +1168,176 @@ internal val TranslationsId: Map<String, String> = mapOf(
         "Tata letakmu belum selesai",
     "Your layout is still waiting. Finish it and save it today." to
         "Tata letakmu masih menunggu. Selesaikan dan simpan hari ini.",
+    "Free corners" to
+        "Sudut bebas",
+    "Move area" to
+        "Pindahkan area",
+    "Fit to image" to
+        "Sesuaikan ke gambar",
+    "Magnifier" to
+        "Kaca pembesar",
+    "Straighten" to
+        "Luruskan",
+    "Crop mask" to
+        "Masker potong",
+    "Custom" to
+        "Kustom",
+    "Radius" to
+        "Radius",
+    "Photo Tools" to
+        "Alat Foto",
+    "See all" to
+        "Lihat semua",
+    "Resize" to
+        "Ubah ukuran",
+    "Compress" to
+        "Kompres",
+    "Convert" to
+        "Konversi",
+    "Split" to
+        "Pisah",
+    "Convert HEIC, JPG, PNG and WEBP photos" to
+        "Konversi foto HEIC, JPG, PNG, dan WEBP",
+    "Cut a photo into a grid of pieces, saved in order" to
+        "Potong foto menjadi kisi potongan, disimpan berurutan",
+    "Change the width and height, or pick a quick size" to
+        "Ubah lebar dan tinggi, atau pilih ukuran cepat",
+    "Make photos lighter with less quality or size" to
+        "Buat foto lebih ringan dengan kualitas atau ukuran lebih kecil",
+    "Compressed" to
+        "Terkompresi",
+    "Photo quality: {0}" to
+        "Kualitas foto: {0}",
+    "Photo dimensions: {0} × {1}" to
+        "Dimensi foto: {0} × {1}",
+    "Photo dimensions" to
+        "Dimensi foto",
+    "Low" to
+        "Rendah",
+    "Acceptable" to
+        "Cukup",
+    "Good" to
+        "Baik",
+    "Best" to
+        "Terbaik",
+    "Original size" to
+        "Ukuran asli",
+    "New size" to
+        "Ukuran baru",
+    "View full screen" to
+        "Lihat layar penuh",
+    "Add photos" to
+        "Tambah foto",
+    "Columns" to
+        "Kolom",
+    "Rows" to
+        "Baris",
+    "Convert to" to
+        "Konversi ke",
+    "Could not open this photo" to
+        "Tidak dapat membuka foto ini",
+    "Fewer" to
+        "Lebih sedikit",
+    "Width %" to
+        "Lebar %",
+    "Height %" to
+        "Tinggi %",
+    "Lock aspect ratio" to
+        "Kunci rasio aspek",
+    "PNG is lossless: it keeps every pixel, so files are larger." to
+        "PNG tanpa kehilangan: menyimpan setiap piksel, jadi filenya lebih besar.",
+    "Quality" to
+        "Kualitas",
+    "Remove" to
+        "Hapus",
+    "Save" to
+        "Simpan",
+    "Save all ({0})" to
+        "Simpan semua ({0})",
+    "{0} photos saved" to
+        "{0} foto disimpan",
+    "Explicit" to
+        "Tepat",
+    "Makes the photo exactly this width and height; it may stretch." to
+        "Membuat foto persis selebar dan setinggi ini; bisa meregang.",
+    "Flexible" to
+        "Fleksibel",
+    "Keeps the photo's proportions, sized from the side you choose." to
+        "Menjaga proporsi foto, diukur dari sisi yang Anda pilih.",
+    "Puts the photo on a canvas of this size; what falls outside is cut off." to
+        "Menaruh foto di kanvas seukuran ini; bagian yang keluar dipotong.",
+    "Fit" to
+        "Pas",
+    "Fits the whole photo inside this size; the space around it is filled." to
+        "Memuat seluruh foto di dalam ukuran ini; ruang di sekitarnya diisi.",
+    "Larger" to
+        "Lebih besar",
+    "Smaller" to
+        "Lebih kecil",
+    "Collapse" to
+        "Ciutkan",
+    "Expand" to
+        "Luaskan",
+    "Presets" to
+        "Preset",
+    "Clear preset" to
+        "Hapus preset",
+    "Saved as a lossless PNG, 512 px on the longer side." to
+        "Disimpan sebagai PNG lossless, 512 px di sisi terpanjang.",
+    "Fit to bounds" to
+        "Pas ke batas",
+    "Keep the whole photo and fill the space around it, instead of cropping." to
+        "Pertahankan seluruh foto dan isi ruang di sekitarnya, bukan dipotong.",
+    "Resize type" to
+        "Jenis ubah ukuran",
+    "The Telegram preset always resizes Flexible." to
+        "Preset Telegram selalu mengubah ukuran secara fleksibel.",
+    "Resize by" to
+        "Ubah ukuran menurut",
+    "Upscale to fill the canvas" to
+        "Perbesar untuk mengisi kanvas",
+    "Enlarge a photo smaller than the canvas so it covers it." to
+        "Memperbesar foto yang lebih kecil dari kanvas agar menutupinya.",
+    "Blurred background" to
+        "Latar belakang buram",
+    "Fill the empty space with a blurred copy of the photo." to
+        "Mengisi ruang kosong dengan salinan foto yang diburamkan.",
+    "Blur radius" to
+        "Radius buram",
+    "Background color" to
+        "Warna latar belakang",
+    "Scale mode" to
+        "Mode skala",
+    "How pixels are blended when the size changes. Sharper modes keep more detail; softer ones avoid halos." to
+        "Cara piksel dicampur saat ukuran berubah. Mode yang lebih tajam menjaga lebih banyak detail; yang lebih lembut menghindari halo.",
+    "Color space" to
+        "Ruang warna",
+    "Where the blending happens. Linear keeps bright detail from darkening; LAB and Oklab keep colors clean." to
+        "Tempat pencampuran terjadi. Linear menjaga detail terang agar tidak menggelap; LAB dan Oklab menjaga warna tetap bersih.",
+    "Basic" to
+        "Dasar",
+    "True lossless" to
+        "Benar-benar lossless",
+    "Lossless WEBP: every pixel kept exactly, so the file is larger." to
+        "WEBP lossless: setiap piksel dipertahankan persis, jadi filenya lebih besar.",
+    "{0} can't be written on this device: it needs an encoder this system doesn't have." to
+        "{0} tidak dapat ditulis di perangkat ini: perlu encoder yang tidak dimiliki sistem ini.",
+    "Photos can't hold {0} files, so Save asks where to put the file." to
+        "Foto tidak dapat menyimpan file {0}, jadi Simpan akan menanyakan tempat file.",
+    "{0} is lossless: it keeps every pixel, so files are larger." to
+        "{0} lossless: setiap piksel dipertahankan, jadi file lebih besar.",
+    "ICO holds the photo at 16 to 256 px, each fitted on a transparent square." to
+        "ICO menyimpan foto dalam ukuran 16 hingga 256 px, masing-masing dipaskan dalam persegi transparan.",
+    "GIF holds at most 256 colors: lower quality uses fewer." to
+        "GIF berisi paling banyak 256 warna: kualitas lebih rendah memakai lebih sedikit warna.",
+    "Image Cutting" to
+        "Pemotongan Gambar",
+    "Vertical Pivot Line" to
+        "Garis Pivot Vertikal",
+    "Horizontal Pivot Line" to
+        "Garis Pivot Horizontal",
+    "Result" to
+        "Hasil",
+    "Hold to see the result" to
+        "Tahan untuk melihat hasilnya",
 )

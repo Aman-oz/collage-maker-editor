@@ -69,6 +69,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.example.project.i18n.tr
 import org.example.project.ui.layouts.CollageLayout
+import org.example.project.ui.phototools.PhotoTool
+import org.example.project.ui.phototools.HomePhotoToolsSection
 import org.example.project.navigation.GalleryTarget
 import org.example.project.ui.common.TopBarHeight
 import org.example.project.ui.common.isSideBySideEditor
@@ -138,6 +140,8 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenPremium: () -> Unit,
     onOpenProject: (imagePath: String) -> Unit,
+    onOpenPhotoTools: () -> Unit,
+    onOpenPhotoTool: (PhotoTool) -> Unit,
     modifier: Modifier = Modifier,
     projectsViewModel: ProjectsViewModel = koinViewModel(),
     feedViewModel: HomeFeedViewModel = koinViewModel(),
@@ -177,6 +181,8 @@ fun HomeScreen(
         feed = feed,
         onOpenLayouts = onOpenLayouts,
         onOpenLayout = onOpenLayout,
+        onOpenPhotoTools = onOpenPhotoTools,
+        onOpenPhotoTool = onOpenPhotoTool,
         // View All opens the row's catalog on its category; a thumbnail opens its editor.
         onViewAllFeedSection = { section ->
             when (section.kind) {
@@ -215,6 +221,8 @@ private fun HomeContent(
     feed: HomeFeedUiState,
     onOpenLayouts: () -> Unit,
     onOpenLayout: (CollageLayout) -> Unit,
+    onOpenPhotoTools: () -> Unit,
+    onOpenPhotoTool: (PhotoTool) -> Unit,
     onViewAllFeedSection: (HomeSection) -> Unit,
     onOpenFeedFrame: (HomeSection, TemplateFrame) -> Unit,
     onOpenSettings: () -> Unit,
@@ -268,6 +276,8 @@ private fun HomeContent(
                     feed = feed,
                     onOpenLayouts = onOpenLayouts,
                     onOpenLayout = onOpenLayout,
+                    onOpenPhotoTools = onOpenPhotoTools,
+                    onOpenPhotoTool = onOpenPhotoTool,
                     onViewAllFeedSection = onViewAllFeedSection,
                     onOpenFeedFrame = onOpenFeedFrame,
                     modifier = Modifier.weight(1f),
@@ -368,6 +378,8 @@ private fun HomeTabContent(
     feed: HomeFeedUiState,
     onOpenLayouts: () -> Unit,
     onOpenLayout: (CollageLayout) -> Unit,
+    onOpenPhotoTools: () -> Unit,
+    onOpenPhotoTool: (PhotoTool) -> Unit,
     onViewAllFeedSection: (HomeSection) -> Unit,
     onOpenFeedFrame: (HomeSection, TemplateFrame) -> Unit,
     modifier: Modifier = Modifier,
@@ -428,6 +440,12 @@ private fun HomeTabContent(
                 featureCards(Modifier.fillMaxWidth().height(HomeFeatureCardsHeight * scale))
                 toolsCard(Modifier.padding(top = 16.dp))
             }
+
+            HomePhotoToolsSection(
+                scale = softScale,
+                onSeeAll = onOpenPhotoTools,
+                onOpenTool = onOpenPhotoTool,
+            )
 
             HomeLayoutsSection(
                 layouts = feed.layouts,
@@ -705,6 +723,8 @@ private fun HomeContentPreview(initialTab: HomeTab) {
             feed = HomeFeedUiState(),
             onOpenLayouts = {},
             onOpenLayout = {},
+            onOpenPhotoTools = {},
+            onOpenPhotoTool = {},
             onViewAllFeedSection = {},
             onOpenFeedFrame = { _, _ -> },
             onOpenSettings = {},

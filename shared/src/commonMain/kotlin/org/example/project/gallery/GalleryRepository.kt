@@ -47,3 +47,10 @@ expect suspend fun loadGalleryThumbnail(photoId: String): ImageBitmap?
  * `content://` URI on Android, an absolute filesystem path on iOS.
  */
 expect suspend fun resolveGalleryImagePath(photoId: String): String?
+
+/**
+ * Like [resolveGalleryImagePath], but the photo's original file, byte for byte (HEIC stays HEIC,
+ * full resolution), for the Photo Tools, which report and change the file's own size and format.
+ * On iOS [resolveGalleryImagePath] gives a re-encoded JPEG capped at 2048 px instead.
+ */
+expect suspend fun resolveGalleryOriginalPath(photoId: String): String?

@@ -21,3 +21,6 @@ iosApp/build_out/
 
 # Xcode derived data from command-line builds
 build_out/
+
+# Claude Code worktrees / session data
+.claude/

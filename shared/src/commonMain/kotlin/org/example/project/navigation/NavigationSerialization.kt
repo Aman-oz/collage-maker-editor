@@ -42,6 +42,8 @@ private val navKeySerializersModule = SerializersModule {
         subclass(Destination.BackgroundRemoverEditor::class, Destination.BackgroundRemoverEditor.serializer())
         subclass(Destination.SetBackground::class, Destination.SetBackground.serializer())
         subclass(Destination.Shop::class, Destination.Shop.serializer())
+        subclass(Destination.PhotoTools::class, Destination.PhotoTools.serializer())
+        subclass(Destination.PhotoTool::class, Destination.PhotoTool.serializer())
     }
 }
 
